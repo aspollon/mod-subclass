@@ -8142,7 +8142,7 @@ index 5b5dc0de..a25fbcfb 100644
          for (WitchCoefficient const& c : WitchCoefficients)
              if (c.id == info->Id && c.effect == index)
 diff --git a/src/server/coa/AscensionWitchHunterDefenses.cpp b/src/server/coa/AscensionWitchHunterDefenses.cpp
-index ec09b516..8f5cd437 100644
+index ecba6bb..829067f 100644
 --- a/src/server/coa/AscensionWitchHunterDefenses.cpp
 +++ b/src/server/coa/AscensionWitchHunterDefenses.cpp
 @@ -1,6 +1,7 @@
@@ -8161,7 +8161,7 @@ index ec09b516..8f5cd437 100644
 +            return UsesAscensionClassMechanics(player->ToPlayer(), CLASS_WITCH_HUNTER) && player->HasAura(802281) &&
                     creature->IsCreature() && !creature->IsControlledByPlayer();
          };
-         if (unit && target && (disguise(unit, target) || disguise(target, unit)))
+         if (unit && target && (disguise(unit, target) || disguise(target, unit)) &&
 diff --git a/src/server/coa/AscensionWitchHunterFlames.cpp b/src/server/coa/AscensionWitchHunterFlames.cpp
 index 0dd4b477..d052a40a 100644
 --- a/src/server/coa/AscensionWitchHunterFlames.cpp
