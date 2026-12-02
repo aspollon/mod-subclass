@@ -4177,17 +4177,17 @@ index 56459b99..88671726 100644
              return;
          int32 type = info->Effects[effect].MiscValue;
 diff --git a/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp b/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp
-index 77193234..91f97d0f 100644
+index 64c3dd2..2362fad 100644
 --- a/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp
 +++ b/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp
 @@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
  
 +#include "AscensionSpecialization.h"
+ #include "AscensionPrimalistEmpoweredBoons.h"
  #include "Pet.h"
  #include "Player.h"
- #include "ScriptMgr.h"
-@@ -39,7 +40,8 @@ class aura_ascension_empowered_boons : public AuraScript
+@@ -41,7 +42,8 @@ class aura_ascension_empowered_boons : public AuraScript
  
      bool Load() override
      {
@@ -5070,17 +5070,17 @@ index c963ef99..dd94a6ee 100644
  
      void Summon(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionPrimalistTotemicEchoes.cpp b/src/server/coa/AscensionPrimalistTotemicEchoes.cpp
-index 851f0b07..ac986e40 100644
+index 93a9dbe..f8e8c40 100644
 --- a/src/server/coa/AscensionPrimalistTotemicEchoes.cpp
 +++ b/src/server/coa/AscensionPrimalistTotemicEchoes.cpp
 @@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
  
 +#include "AscensionSpecialization.h"
+ #include "AscensionPrimalistEmpoweredBoons.h"
  #include "Player.h"
  #include "ScriptMgr.h"
- #include "SpellAuraEffects.h"
-@@ -26,7 +27,7 @@ class aura_ascension_totemic_echoes : public AuraScript
+@@ -46,7 +47,7 @@ class aura_ascension_totemic_echoes : public AuraScript
          Player* caster = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
          Unit* target = GetTarget();
          if (GetTargetApplication()->GetRemoveMode() != AURA_REMOVE_BY_EXPIRE || !caster ||
@@ -5945,7 +5945,7 @@ index bd465382..c0034775 100644
              application->GetBase()->GetCasterGUID() != unit->GetGUID())
              return;
 diff --git a/src/server/coa/AscensionReaperReflexes.cpp b/src/server/coa/AscensionReaperReflexes.cpp
-index 86a3e36e..c163d1c2 100644
+index 9e52a2d..aa0cb94 100644
 --- a/src/server/coa/AscensionReaperReflexes.cpp
 +++ b/src/server/coa/AscensionReaperReflexes.cpp
 @@ -1,4 +1,5 @@
@@ -5953,28 +5953,37 @@ index 86a3e36e..c163d1c2 100644
 +#include "AscensionSpecialization.h"
  #include "Player.h"
  #include "ScriptMgr.h"
- #include "SpellMgr.h"
-@@ -18,7 +19,7 @@ class aura_ascension_spiritual_reflexes : public AuraScript
+ #include "SpellAuraEffects.h"
+@@ -47,7 +48,7 @@ class aura_ascension_spiritual_reflexes : public AuraScript
      {
          Unit* owner = GetTarget();
          Unit* attacker = event.GetActor();
 -        return owner->IsPlayer() && owner->getClass() == CLASS_REAPER && owner->IsAlive() &&
 +        return owner->IsPlayer() && UsesAscensionClassMechanics(owner->ToPlayer(), CLASS_REAPER) && owner->IsAlive() &&
-             owner->IsInWorld() && owner->HealthBelowPct(35) && event.GetActionTarget() == owner &&
+             owner->IsInWorld() && owner->HealthBelowPct(ReflexesHealthPct) && event.GetActionTarget() == owner &&
              (event.GetHitMask() & PROC_HIT_DODGE) && attacker && attacker->IsAlive() &&
              owner->IsValidAttackTarget(attacker);
+@@ -89,7 +90,7 @@ public:
+ 
+     void OnHealthChanged(Unit* unit) override
+     {
+-        if (unit && unit->IsPlayer() && unit->getClass() == CLASS_REAPER && unit->IsInWorld())
++        if (unit && unit->IsPlayer() && UsesAscensionClassMechanics(unit->ToPlayer(), CLASS_REAPER) && unit->IsInWorld())
+             SyncReflexesDodge(unit, true);
+     }
+ };
 diff --git a/src/server/coa/AscensionReaperSecondary.cpp b/src/server/coa/AscensionReaperSecondary.cpp
-index 1290ac52..e2967cb6 100644
+index efa2b79..897dffc 100644
 --- a/src/server/coa/AscensionReaperSecondary.cpp
 +++ b/src/server/coa/AscensionReaperSecondary.cpp
 @@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
  #include "AscensionReaperTalents.h"
 +#include "AscensionSpecialization.h"
- #include "Player.h"
- #include "ScriptMgr.h"
- #include "Spell.h"
-@@ -62,7 +63,7 @@ public:
+ #include "CellImpl.h"
+ #include "GridNotifiersImpl.h"
+ #include "ObjectAccessor.h"
+@@ -71,7 +72,7 @@ public:
      void OnAuraApply(Unit* unit, Aura* aura) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -5983,7 +5992,7 @@ index 1290ac52..e2967cb6 100644
              aura->GetCasterGUID() != player->GetGUID() ||
              (aura->GetId() != SPELL_GHOST && aura->GetId() != SPELL_SPIRIT_WALKER))
              return;
-@@ -75,7 +76,7 @@ public:
+@@ -84,7 +85,7 @@ public:
      void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -5992,7 +6001,7 @@ index 1290ac52..e2967cb6 100644
              return;
          Aura* aura = application->GetBase();
          if (aura->GetCasterGUID() == player->GetGUID() &&
-@@ -93,7 +94,7 @@ public:
+@@ -102,7 +103,7 @@ public:
      void OnAuraApply(Unit* unit, Aura* aura) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -6001,7 +6010,7 @@ index 1290ac52..e2967cb6 100644
              aura->GetCasterGUID() != player->GetGUID() ||
              (aura->GetId() != SPELL_HARD_BARGAIN && aura->GetId() != SPELL_TORMENTED_SOULS))
              return;
-@@ -107,7 +108,7 @@ public:
+@@ -116,7 +117,7 @@ public:
      void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -6010,7 +6019,16 @@ index 1290ac52..e2967cb6 100644
              return;
  
          Aura* aura = application->GetBase();
-@@ -125,20 +126,21 @@ public:
+@@ -134,7 +135,7 @@ public:
+     void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
+     {
+         Player* player = attacker ? attacker->ToPlayer() : nullptr;
+-        if (!player || !victim || victim == player || !damage || player->getClass() != CLASS_REAPER ||
++        if (!player || !victim || victim == player || !damage || !UsesAscensionClassMechanics(player, CLASS_REAPER) ||
+             !player->HasAura(SPELL_DEATHSTALKER_SPEED, player->GetGUID()))
+             return;
+ 
+@@ -251,20 +252,21 @@ public:
  
      void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
      {
@@ -6037,7 +6055,7 @@ index 1290ac52..e2967cb6 100644
              spell->GetScriptValue(SPELL_CRIMSON_STACK))
              caster->RemoveAurasDueToSpell(SPELL_CRIMSON_STACK, caster->GetGUID());
      }
-@@ -146,7 +148,8 @@ public:
+@@ -272,7 +274,8 @@ public:
      void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool) override
      {
          Player* player = spell->GetCaster()->ToPlayer();
@@ -6047,7 +6065,7 @@ index 1290ac52..e2967cb6 100644
              miss != SPELL_MISS_NONE || !target || target == player || player->IsFriendlyTo(target))
              return;
          uint32 id = spell->GetSpellInfo()->Id;
-@@ -179,7 +182,8 @@ class aura_ascension_gravesite : public AuraScript
+@@ -305,7 +308,8 @@ class aura_ascension_gravesite : public AuraScript
      {
          Unit* player = GetTarget();
          Unit* victim = event.GetActionTarget();
@@ -6057,7 +6075,7 @@ index 1290ac52..e2967cb6 100644
              event.GetActor() != player || !victim || victim == player || player->IsFriendlyTo(victim) ||
              !event.GetDamageInfo() || !event.GetDamageInfo()->GetDamage() ||
              !(event.GetHitMask() & PROC_HIT_CRITICAL) ||
-@@ -203,8 +207,8 @@ class aura_ascension_crimson_thirst : public AuraScript
+@@ -329,8 +333,8 @@ class aura_ascension_crimson_thirst : public AuraScript
      {
          Unit* player = GetTarget();
          Unit* victim = event.GetActionTarget();
@@ -6068,7 +6086,7 @@ index 1290ac52..e2967cb6 100644
              !player->IsFriendlyTo(victim) && event.GetDamageInfo() && event.GetDamageInfo()->GetDamage() &&
              (event.GetDamageInfo()->GetSchoolMask() & SPELL_SCHOOL_MASK_NORMAL);
      }
-@@ -273,7 +277,7 @@ class aura_ascension_ghostly_weapon : public AuraScript
+@@ -399,7 +403,7 @@ class aura_ascension_ghostly_weapon : public AuraScript
          Unit* victim = event.GetActionTarget();
          DamageInfo const* damage = event.GetDamageInfo();
          SpellInfo const* spell = event.GetSpellInfo();
@@ -6078,7 +6096,7 @@ index 1290ac52..e2967cb6 100644
              victim->IsAlive() && !owner->IsFriendlyTo(victim) && damage && damage->GetDamage() &&
              damage->GetDamageType() != DOT && (!spell || spell->Id != SPELL_GHOSTLY_WEAPON_FROST) &&
 diff --git a/src/server/coa/AscensionReaperSoulStrike.cpp b/src/server/coa/AscensionReaperSoulStrike.cpp
-index 47dc27ff..2a65dac9 100644
+index c4e7e79..84eee97 100644
 --- a/src/server/coa/AscensionReaperSoulStrike.cpp
 +++ b/src/server/coa/AscensionReaperSoulStrike.cpp
 @@ -1,6 +1,7 @@
@@ -6086,10 +6104,10 @@ index 47dc27ff..2a65dac9 100644
  
  #include "AscensionReaperSoulStrike.h"
 +#include "AscensionSpecialization.h"
+ #include "AscensionReaperSpectralScythe.h"
  #include "Player.h"
  #include "Spell.h"
- #include "SpellMgr.h"
-@@ -55,7 +56,7 @@ bool IsSoulStrikeHealingContract(SpellInfo const* leech, SpellInfo const* missin
+@@ -56,7 +57,7 @@ bool IsSoulStrikeHealingContract(SpellInfo const* leech, SpellInfo const* missin
  void HandleAscensionReaperSoulStrikeHit(Spell* spell, Player* player,
      Unit* target, uint8 missInfo)
  {
@@ -6150,17 +6168,17 @@ index 4595bb09..7aa8ea0b 100644
      }
  
 diff --git a/src/server/coa/AscensionReaperTalents.cpp b/src/server/coa/AscensionReaperTalents.cpp
-index 988c961e..f38f4769 100644
+index 5aa782b..04eeabc 100644
 --- a/src/server/coa/AscensionReaperTalents.cpp
 +++ b/src/server/coa/AscensionReaperTalents.cpp
 @@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
  #include "AscensionReaperTalents.h"
 +#include "AscensionSpecialization.h"
+ #include "AllCreatureScript.h"
  #include "CellImpl.h"
  #include "GridNotifiersImpl.h"
- #include "ObjectAccessor.h"
-@@ -192,7 +193,7 @@ class aura_ascension_reaper_dark_soul : public AuraScript
+@@ -195,7 +196,7 @@ class aura_ascension_reaper_dark_soul : public AuraScript
      bool Load() override
      {
          Player* player = GetUnitOwner() ? GetUnitOwner()->ToPlayer() : nullptr;
@@ -6169,7 +6187,7 @@ index 988c961e..f38f4769 100644
      }
  
      void UpdateStamina()
-@@ -346,7 +347,7 @@ class aura_ascension_harvester : public AuraScript
+@@ -349,7 +350,7 @@ class aura_ascension_harvester : public AuraScript
      {
          Unit* owner = GetTarget();
          Unit* victim = event.GetActionTarget();
@@ -6178,7 +6196,7 @@ index 988c961e..f38f4769 100644
              event.GetActor() == owner && victim && victim != owner && !owner->IsFriendlyTo(victim) &&
              event.GetDamageInfo() && event.GetDamageInfo()->GetDamage();
      }
-@@ -477,7 +478,8 @@ struct npc_ascension_reaper_spectral_warden : public ScriptedAI
+@@ -480,7 +481,8 @@ struct npc_ascension_reaper_spectral_warden : public ScriptedAI
              return;
  
          Player* owner = ObjectAccessor::GetPlayer(*me, me->GetOwnerGUID());
@@ -6188,7 +6206,25 @@ index 988c961e..f38f4769 100644
              return;
  
          SpellInfo const* lifeTap = sSpellMgr->GetSpellInfo(SPELL_LIFE_TAP);
-@@ -600,7 +602,7 @@ public:
+@@ -602,7 +604,7 @@ public:
+ 
+     void OnPlayerAfterGuardianInitStatsForLevel(Player* player, Guardian* guardian) override
+     {
+-        if (!player || player->getClass() != CLASS_REAPER || !guardian)
++        if (!player || !UsesAscensionClassMechanics(player, CLASS_REAPER) || !guardian)
+             return;
+         if (guardian->GetEntry() == NPC_SPECTRAL_WARDEN)
+             guardian->GetThreatMgr().RegisterRedirectThreat(SPELL_SPECTRAL_WARDEN, player->GetGUID(), 100);
+@@ -623,7 +625,7 @@ public:
+ 
+         Unit* owner = creature->GetOwner();
+         Player* player = owner ? owner->ToPlayer() : nullptr;
+-        if (!player || player->getClass() != CLASS_REAPER)
++        if (!player || !UsesAscensionClassMechanics(player, CLASS_REAPER))
+             return;
+ 
+         if (Aura* wardenOfTheLost = player->GetOwnedAura(SPELL_WARDEN_OF_THE_LOST, player->GetGUID()))
+@@ -640,7 +642,7 @@ public:
      void OnAuraApply(Unit* unit, Aura* aura) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -6197,7 +6233,7 @@ index 988c961e..f38f4769 100644
              aura->GetCasterGUID() != player->GetGUID() ||
              (aura->GetId() != SPELL_UNDERWALK && aura->GetId() != SPELL_BEYOND_THE_VEIL))
              return;
-@@ -614,7 +616,7 @@ public:
+@@ -654,7 +656,7 @@ public:
      void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode mode) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -6206,7 +6242,7 @@ index 988c961e..f38f4769 100644
              return;
          Aura* aura = application->GetBase();
          if (aura->GetCasterGUID() != player->GetGUID())
-@@ -632,11 +634,13 @@ public:
+@@ -672,11 +674,13 @@ public:
  
      void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
      {
@@ -6222,7 +6258,7 @@ index 988c961e..f38f4769 100644
              info->SpellFamilyName == 36 && index == EFFECT_0 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
              value += std::max(0.0f, caster->GetStat(STAT_STAMINA)) * 0.035f;
      }
-@@ -645,7 +649,7 @@ public:
+@@ -685,7 +689,7 @@ public:
  
  bool HandleAscensionReaperResource(Player* player, uint32 spellId, int32 amount)
  {
@@ -6231,7 +6267,7 @@ index 988c961e..f38f4769 100644
          return false;
      Aura* aura = player->GetAura(spellId, player->GetGUID());
      uint8 previous = aura ? aura->GetStackAmount() : 0;
-@@ -667,7 +671,7 @@ bool HandleAscensionReaperResource(Player* player, uint32 spellId, int32 amount)
+@@ -707,7 +711,7 @@ bool HandleAscensionReaperResource(Player* player, uint32 spellId, int32 amount)
  
  void ApplyAscensionReaperSoulInfusionGained(Player* player)
  {
@@ -6240,7 +6276,7 @@ index 988c961e..f38f4769 100644
          return;
  
      CastTalentTrigger(player, SPELL_DAMNED, SPELL_DAMNED_HASTE);
-@@ -677,7 +681,7 @@ void ApplyAscensionReaperSoulInfusionGained(Player* player)
+@@ -717,7 +721,7 @@ void ApplyAscensionReaperSoulInfusionGained(Player* player)
  
  void ApplyAscensionReaperSoulInfusionSpent(Player* player)
  {
