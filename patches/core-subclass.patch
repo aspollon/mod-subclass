@@ -8419,8 +8419,7 @@ index c6da9bee..a3d4aeee 100644
  #        Default:     "coa"
  #
  
--CoA.ClassModel = "coa"
-+CoA.ClassModel = "coa wcr"
+ CoA.ClassModel = "coa"
 +
 +#
 +#    CoA.WarcraftReborn.WotlkOnly
