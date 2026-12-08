@@ -1,5 +1,5 @@
 diff --git a/src/server/coa/AscensionBarbarian.cpp b/src/server/coa/AscensionBarbarian.cpp
-index 5294d74e4..c7a138e64 100644
+index 0ce97c1..ec4f33b 100644
 --- a/src/server/coa/AscensionBarbarian.cpp
 +++ b/src/server/coa/AscensionBarbarian.cpp
 @@ -2,6 +2,7 @@
@@ -10,7 +10,7 @@ index 5294d74e4..c7a138e64 100644
  #include "Item.h"
  #include "Player.h"
  #include "Random.h"
-@@ -70,7 +71,7 @@ void ApplyAscensionBarbarianSpellChanges(SpellInfo* info)
+@@ -67,7 +68,7 @@ void ApplyAscensionBarbarianSpellChanges(SpellInfo* info)
  
  void HandleAscensionBarbarianAura(Player* player, uint32 spellId, bool apply)
  {
@@ -19,7 +19,7 @@ index 5294d74e4..c7a138e64 100644
          return;
  
      uint32 helper = 0;
-@@ -141,7 +142,7 @@ void HandleAscensionBarbarianCast(Spell* spell)
+@@ -138,7 +139,7 @@ void HandleAscensionBarbarianCast(Spell* spell)
      if (!spell || spell->IsTriggered())
          return;
      Player* player = spell->GetCaster()->ToPlayer();
@@ -29,7 +29,7 @@ index 5294d74e4..c7a138e64 100644
  
      SpellInfo const* info = spell->GetSpellInfo();
 diff --git a/src/server/coa/AscensionBarbarianCompletion.cpp b/src/server/coa/AscensionBarbarianCompletion.cpp
-index f539b5641..4020d4e54 100644
+index 7c751ce..bc4899d 100644
 --- a/src/server/coa/AscensionBarbarianCompletion.cpp
 +++ b/src/server/coa/AscensionBarbarianCompletion.cpp
 @@ -2,6 +2,7 @@
@@ -40,7 +40,7 @@ index f539b5641..4020d4e54 100644
  #include "Creature.h"
  #include "DBCStores.h"
  #include "Item.h"
-@@ -22,7 +23,7 @@ namespace AscensionBarbarian
+@@ -24,7 +25,7 @@ namespace AscensionBarbarian
  Player* Owner(Unit* unit)
  {
      Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -49,7 +49,7 @@ index f539b5641..4020d4e54 100644
  }
  
  Unit* Ancestor(Player* player)
-@@ -40,7 +41,7 @@ public:
+@@ -42,7 +43,7 @@ public:
      void OnPetAddToWorld(Pet* pet) override
      {
          Player* player = pet ? pet->GetOwner() : nullptr;
@@ -58,7 +58,7 @@ index f539b5641..4020d4e54 100644
              return;
  
          uint32 const displayId = player->getRace() == RACE_DWARF ? 260901 : 173031;
-@@ -269,7 +270,7 @@ public:
+@@ -390,7 +391,7 @@ public:
      void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
      {
          Player const* player = caster ? caster->ToPlayer() : nullptr;
@@ -68,7 +68,7 @@ index f539b5641..4020d4e54 100644
          AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Player*>(player), info, index);
          if (!index && Family(info, 1, 262144) && player->HasAura(570242))
 diff --git a/src/server/coa/AscensionBarbarianEvents.cpp b/src/server/coa/AscensionBarbarianEvents.cpp
-index d1d6b17af..0c583d644 100644
+index bb0547a..e183d16 100644
 --- a/src/server/coa/AscensionBarbarianEvents.cpp
 +++ b/src/server/coa/AscensionBarbarianEvents.cpp
 @@ -1,6 +1,7 @@
@@ -79,7 +79,7 @@ index d1d6b17af..0c583d644 100644
  #include "Creature.h"
  #include "ObjectAccessor.h"
  #include "Player.h"
-@@ -400,7 +401,7 @@ public:
+@@ -435,7 +436,7 @@ public:
  private:
      static void Reward(Player* player, Unit* killed)
      {
@@ -89,7 +89,7 @@ index d1d6b17af..0c583d644 100644
          for (uint32 rank : {804765u, 807946u, 807947u, 807948u})
              if (player->HasSpell(rank))
 diff --git a/src/server/coa/AscensionBarbarianScaling.cpp b/src/server/coa/AscensionBarbarianScaling.cpp
-index 6ddd49eea..c7e5b935e 100644
+index 6ddd49e..c7e5b93 100644
 --- a/src/server/coa/AscensionBarbarianScaling.cpp
 +++ b/src/server/coa/AscensionBarbarianScaling.cpp
 @@ -1,6 +1,7 @@
@@ -110,7 +110,7 @@ index 6ddd49eea..c7e5b935e 100644
  
      SpellEffectInfo const& effect = info->Effects[EFFECT_0];
 diff --git a/src/server/coa/AscensionBloodmageBloodShards.cpp b/src/server/coa/AscensionBloodmageBloodShards.cpp
-index 64126d337..da5516437 100644
+index 64126d3..da55164 100644
 --- a/src/server/coa/AscensionBloodmageBloodShards.cpp
 +++ b/src/server/coa/AscensionBloodmageBloodShards.cpp
 @@ -1,6 +1,7 @@
@@ -133,7 +133,7 @@ index 64126d337..da5516437 100644
  
  uint8 Shards(Player* player)
 diff --git a/src/server/coa/AscensionBloodmageHemostasis.cpp b/src/server/coa/AscensionBloodmageHemostasis.cpp
-index 6130c6142..e78614d6e 100644
+index 6130c61..e78614d 100644
 --- a/src/server/coa/AscensionBloodmageHemostasis.cpp
 +++ b/src/server/coa/AscensionBloodmageHemostasis.cpp
 @@ -1,4 +1,5 @@
@@ -152,7 +152,7 @@ index 6130c6142..e78614d6e 100644
  
  Unit* HemostasisTarget(Player* player)
 diff --git a/src/server/coa/AscensionBloodmageSecondary.cpp b/src/server/coa/AscensionBloodmageSecondary.cpp
-index 28208b4a5..f1653d56a 100644
+index 28208b4..f1653d5 100644
 --- a/src/server/coa/AscensionBloodmageSecondary.cpp
 +++ b/src/server/coa/AscensionBloodmageSecondary.cpp
 @@ -1,5 +1,6 @@
@@ -238,7 +238,7 @@ index 28208b4a5..f1653d56a 100644
      }
  
 diff --git a/src/server/coa/AscensionBloodmageTalents.cpp b/src/server/coa/AscensionBloodmageTalents.cpp
-index 957b34bf4..bad9b4c81 100644
+index 957b34b..bad9b4c 100644
 --- a/src/server/coa/AscensionBloodmageTalents.cpp
 +++ b/src/server/coa/AscensionBloodmageTalents.cpp
 @@ -2,6 +2,7 @@
@@ -356,7 +356,7 @@ index 957b34bf4..bad9b4c81 100644
              player->GetTemporarySpellReplacement(SPELL_ACCURSED_FORM) != SPELL_BLOODGALE)
              return;
 diff --git a/src/server/coa/AscensionBloodmageVitality.cpp b/src/server/coa/AscensionBloodmageVitality.cpp
-index 2e381b2b4..b8c1aa1a3 100644
+index 2e381b2..b8c1aa1 100644
 --- a/src/server/coa/AscensionBloodmageVitality.cpp
 +++ b/src/server/coa/AscensionBloodmageVitality.cpp
 @@ -2,6 +2,7 @@
@@ -405,7 +405,7 @@ index 2e381b2b4..b8c1aa1a3 100644
      }
  
 diff --git a/src/server/coa/AscensionChronomancerMovement.cpp b/src/server/coa/AscensionChronomancerMovement.cpp
-index ae5b70781..274e6b20a 100644
+index ae5b707..274e6b2 100644
 --- a/src/server/coa/AscensionChronomancerMovement.cpp
 +++ b/src/server/coa/AscensionChronomancerMovement.cpp
 @@ -1,4 +1,5 @@
@@ -434,7 +434,7 @@ index ae5b70781..274e6b20a 100644
      }
  
 diff --git a/src/server/coa/AscensionChronomancerRipple.cpp b/src/server/coa/AscensionChronomancerRipple.cpp
-index eba659107..98ba5bf73 100644
+index eba6591..98ba5bf 100644
 --- a/src/server/coa/AscensionChronomancerRipple.cpp
 +++ b/src/server/coa/AscensionChronomancerRipple.cpp
 @@ -1,4 +1,5 @@
@@ -464,7 +464,7 @@ index eba659107..98ba5bf73 100644
              caster->GetMap() == target->GetMap() && caster->InSamePhase(target) && caster->IsValidAttackTarget(target))
              caster->CastSpell(target, EndOfTimeRelease, true);
 diff --git a/src/server/coa/AscensionChronomancerSecondary.cpp b/src/server/coa/AscensionChronomancerSecondary.cpp
-index 8c2767ad7..ce247c7b7 100644
+index 8c2767a..ce247c7 100644
 --- a/src/server/coa/AscensionChronomancerSecondary.cpp
 +++ b/src/server/coa/AscensionChronomancerSecondary.cpp
 @@ -1,4 +1,5 @@
@@ -492,7 +492,7 @@ index 8c2767ad7..ce247c7b7 100644
  
      void Sync(AuraEffect const*, AuraEffectHandleModes)
 diff --git a/src/server/coa/AscensionChronomancerTalents.cpp b/src/server/coa/AscensionChronomancerTalents.cpp
-index 28c02f475..4496bceba 100644
+index 28c02f4..4496bce 100644
 --- a/src/server/coa/AscensionChronomancerTalents.cpp
 +++ b/src/server/coa/AscensionChronomancerTalents.cpp
 @@ -1,5 +1,6 @@
@@ -531,7 +531,7 @@ index 28c02f475..4496bceba 100644
          if (info->Id == SPELL_ROLL_BACK && !spell->IsTriggered())
          {
 diff --git a/src/server/coa/AscensionChronomancerTime.cpp b/src/server/coa/AscensionChronomancerTime.cpp
-index 28a7b4b9e..f6ff5eb8c 100644
+index 28a7b4b..f6ff5eb 100644
 --- a/src/server/coa/AscensionChronomancerTime.cpp
 +++ b/src/server/coa/AscensionChronomancerTime.cpp
 @@ -1,5 +1,6 @@
@@ -551,7 +551,7 @@ index 28a7b4b9e..f6ff5eb8c 100644
  
  bool IsRank(uint32 spell, uint32 root)
 diff --git a/src/server/coa/AscensionClassMechanics.cpp b/src/server/coa/AscensionClassMechanics.cpp
-index 98ff9cede..267d4b820 100644
+index 98ff9ce..267d4b8 100644
 --- a/src/server/coa/AscensionClassMechanics.cpp
 +++ b/src/server/coa/AscensionClassMechanics.cpp
 @@ -7,6 +7,7 @@
@@ -968,7 +968,7 @@ index 98ff9cede..267d4b820 100644
          RefreshRangerEludePenalty(player);
  }
 diff --git a/src/server/coa/AscensionClassMechanics12To17.cpp b/src/server/coa/AscensionClassMechanics12To17.cpp
-index 80aedc00e..186df588a 100644
+index 80aedc0..186df58 100644
 --- a/src/server/coa/AscensionClassMechanics12To17.cpp
 +++ b/src/server/coa/AscensionClassMechanics12To17.cpp
 @@ -1,6 +1,7 @@
@@ -1131,7 +1131,7 @@ index 80aedc00e..186df588a 100644
      }
  }
 diff --git a/src/server/coa/AscensionClassMechanics19To25.cpp b/src/server/coa/AscensionClassMechanics19To25.cpp
-index b1da42bee..990c63d1d 100644
+index b1da42b..990c63d 100644
 --- a/src/server/coa/AscensionClassMechanics19To25.cpp
 +++ b/src/server/coa/AscensionClassMechanics19To25.cpp
 @@ -1,6 +1,7 @@
@@ -1170,7 +1170,7 @@ index b1da42bee..990c63d1d 100644
          spell->GetSpellInfo()->SpellFamilyName != std::uint32_t(CLASS_MONK) + 6 ||
          target == player || missInfo != SPELL_MISS_NONE || !damage ||
 diff --git a/src/server/coa/AscensionClassMechanics26To32.cpp b/src/server/coa/AscensionClassMechanics26To32.cpp
-index 3d485779e..5807c49d5 100644
+index 3d48577..5807c49 100644
 --- a/src/server/coa/AscensionClassMechanics26To32.cpp
 +++ b/src/server/coa/AscensionClassMechanics26To32.cpp
 @@ -2,6 +2,7 @@
@@ -1280,7 +1280,7 @@ index 3d485779e..5807c49d5 100644
  
 diff --git a/src/server/coa/AscensionClassServiceBridge.h b/src/server/coa/AscensionClassServiceBridge.h
 new file mode 100644
-index 000000000..feb41231f
+index 0000000..feb4123
 --- /dev/null
 +++ b/src/server/coa/AscensionClassServiceBridge.h
 @@ -0,0 +1,19 @@
@@ -1304,7 +1304,7 @@ index 000000000..feb41231f
 +    bool SetTalentRank(Player* player, AscensionCompatData::CoATalentEntry const& entry, uint32 rank, std::string& error);
 +}
 diff --git a/src/server/coa/AscensionCoATalentData.cpp b/src/server/coa/AscensionCoATalentData.cpp
-index 03ab9b659..f8c27bf8c 100644
+index 03ab9b6..f8c27bf 100644
 --- a/src/server/coa/AscensionCoATalentData.cpp
 +++ b/src/server/coa/AscensionCoATalentData.cpp
 @@ -1,6 +1,8 @@
@@ -1403,7 +1403,7 @@ index 03ab9b659..f8c27bf8c 100644
          }
  
 diff --git a/src/server/coa/AscensionCoATalentData.h b/src/server/coa/AscensionCoATalentData.h
-index 04c30ac05..5e383eb50 100644
+index 04c30ac..5e383eb 100644
 --- a/src/server/coa/AscensionCoATalentData.h
 +++ b/src/server/coa/AscensionCoATalentData.h
 @@ -7,6 +7,20 @@
@@ -1445,7 +1445,7 @@ index 04c30ac05..5e383eb50 100644
  extern std::vector<CoAAutomaticDependency> CoAAutomaticDependencies;
  extern std::vector<CoASpecialization> CoASpecializations;
 diff --git a/src/server/coa/AscensionCoATalentState.cpp b/src/server/coa/AscensionCoATalentState.cpp
-index ff3d151f1..18f7487e8 100644
+index ff3d151..18f7487 100644
 --- a/src/server/coa/AscensionCoATalentState.cpp
 +++ b/src/server/coa/AscensionCoATalentState.cpp
 @@ -66,7 +66,7 @@ std::vector<std::uint32_t> SpecializationSlotRecord(SpecializationSlot const& sl
@@ -1597,7 +1597,7 @@ index ff3d151f1..18f7487e8 100644
  {
      std::vector<std::uint8_t> out;
 diff --git a/src/server/coa/AscensionCoATalentState.h b/src/server/coa/AscensionCoATalentState.h
-index 1f32ce543..a20af6869 100644
+index 1f32ce5..a20af68 100644
 --- a/src/server/coa/AscensionCoATalentState.h
 +++ b/src/server/coa/AscensionCoATalentState.h
 @@ -38,9 +38,57 @@ std::uint32_t KnownRank(AscensionCompatData::CoATalentEntry const& entry, HasSpe
@@ -1668,7 +1668,7 @@ index 1f32ce543..a20af6869 100644
  
  bool ParseKnownEntriesUpload(std::uint8_t const* data, std::size_t size, std::vector<KnownEntry>& known);
 diff --git a/src/server/coa/AscensionCompat.cpp b/src/server/coa/AscensionCompat.cpp
-index c450924bf..661530f36 100644
+index a3e9a1c..f04d0af 100644
 --- a/src/server/coa/AscensionCompat.cpp
 +++ b/src/server/coa/AscensionCompat.cpp
 @@ -4,6 +4,7 @@
@@ -2968,7 +2968,7 @@ index c450924bf..661530f36 100644
    std::map<uint32, CosmeticPetCategory> _petCategories;
    std::unordered_map<uint32, uint32> _petTokens;
    std::unordered_map<uint32, AppearanceInfo> _appearances;
-@@ -10759,7 +11139,7 @@ public:
+@@ -10760,7 +11140,7 @@ public:
        uint8& err, uint16& dest) override
    {
        if (!ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED) ||
@@ -2977,7 +2977,7 @@ index c450924bf..661530f36 100644
            return true;
  
        uint8 result = player->CanEquipItem(slot, dest, item, false, false);
-@@ -10848,7 +11228,7 @@ public:
+@@ -10849,7 +11229,7 @@ public:
        return;
  
      auto& service = AscensionClassService::Instance();
@@ -2986,7 +2986,7 @@ index c450924bf..661530f36 100644
          std::find(AscensionWildcard::SPECIALIZATION_SWAP_SPELLS.begin(),
                    AscensionWildcard::SPECIALIZATION_SWAP_SPELLS.end(), spellId) !=
              AscensionWildcard::SPECIALIZATION_SWAP_SPELLS.end())
-@@ -12512,24 +12892,40 @@ bool AscensionCosmeticPetTokens::AvailableOnRealm(uint32 itemId)
+@@ -12513,24 +12893,40 @@ bool AscensionCosmeticPetTokens::AvailableOnRealm(uint32 itemId)
      return AscensionCollectionService::Instance().CosmeticPetTokenAvailableHere(itemId);
  }
  
@@ -3033,7 +3033,7 @@ index c450924bf..661530f36 100644
          return 0;
  
      if (uint32 const active = AscensionClassService::Instance().GetActiveSpecialization(player))
-@@ -12567,6 +12963,83 @@ std::string AscensionSpecializationSwitchRefusal(Player* player, uint32 activeSp
+@@ -12568,6 +12964,83 @@ std::string AscensionSpecializationSwitchRefusal(Player* player, uint32 activeSp
      return SpecializationSwitchRefusal(player, activeSpecializationId, requestedSpecializationId);
  }
  
@@ -3117,7 +3117,7 @@ index c450924bf..661530f36 100644
  void ClearAscensionSpecializationSlots(Player* player)
  {
      if (player)
-@@ -12578,14 +13051,13 @@ uint32 ForgetAscensionClassTalents(Player* player)
+@@ -12579,14 +13052,13 @@ uint32 ForgetAscensionClassTalents(Player* player)
      if (!player || !IsAscensionCustomClass(player))
          return 0;
  
@@ -3136,7 +3136,7 @@ index c450924bf..661530f36 100644
          for (uint32 spellId : entry->SpellIds)
              if (spellId && player->HasSpell(spellId))
              {
-@@ -12627,7 +13099,7 @@ bool RestoreAscensionSpecializationSignature(Player* player)
+@@ -12628,7 +13100,7 @@ bool RestoreAscensionSpecializationSignature(Player* player)
      auto const specialization = std::find_if(AscensionCompatData::CoASpecializations.begin(),
          AscensionCompatData::CoASpecializations.end(), [player, active](auto const& row)
          {
@@ -3145,7 +3145,7 @@ index c450924bf..661530f36 100644
          });
      if (specialization == AscensionCompatData::CoASpecializations.end())
          return false;
-@@ -12654,12 +13126,84 @@ bool RestoreAscensionSpecializationSignature(Player* player)
+@@ -12655,12 +13127,84 @@ bool RestoreAscensionSpecializationSignature(Player* player)
      return true;
  }
  
@@ -3230,7 +3230,7 @@ index c450924bf..661530f36 100644
  uint32 SynchronizeAscensionTalentReplacements(Player* player)
  {
      return player ? AscensionClassService::Instance().SynchronizeTalentReplacements(player) : 0;
-@@ -12668,15 +13212,18 @@ uint32 SynchronizeAscensionTalentReplacements(Player* player)
+@@ -12669,15 +13213,18 @@ uint32 SynchronizeAscensionTalentReplacements(Player* player)
  bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank)
  {
      AscensionCompatData::CoATalentEntry const* entry = FindAscensionTalentEntry(entryId);
@@ -3252,7 +3252,7 @@ index c450924bf..661530f36 100644
          return false;
  
      uint32 const selectedSpellId = rank > 0 ? entry->SpellIds[rank - 1] : 0;
-@@ -12687,7 +13234,7 @@ bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank)
+@@ -12688,7 +13235,7 @@ bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank)
      if (rank > 0 && freeChoiceGroup)
      {
          if (AscensionClassService::ClassProgressionIndex const* cls =
@@ -3261,7 +3261,7 @@ index c450924bf..661530f36 100644
              for (AscensionCompatData::CoATalentEntry const* other : cls->selectableFreeTalents)
                  if (other->SpecId == entry->SpecId && other->EntryId != entryId &&
                      AscensionClassService::GetSelectableFreeGroup(other->EntryId) == freeChoiceGroup)
-@@ -12804,6 +13351,16 @@ public:
+@@ -12805,6 +13352,16 @@ public:
    }
  };
  
@@ -3278,7 +3278,7 @@ index c450924bf..661530f36 100644
  void AppendConfiguredClientConfigs(AscensionClientConfig& config) {
    AppendAscensionClientConfigList(ascensionCompatConfig.GetConfigValue<std::string>(
                                        AscensionCompatConfig::CLIENT_BOOLEAN_CONFIGS),
-@@ -12813,6 +13370,290 @@ void AppendConfiguredClientConfigs(AscensionClientConfig& config) {
+@@ -12814,6 +13371,290 @@ void AppendConfiguredClientConfigs(AscensionClientConfig& config) {
                                    config.Integers);
  }
  
@@ -3569,7 +3569,7 @@ index c450924bf..661530f36 100644
  void AddAscensionCompatScripts() {
    MountDisplayFallback::Owner.store(&CollectionMountDisplay, std::memory_order_relaxed);
    Ascension::ClientItemPatches::Instance().Register(ITEM_HEARTWOOD_KEY);
-@@ -12863,6 +13704,10 @@ void AddAscensionCompatScripts() {
+@@ -12864,6 +13705,10 @@ void AddAscensionCompatScripts() {
    new AscensionCompatWorldScript();
    new AscensionCompatAllCreatureScript();
    new AscensionCompatPetScript();
@@ -3581,7 +3581,7 @@ index c450924bf..661530f36 100644
  
  bool IsAscensionVanityItem(uint32 itemId)
 diff --git a/src/server/coa/AscensionCultist.cpp b/src/server/coa/AscensionCultist.cpp
-index 69c6f9aa6..381d8a8ea 100644
+index 69c6f9a..381d8a8 100644
 --- a/src/server/coa/AscensionCultist.cpp
 +++ b/src/server/coa/AscensionCultist.cpp
 @@ -1,6 +1,8 @@
@@ -3623,7 +3623,7 @@ index 69c6f9aa6..381d8a8ea 100644
      if (delta < 0 && player->HasAura(Madness) && !force)
          return true;
 diff --git a/src/server/coa/AscensionFelsworn.cpp b/src/server/coa/AscensionFelsworn.cpp
-index d3a9fb52c..edcf65e41 100644
+index d3a9fb5..edcf65e 100644
 --- a/src/server/coa/AscensionFelsworn.cpp
 +++ b/src/server/coa/AscensionFelsworn.cpp
 @@ -1,6 +1,7 @@
@@ -3667,7 +3667,7 @@ index d3a9fb52c..edcf65e41 100644
      }
      void OnPlayerLogout(Player* player) override
 diff --git a/src/server/coa/AscensionFreepick.cpp b/src/server/coa/AscensionFreepick.cpp
-index e6d629d8a..23eeaa7d0 100644
+index e6d629d..23eeaa7 100644
 --- a/src/server/coa/AscensionFreepick.cpp
 +++ b/src/server/coa/AscensionFreepick.cpp
 @@ -44,6 +44,7 @@ Realm ReadRealm()
@@ -3679,7 +3679,7 @@ index e6d629d8a..23eeaa7d0 100644
          realm.Live = true;
      std::string const model = sConfigMgr->GetOption<std::string>("CoA.ClassModel", "coa");
 diff --git a/src/server/coa/AscensionFreepickRules.h b/src/server/coa/AscensionFreepickRules.h
-index fa5f6de0a..163cf47de 100644
+index fa5f6de..163cf47 100644
 --- a/src/server/coa/AscensionFreepickRules.h
 +++ b/src/server/coa/AscensionFreepickRules.h
 @@ -161,6 +161,8 @@ struct Realm
@@ -3692,7 +3692,7 @@ index fa5f6de0a..163cf47de 100644
  };
  
 diff --git a/src/server/coa/AscensionGuardianAbilities.cpp b/src/server/coa/AscensionGuardianAbilities.cpp
-index f8663df81..3ecb8ef65 100644
+index f8663df..3ecb8ef 100644
 --- a/src/server/coa/AscensionGuardianAbilities.cpp
 +++ b/src/server/coa/AscensionGuardianAbilities.cpp
 @@ -2,6 +2,7 @@
@@ -3713,7 +3713,7 @@ index f8663df81..3ecb8ef65 100644
  
      void Before()
 diff --git a/src/server/coa/AscensionGuardianCompletion.cpp b/src/server/coa/AscensionGuardianCompletion.cpp
-index 9e6d434ed..866d57985 100644
+index 9e6d434..866d579 100644
 --- a/src/server/coa/AscensionGuardianCompletion.cpp
 +++ b/src/server/coa/AscensionGuardianCompletion.cpp
 @@ -3,6 +3,7 @@
@@ -3749,7 +3749,7 @@ index 9e6d434ed..866d57985 100644
          uint32 id = info->Id;
          if (!index && AscensionGuardian::Ram(id))
 diff --git a/src/server/coa/AscensionGuardianDrums.cpp b/src/server/coa/AscensionGuardianDrums.cpp
-index f0610b34e..1e1d6079b 100644
+index f0610b3..1e1d607 100644
 --- a/src/server/coa/AscensionGuardianDrums.cpp
 +++ b/src/server/coa/AscensionGuardianDrums.cpp
 @@ -1,5 +1,6 @@
@@ -3769,7 +3769,7 @@ index f0610b34e..1e1d6079b 100644
  
      void Skip(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionGuardianFavor.cpp b/src/server/coa/AscensionGuardianFavor.cpp
-index 38fd0bc59..de16b135e 100644
+index 38fd0bc..de16b13 100644
 --- a/src/server/coa/AscensionGuardianFavor.cpp
 +++ b/src/server/coa/AscensionGuardianFavor.cpp
 @@ -1,5 +1,6 @@
@@ -3789,7 +3789,7 @@ index 38fd0bc59..de16b135e 100644
                  (event.GetDamageInfo() && (event.GetHitMask() & PROC_HIT_CRITICAL)) ||
                  ((event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK) &&
 diff --git a/src/server/coa/AscensionGuardianResources.cpp b/src/server/coa/AscensionGuardianResources.cpp
-index 501d364b3..fa42f77e9 100644
+index 501d364..fa42f77 100644
 --- a/src/server/coa/AscensionGuardianResources.cpp
 +++ b/src/server/coa/AscensionGuardianResources.cpp
 @@ -2,6 +2,7 @@
@@ -3819,7 +3819,7 @@ index 501d364b3..fa42f77e9 100644
  
      switch (id)
 diff --git a/src/server/coa/AscensionGuardianStandards.cpp b/src/server/coa/AscensionGuardianStandards.cpp
-index 8459d6598..cd2461564 100644
+index 8459d65..cd24615 100644
 --- a/src/server/coa/AscensionGuardianStandards.cpp
 +++ b/src/server/coa/AscensionGuardianStandards.cpp
 @@ -1,6 +1,7 @@
@@ -3867,7 +3867,7 @@ index 8459d6598..cd2461564 100644
      void Reclaim(SpellEffIndex index)
      {
 diff --git a/src/server/coa/AscensionGuardianTalents.cpp b/src/server/coa/AscensionGuardianTalents.cpp
-index 301a8b183..7e46a9095 100644
+index 301a8b1..7e46a90 100644
 --- a/src/server/coa/AscensionGuardianTalents.cpp
 +++ b/src/server/coa/AscensionGuardianTalents.cpp
 @@ -1,6 +1,7 @@
@@ -3910,7 +3910,7 @@ index 301a8b183..7e46a9095 100644
      }
  };
 diff --git a/src/server/coa/AscensionHeroMissileBarrage.cpp b/src/server/coa/AscensionHeroMissileBarrage.cpp
-index 58a80412d..5dac33e4f 100644
+index 58a8041..5dac33e 100644
 --- a/src/server/coa/AscensionHeroMissileBarrage.cpp
 +++ b/src/server/coa/AscensionHeroMissileBarrage.cpp
 @@ -1,5 +1,6 @@
@@ -3930,7 +3930,7 @@ index 58a80412d..5dac33e4f 100644
  
          if (SpellInfo const* missiles = HighestKnownArcaneMissiles(player))
 diff --git a/src/server/coa/AscensionNecromancer.cpp b/src/server/coa/AscensionNecromancer.cpp
-index d2ab779e5..ddc25ebd0 100644
+index d2ab779..ddc25eb 100644
 --- a/src/server/coa/AscensionNecromancer.cpp
 +++ b/src/server/coa/AscensionNecromancer.cpp
 @@ -1,6 +1,7 @@
@@ -3951,7 +3951,7 @@ index d2ab779e5..ddc25ebd0 100644
  NecromancerState& State(Player* player)
  {
 diff --git a/src/server/coa/AscensionNecromancerSummons.cpp b/src/server/coa/AscensionNecromancerSummons.cpp
-index 91b9b748e..b002269c0 100644
+index 91b9b74..b002269 100644
 --- a/src/server/coa/AscensionNecromancerSummons.cpp
 +++ b/src/server/coa/AscensionNecromancerSummons.cpp
 @@ -2,6 +2,7 @@
@@ -3972,7 +3972,7 @@ index 91b9b748e..b002269c0 100644
          _owner = player->GetGUID();
          _spell = me->GetUInt32Value(UNIT_CREATED_BY_SPELL);
 diff --git a/src/server/coa/AscensionPrimalistBarrier.cpp b/src/server/coa/AscensionPrimalistBarrier.cpp
-index ca139528b..4e6ef3c03 100644
+index ca13952..4e6ef3c 100644
 --- a/src/server/coa/AscensionPrimalistBarrier.cpp
 +++ b/src/server/coa/AscensionPrimalistBarrier.cpp
 @@ -1,5 +1,6 @@
@@ -4021,7 +4021,7 @@ index ca139528b..4e6ef3c03 100644
  
      void Restore()
 diff --git a/src/server/coa/AscensionPrimalistBloodyClaws.cpp b/src/server/coa/AscensionPrimalistBloodyClaws.cpp
-index 57a50a61b..8cc36eb80 100644
+index 57a50a6..8cc36eb 100644
 --- a/src/server/coa/AscensionPrimalistBloodyClaws.cpp
 +++ b/src/server/coa/AscensionPrimalistBloodyClaws.cpp
 @@ -1,5 +1,6 @@
@@ -4041,7 +4041,7 @@ index 57a50a61b..8cc36eb80 100644
              !pet->IsFriendlyTo(victim) && damage && damage->GetDamage();
      }
 diff --git a/src/server/coa/AscensionPrimalistBones.cpp b/src/server/coa/AscensionPrimalistBones.cpp
-index dd17b5fec..5aa7fb9b3 100644
+index dd17b5f..5aa7fb9 100644
 --- a/src/server/coa/AscensionPrimalistBones.cpp
 +++ b/src/server/coa/AscensionPrimalistBones.cpp
 @@ -1,5 +1,6 @@
@@ -4073,7 +4073,7 @@ index dd17b5fec..5aa7fb9b3 100644
      SpellCastResult CheckPet()
      {
 diff --git a/src/server/coa/AscensionPrimalistBoons.cpp b/src/server/coa/AscensionPrimalistBoons.cpp
-index c60939ce2..79c98dc34 100644
+index c60939c..79c98dc 100644
 --- a/src/server/coa/AscensionPrimalistBoons.cpp
 +++ b/src/server/coa/AscensionPrimalistBoons.cpp
 @@ -1,5 +1,6 @@
@@ -4093,7 +4093,7 @@ index c60939ce2..79c98dc34 100644
  
  bool IsPetCopy(Unit* target, Unit* caster)
 diff --git a/src/server/coa/AscensionPrimalistBoulder.cpp b/src/server/coa/AscensionPrimalistBoulder.cpp
-index 19c3ef85a..22ae2a3cb 100644
+index 19c3ef8..22ae2a3 100644
 --- a/src/server/coa/AscensionPrimalistBoulder.cpp
 +++ b/src/server/coa/AscensionPrimalistBoulder.cpp
 @@ -1,5 +1,6 @@
@@ -4113,7 +4113,7 @@ index 19c3ef85a..22ae2a3cb 100644
              result = SPELL_FAILED_SPELL_IN_PROGRESS;
      }
 diff --git a/src/server/coa/AscensionPrimalistCataclysm.cpp b/src/server/coa/AscensionPrimalistCataclysm.cpp
-index 5c5af8453..1e8b4d82e 100644
+index 5c5af84..1e8b4d8 100644
 --- a/src/server/coa/AscensionPrimalistCataclysm.cpp
 +++ b/src/server/coa/AscensionPrimalistCataclysm.cpp
 @@ -1,5 +1,6 @@
@@ -4134,7 +4134,7 @@ index 5c5af8453..1e8b4d82e 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistCrushingEarth.cpp b/src/server/coa/AscensionPrimalistCrushingEarth.cpp
-index 8db5abc71..5c2e2ece6 100644
+index 8db5abc..5c2e2ec 100644
 --- a/src/server/coa/AscensionPrimalistCrushingEarth.cpp
 +++ b/src/server/coa/AscensionPrimalistCrushingEarth.cpp
 @@ -1,5 +1,6 @@
@@ -4155,7 +4155,7 @@ index 8db5abc71..5c2e2ece6 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistDruidTraining.cpp b/src/server/coa/AscensionPrimalistDruidTraining.cpp
-index 187b3c1f3..be53254a0 100644
+index 187b3c1..be53254 100644
 --- a/src/server/coa/AscensionPrimalistDruidTraining.cpp
 +++ b/src/server/coa/AscensionPrimalistDruidTraining.cpp
 @@ -1,5 +1,6 @@
@@ -4176,7 +4176,7 @@ index 187b3c1f3..be53254a0 100644
              !owner->IsFriendlyTo(victim) && damage && damage->GetDamage();
      }
 diff --git a/src/server/coa/AscensionPrimalistEarthmotherRoar.cpp b/src/server/coa/AscensionPrimalistEarthmotherRoar.cpp
-index 94072c145..a8b73b2d5 100644
+index 94072c1..a8b73b2 100644
 --- a/src/server/coa/AscensionPrimalistEarthmotherRoar.cpp
 +++ b/src/server/coa/AscensionPrimalistEarthmotherRoar.cpp
 @@ -1,5 +1,6 @@
@@ -4196,7 +4196,7 @@ index 94072c145..a8b73b2d5 100644
  
      void Heal()
 diff --git a/src/server/coa/AscensionPrimalistEarthsGuidance.cpp b/src/server/coa/AscensionPrimalistEarthsGuidance.cpp
-index 950705cf8..033dc733e 100644
+index 950705c..033dc73 100644
 --- a/src/server/coa/AscensionPrimalistEarthsGuidance.cpp
 +++ b/src/server/coa/AscensionPrimalistEarthsGuidance.cpp
 @@ -1,5 +1,6 @@
@@ -4218,7 +4218,7 @@ index 950705cf8..033dc733e 100644
          if (HealInfo const* heal = event.GetHealInfo())
              return heal->GetEffectiveHeal() > 0;
 diff --git a/src/server/coa/AscensionPrimalistEarthshaker.cpp b/src/server/coa/AscensionPrimalistEarthshaker.cpp
-index e2281827f..4056194d3 100644
+index e228182..4056194 100644
 --- a/src/server/coa/AscensionPrimalistEarthshaker.cpp
 +++ b/src/server/coa/AscensionPrimalistEarthshaker.cpp
 @@ -1,5 +1,6 @@
@@ -4238,7 +4238,7 @@ index e2281827f..4056194d3 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistEarthshaping.cpp b/src/server/coa/AscensionPrimalistEarthshaping.cpp
-index ea8502f72..571f820a1 100644
+index ea8502f..571f820 100644
 --- a/src/server/coa/AscensionPrimalistEarthshaping.cpp
 +++ b/src/server/coa/AscensionPrimalistEarthshaping.cpp
 @@ -1,6 +1,7 @@
@@ -4259,7 +4259,7 @@ index ea8502f72..571f820a1 100644
  
  void SynchronizeEarthshapingHelpers(Unit* owner, bool remove)
 diff --git a/src/server/coa/AscensionPrimalistEmeraldWill.cpp b/src/server/coa/AscensionPrimalistEmeraldWill.cpp
-index 56459b991..886717265 100644
+index 56459b9..8867172 100644
 --- a/src/server/coa/AscensionPrimalistEmeraldWill.cpp
 +++ b/src/server/coa/AscensionPrimalistEmeraldWill.cpp
 @@ -1,5 +1,6 @@
@@ -4282,7 +4282,7 @@ index 56459b991..886717265 100644
              return;
          int32 type = info->Effects[effect].MiscValue;
 diff --git a/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp b/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp
-index 64c3dd20f..2362fadc8 100644
+index 64c3dd2..2362fad 100644
 --- a/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp
 +++ b/src/server/coa/AscensionPrimalistEmpoweredBoons.cpp
 @@ -1,5 +1,6 @@
@@ -4303,7 +4303,7 @@ index 64c3dd20f..2362fadc8 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistGeomancy.cpp b/src/server/coa/AscensionPrimalistGeomancy.cpp
-index f0685fea4..0b20e9519 100644
+index f0685fe..0b20e95 100644
 --- a/src/server/coa/AscensionPrimalistGeomancy.cpp
 +++ b/src/server/coa/AscensionPrimalistGeomancy.cpp
 @@ -1,5 +1,6 @@
@@ -4332,7 +4332,7 @@ index f0685fea4..0b20e9519 100644
              source->GetSpellInfo()->SpellFamilyName == 37 &&
              sSpellMgr->GetFirstSpellInChain(source->GetSpellInfo()->Id) == StoneshardFirst &&
 diff --git a/src/server/coa/AscensionPrimalistGuidance.cpp b/src/server/coa/AscensionPrimalistGuidance.cpp
-index d6f50dee2..ed0d0ed2e 100644
+index d6f50de..ed0d0ed 100644
 --- a/src/server/coa/AscensionPrimalistGuidance.cpp
 +++ b/src/server/coa/AscensionPrimalistGuidance.cpp
 @@ -1,5 +1,6 @@
@@ -4388,7 +4388,7 @@ index d6f50dee2..ed0d0ed2e 100644
  
      void Reduce(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionPrimalistHeavyEarth.cpp b/src/server/coa/AscensionPrimalistHeavyEarth.cpp
-index 7dbe8d15c..86fca02b0 100644
+index 7dbe8d1..86fca02 100644
 --- a/src/server/coa/AscensionPrimalistHeavyEarth.cpp
 +++ b/src/server/coa/AscensionPrimalistHeavyEarth.cpp
 @@ -1,5 +1,6 @@
@@ -4419,7 +4419,7 @@ index 7dbe8d15c..86fca02b0 100644
              (spell->Id == GeodeBarrageDamage || spell->GetFirstRankSpell()->Id == Stoneshard) &&
              damage && damage->GetDamage() && damage->GetDamageType() != DOT;
 diff --git a/src/server/coa/AscensionPrimalistJourney.cpp b/src/server/coa/AscensionPrimalistJourney.cpp
-index 4010b1cf4..1b934a2b5 100644
+index 4010b1c..1b934a2 100644
 --- a/src/server/coa/AscensionPrimalistJourney.cpp
 +++ b/src/server/coa/AscensionPrimalistJourney.cpp
 @@ -1,5 +1,6 @@
@@ -4450,7 +4450,7 @@ index 4010b1cf4..1b934a2b5 100644
  
      bool Validate(SpellInfo const*) override { return ValidateSpellInfo({JourneyGround, CragDamage}); }
 diff --git a/src/server/coa/AscensionPrimalistJudgement.cpp b/src/server/coa/AscensionPrimalistJudgement.cpp
-index 22cc439eb..07aefacae 100644
+index 22cc439..07aefac 100644
 --- a/src/server/coa/AscensionPrimalistJudgement.cpp
 +++ b/src/server/coa/AscensionPrimalistJudgement.cpp
 @@ -1,5 +1,6 @@
@@ -4480,7 +4480,7 @@ index 22cc439eb..07aefacae 100644
              return;
          player->ApplySpellMod(MountainHammer, SPELLMOD_DAMAGE, hit.damage);
 diff --git a/src/server/coa/AscensionPrimalistLifeSpirit.cpp b/src/server/coa/AscensionPrimalistLifeSpirit.cpp
-index 37a8f8f49..768711366 100644
+index 37a8f8f..7687113 100644
 --- a/src/server/coa/AscensionPrimalistLifeSpirit.cpp
 +++ b/src/server/coa/AscensionPrimalistLifeSpirit.cpp
 @@ -1,5 +1,6 @@
@@ -4519,7 +4519,7 @@ index 37a8f8f49..768711366 100644
  
          AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Unit*>(owner)->ToPlayer(), info, index);
 diff --git a/src/server/coa/AscensionPrimalistLithicLance.cpp b/src/server/coa/AscensionPrimalistLithicLance.cpp
-index 8d7d6f287..c892f95ff 100644
+index 8d7d6f2..c892f95 100644
 --- a/src/server/coa/AscensionPrimalistLithicLance.cpp
 +++ b/src/server/coa/AscensionPrimalistLithicLance.cpp
 @@ -1,5 +1,6 @@
@@ -4548,7 +4548,7 @@ index 8d7d6f287..c892f95ff 100644
  
      void Consume()
 diff --git a/src/server/coa/AscensionPrimalistMountain.cpp b/src/server/coa/AscensionPrimalistMountain.cpp
-index 7e5a38187..cd76e51b3 100644
+index 7e5a381..cd76e51 100644
 --- a/src/server/coa/AscensionPrimalistMountain.cpp
 +++ b/src/server/coa/AscensionPrimalistMountain.cpp
 @@ -1,4 +1,5 @@
@@ -4577,7 +4577,7 @@ index 7e5a38187..cd76e51b3 100644
          if (crossedDown)
              owner->RemoveAurasDueToSpell(MountainBuff, owner->GetGUID());
 diff --git a/src/server/coa/AscensionPrimalistMountainAvatar.cpp b/src/server/coa/AscensionPrimalistMountainAvatar.cpp
-index 3f627e382..0b565e800 100644
+index 3f627e3..0b565e8 100644
 --- a/src/server/coa/AscensionPrimalistMountainAvatar.cpp
 +++ b/src/server/coa/AscensionPrimalistMountainAvatar.cpp
 @@ -1,5 +1,6 @@
@@ -4608,7 +4608,7 @@ index 3f627e382..0b565e800 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistMountainFury.cpp b/src/server/coa/AscensionPrimalistMountainFury.cpp
-index 5cd612ffc..20c8db685 100644
+index 5cd612f..20c8db6 100644
 --- a/src/server/coa/AscensionPrimalistMountainFury.cpp
 +++ b/src/server/coa/AscensionPrimalistMountainFury.cpp
 @@ -1,6 +1,7 @@
@@ -4638,7 +4638,7 @@ index 5cd612ffc..20c8db685 100644
  
      void Defend(SpellEffIndex)
 diff --git a/src/server/coa/AscensionPrimalistNeptulonWrath.cpp b/src/server/coa/AscensionPrimalistNeptulonWrath.cpp
-index 2e5ac1969..3e303570a 100644
+index 2e5ac19..3e30357 100644
 --- a/src/server/coa/AscensionPrimalistNeptulonWrath.cpp
 +++ b/src/server/coa/AscensionPrimalistNeptulonWrath.cpp
 @@ -1,5 +1,6 @@
@@ -4658,7 +4658,7 @@ index 2e5ac1969..3e303570a 100644
              value += std::clamp(caster->GetTotalAttackPowerValue(BASE_ATTACK) * 0.35f,
                  0.0f, float(std::numeric_limits<int32>::max() / 2));
 diff --git a/src/server/coa/AscensionPrimalistPendant.cpp b/src/server/coa/AscensionPrimalistPendant.cpp
-index 55179b16f..dba1f234e 100644
+index 55179b1..dba1f23 100644
 --- a/src/server/coa/AscensionPrimalistPendant.cpp
 +++ b/src/server/coa/AscensionPrimalistPendant.cpp
 @@ -1,5 +1,6 @@
@@ -4679,7 +4679,7 @@ index 55179b16f..dba1f234e 100644
              !owner->IsFriendlyTo(victim) && damage && damage->GetDamage() &&
              !(event.GetTypeMask() & PROC_FLAG_DONE_PERIODIC);
 diff --git a/src/server/coa/AscensionPrimalistPhysicalCrit.cpp b/src/server/coa/AscensionPrimalistPhysicalCrit.cpp
-index 07da5310b..08f435557 100644
+index 07da531..08f4355 100644
 --- a/src/server/coa/AscensionPrimalistPhysicalCrit.cpp
 +++ b/src/server/coa/AscensionPrimalistPhysicalCrit.cpp
 @@ -1,5 +1,6 @@
@@ -4699,7 +4699,7 @@ index 07da5310b..08f435557 100644
              info->GetSchoolMask() != SPELL_SCHOOL_MASK_NORMAL || !info->IsCritCapable() ||
              info->HasAttribute(SPELL_ATTR2_CANT_CRIT))
 diff --git a/src/server/coa/AscensionPrimalistPowerHammer.cpp b/src/server/coa/AscensionPrimalistPowerHammer.cpp
-index 1c13e0fb1..9bec54479 100644
+index 1c13e0f..9bec544 100644
 --- a/src/server/coa/AscensionPrimalistPowerHammer.cpp
 +++ b/src/server/coa/AscensionPrimalistPowerHammer.cpp
 @@ -1,5 +1,6 @@
@@ -4728,7 +4728,7 @@ index 1c13e0fb1..9bec54479 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistPrimalStrikes.cpp b/src/server/coa/AscensionPrimalistPrimalStrikes.cpp
-index 8ca32eb73..0745c9d1d 100644
+index 8ca32eb..0745c9d 100644
 --- a/src/server/coa/AscensionPrimalistPrimalStrikes.cpp
 +++ b/src/server/coa/AscensionPrimalistPrimalStrikes.cpp
 @@ -1,5 +1,6 @@
@@ -4750,7 +4750,7 @@ index 8ca32eb73..0745c9d1d 100644
              (damage->GetSchoolMask() & SPELL_SCHOOL_MASK_NORMAL) && (event.GetHitMask() & PROC_HIT_CRITICAL);
      }
 diff --git a/src/server/coa/AscensionPrimalistPulverize.cpp b/src/server/coa/AscensionPrimalistPulverize.cpp
-index fd200bd33..c2c25bbbc 100644
+index fd200bd..c2c25bb 100644
 --- a/src/server/coa/AscensionPrimalistPulverize.cpp
 +++ b/src/server/coa/AscensionPrimalistPulverize.cpp
 @@ -1,6 +1,7 @@
@@ -4772,7 +4772,7 @@ index fd200bd33..c2c25bbbc 100644
              miss != SPELL_MISS_NONE || !damage || !critical || !target ||
              target != spell->m_targets.GetUnitTarget() || !caster->HasAura(Pulverize, caster->GetGUID()) ||
 diff --git a/src/server/coa/AscensionPrimalistQuakingThane.cpp b/src/server/coa/AscensionPrimalistQuakingThane.cpp
-index 2f483e495..d662593eb 100644
+index 2f483e4..d662593 100644
 --- a/src/server/coa/AscensionPrimalistQuakingThane.cpp
 +++ b/src/server/coa/AscensionPrimalistQuakingThane.cpp
 @@ -1,5 +1,6 @@
@@ -4802,7 +4802,7 @@ index 2f483e495..d662593eb 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistRexxarMight.cpp b/src/server/coa/AscensionPrimalistRexxarMight.cpp
-index 6df71abb7..709dc8db2 100644
+index 6df71ab..709dc8d 100644
 --- a/src/server/coa/AscensionPrimalistRexxarMight.cpp
 +++ b/src/server/coa/AscensionPrimalistRexxarMight.cpp
 @@ -1,5 +1,6 @@
@@ -4840,7 +4840,7 @@ index 6df71abb7..709dc8db2 100644
  
          double amount = double(value) + 0.15 * std::max(0.0f, owner->GetTotalAttackPowerValue(BASE_ATTACK));
 diff --git a/src/server/coa/AscensionPrimalistRipsAndTears.cpp b/src/server/coa/AscensionPrimalistRipsAndTears.cpp
-index 2fc109f5d..bfc8104bc 100644
+index 2fc109f..bfc8104 100644
 --- a/src/server/coa/AscensionPrimalistRipsAndTears.cpp
 +++ b/src/server/coa/AscensionPrimalistRipsAndTears.cpp
 @@ -1,5 +1,6 @@
@@ -4860,7 +4860,7 @@ index 2fc109f5d..bfc8104bc 100644
              return;
          owner->CastSpell(owner, RipsRage, TRIGGERED_FULL_MASK);
 diff --git a/src/server/coa/AscensionPrimalistRunningInstinct.cpp b/src/server/coa/AscensionPrimalistRunningInstinct.cpp
-index ec0308ee7..54575dd96 100644
+index ec0308e..54575dd 100644
 --- a/src/server/coa/AscensionPrimalistRunningInstinct.cpp
 +++ b/src/server/coa/AscensionPrimalistRunningInstinct.cpp
 @@ -1,5 +1,6 @@
@@ -4880,7 +4880,7 @@ index ec0308ee7..54575dd96 100644
  
      void Heal()
 diff --git a/src/server/coa/AscensionPrimalistRylaksBlessing.cpp b/src/server/coa/AscensionPrimalistRylaksBlessing.cpp
-index 29590fc30..5402e0f12 100644
+index 29590fc..5402e0f 100644
 --- a/src/server/coa/AscensionPrimalistRylaksBlessing.cpp
 +++ b/src/server/coa/AscensionPrimalistRylaksBlessing.cpp
 @@ -1,5 +1,6 @@
@@ -4910,7 +4910,7 @@ index 29590fc30..5402e0f12 100644
  
      void Register() override
 diff --git a/src/server/coa/AscensionPrimalistSecondary.cpp b/src/server/coa/AscensionPrimalistSecondary.cpp
-index f7273755c..068bedfe0 100644
+index f727375..068bedf 100644
 --- a/src/server/coa/AscensionPrimalistSecondary.cpp
 +++ b/src/server/coa/AscensionPrimalistSecondary.cpp
 @@ -1,4 +1,5 @@
@@ -5001,7 +5001,7 @@ index f7273755c..068bedfe0 100644
  };
  }
 diff --git a/src/server/coa/AscensionPrimalistSeismicResources.cpp b/src/server/coa/AscensionPrimalistSeismicResources.cpp
-index af255fc46..787a30d2b 100644
+index af255fc..787a30d 100644
 --- a/src/server/coa/AscensionPrimalistSeismicResources.cpp
 +++ b/src/server/coa/AscensionPrimalistSeismicResources.cpp
 @@ -1,6 +1,7 @@
@@ -5022,7 +5022,7 @@ index af255fc46..787a30d2b 100644
  
  class primalist_seismic_resources : public AllSpellScript
 diff --git a/src/server/coa/AscensionPrimalistShattering.cpp b/src/server/coa/AscensionPrimalistShattering.cpp
-index c18876971..dde9afd81 100644
+index c188769..dde9afd 100644
 --- a/src/server/coa/AscensionPrimalistShattering.cpp
 +++ b/src/server/coa/AscensionPrimalistShattering.cpp
 @@ -1,5 +1,6 @@
@@ -5043,7 +5043,7 @@ index c18876971..dde9afd81 100644
              caster->CastSpell(caster, ShatteringBuff, TRIGGERED_FULL_MASK);
      }
 diff --git a/src/server/coa/AscensionPrimalistSpiritBeast.cpp b/src/server/coa/AscensionPrimalistSpiritBeast.cpp
-index 7668cba2b..a0be82636 100644
+index 7668cba..a0be826 100644
 --- a/src/server/coa/AscensionPrimalistSpiritBeast.cpp
 +++ b/src/server/coa/AscensionPrimalistSpiritBeast.cpp
 @@ -1,6 +1,7 @@
@@ -5064,7 +5064,7 @@ index 7668cba2b..a0be82636 100644
      if (IsAscensionPrimalistTameEligible(player))
          return true;
 diff --git a/src/server/coa/AscensionPrimalistSpiritualFrenzy.cpp b/src/server/coa/AscensionPrimalistSpiritualFrenzy.cpp
-index 49a8d4b0e..fd800c3d3 100644
+index 49a8d4b..fd800c3 100644
 --- a/src/server/coa/AscensionPrimalistSpiritualFrenzy.cpp
 +++ b/src/server/coa/AscensionPrimalistSpiritualFrenzy.cpp
 @@ -1,5 +1,6 @@
@@ -5093,17 +5093,18 @@ index 49a8d4b0e..fd800c3d3 100644
              event.GetActor() == pet && !event.GetSpellInfo() && damage && damage->GetDamage() &&
              (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK);
 diff --git a/src/server/coa/AscensionPrimalistTalents.cpp b/src/server/coa/AscensionPrimalistTalents.cpp
-index 0fec2a380..f318738bd 100644
+index 420819a..a5b3090 100644
 --- a/src/server/coa/AscensionPrimalistTalents.cpp
 +++ b/src/server/coa/AscensionPrimalistTalents.cpp
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
  
+ #include "AscensionPrimalistEarthshaping.h"
 +#include "AscensionSpecialization.h"
  #include "Pet.h"
  #include "Player.h"
  #include "ScriptMgr.h"
-@@ -25,7 +26,7 @@ enum PrimalistAbilitySpells : uint32
+@@ -27,7 +28,7 @@ enum PrimalistAbilitySpells : uint32
  Player* Primalist(Unit* unit)
  {
      Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -5113,7 +5114,7 @@ index 0fec2a380..f318738bd 100644
  
  class primalist_focus_stats : public GlobalScript
 diff --git a/src/server/coa/AscensionPrimalistThorns.cpp b/src/server/coa/AscensionPrimalistThorns.cpp
-index 7682eec78..021606866 100644
+index 7682eec..0216068 100644
 --- a/src/server/coa/AscensionPrimalistThorns.cpp
 +++ b/src/server/coa/AscensionPrimalistThorns.cpp
 @@ -1,5 +1,6 @@
@@ -5135,7 +5136,7 @@ index 7682eec78..021606866 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistTorn.cpp b/src/server/coa/AscensionPrimalistTorn.cpp
-index 7208a686d..2fd26bf2b 100644
+index 7208a68..2fd26bf 100644
 --- a/src/server/coa/AscensionPrimalistTorn.cpp
 +++ b/src/server/coa/AscensionPrimalistTorn.cpp
 @@ -1,5 +1,6 @@
@@ -5155,7 +5156,7 @@ index 7208a686d..2fd26bf2b 100644
              info->Effects[EFFECT_0].ApplyAuraName != SPELL_AURA_PERIODIC_DAMAGE)
              return;
 diff --git a/src/server/coa/AscensionPrimalistTotem.cpp b/src/server/coa/AscensionPrimalistTotem.cpp
-index c963ef999..dd94a6ee8 100644
+index c963ef9..dd94a6e 100644
 --- a/src/server/coa/AscensionPrimalistTotem.cpp
 +++ b/src/server/coa/AscensionPrimalistTotem.cpp
 @@ -1,5 +1,6 @@
@@ -5175,7 +5176,7 @@ index c963ef999..dd94a6ee8 100644
  
      void Summon(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionPrimalistTotemicEchoes.cpp b/src/server/coa/AscensionPrimalistTotemicEchoes.cpp
-index 93a9dbe23..f8e8c40c4 100644
+index 93a9dbe..f8e8c40 100644
 --- a/src/server/coa/AscensionPrimalistTotemicEchoes.cpp
 +++ b/src/server/coa/AscensionPrimalistTotemicEchoes.cpp
 @@ -1,5 +1,6 @@
@@ -5195,7 +5196,7 @@ index 93a9dbe23..f8e8c40c4 100644
              !caster->IsValidAttackTarget(target))
              return;
 diff --git a/src/server/coa/AscensionPrimalistTremor.cpp b/src/server/coa/AscensionPrimalistTremor.cpp
-index 4e561c80d..67497cc8a 100644
+index 4e561c8..67497cc 100644
 --- a/src/server/coa/AscensionPrimalistTremor.cpp
 +++ b/src/server/coa/AscensionPrimalistTremor.cpp
 @@ -1,5 +1,6 @@
@@ -5215,7 +5216,7 @@ index 4e561c80d..67497cc8a 100644
          sSpellMgr->GetFirstSpellInChain(info->Id) == SeismicTremor)
          caster->CastSpell(caster, TremorRage, TRIGGERED_FULL_MASK);
 diff --git a/src/server/coa/AscensionPrimalistTremors.cpp b/src/server/coa/AscensionPrimalistTremors.cpp
-index d3e34a815..f18274543 100644
+index d3e34a8..f182745 100644
 --- a/src/server/coa/AscensionPrimalistTremors.cpp
 +++ b/src/server/coa/AscensionPrimalistTremors.cpp
 @@ -1,5 +1,6 @@
@@ -5237,7 +5238,7 @@ index d3e34a815..f18274543 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistUrsoc.cpp b/src/server/coa/AscensionPrimalistUrsoc.cpp
-index 5f0923bd2..dee4c1750 100644
+index 5f0923b..dee4c17 100644
 --- a/src/server/coa/AscensionPrimalistUrsoc.cpp
 +++ b/src/server/coa/AscensionPrimalistUrsoc.cpp
 @@ -1,5 +1,6 @@
@@ -5257,7 +5258,7 @@ index 5f0923bd2..dee4c1750 100644
      }
  
 diff --git a/src/server/coa/AscensionPrimalistVerdantChase.cpp b/src/server/coa/AscensionPrimalistVerdantChase.cpp
-index dcc023040..40b211dcc 100644
+index dcc0230..40b211d 100644
 --- a/src/server/coa/AscensionPrimalistVerdantChase.cpp
 +++ b/src/server/coa/AscensionPrimalistVerdantChase.cpp
 @@ -1,5 +1,6 @@
@@ -5277,7 +5278,7 @@ index dcc023040..40b211dcc 100644
  
      bool Validate(SpellInfo const* info) override
 diff --git a/src/server/coa/AscensionPrimalistVitality.cpp b/src/server/coa/AscensionPrimalistVitality.cpp
-index e845ae25e..16105e7e8 100644
+index e845ae2..16105e7 100644
 --- a/src/server/coa/AscensionPrimalistVitality.cpp
 +++ b/src/server/coa/AscensionPrimalistVitality.cpp
 @@ -1,5 +1,6 @@
@@ -5297,7 +5298,7 @@ index e845ae25e..16105e7e8 100644
              heal->GetHealer() == owner && heal->GetEffectiveHeal() > 0;
      }
 diff --git a/src/server/coa/AscensionPrimalistWeapons.cpp b/src/server/coa/AscensionPrimalistWeapons.cpp
-index a6febbbac..0973b4d85 100644
+index a6febbb..0973b4d 100644
 --- a/src/server/coa/AscensionPrimalistWeapons.cpp
 +++ b/src/server/coa/AscensionPrimalistWeapons.cpp
 @@ -1,5 +1,6 @@
@@ -5318,7 +5319,7 @@ index a6febbbac..0973b4d85 100644
      for (uint32 id : {SPELL_BESTIAL_MIGHT, SPELL_PRIMAL_MIGHT, SPELL_WILDCLAW_BONUS, SPELL_TALONFURY})
          player->RemoveAurasDueToSpell(id, player->GetGUID());
 diff --git a/src/server/coa/AscensionPrimalistWildheart.cpp b/src/server/coa/AscensionPrimalistWildheart.cpp
-index 6bbace0b0..258bcc774 100644
+index 6bbace0..258bcc7 100644
 --- a/src/server/coa/AscensionPrimalistWildheart.cpp
 +++ b/src/server/coa/AscensionPrimalistWildheart.cpp
 @@ -1,5 +1,6 @@
@@ -5339,7 +5340,7 @@ index 6bbace0b0..258bcc774 100644
      }
  
 diff --git a/src/server/coa/AscensionPyromancer.cpp b/src/server/coa/AscensionPyromancer.cpp
-index c54fd4b63..1a0d1fdb1 100644
+index c54fd4b..1a0d1fd 100644
 --- a/src/server/coa/AscensionPyromancer.cpp
 +++ b/src/server/coa/AscensionPyromancer.cpp
 @@ -1,6 +1,7 @@
@@ -5380,7 +5381,7 @@ index c54fd4b63..1a0d1fdb1 100644
      if (player->HasAura(520937))
          for (uint32 id : PyromancerEchoRanks)
 diff --git a/src/server/coa/AscensionPyromancerAuras.cpp b/src/server/coa/AscensionPyromancerAuras.cpp
-index cfec6b9ad..6022a0e60 100644
+index cfec6b9..6022a0e 100644
 --- a/src/server/coa/AscensionPyromancerAuras.cpp
 +++ b/src/server/coa/AscensionPyromancerAuras.cpp
 @@ -1,6 +1,7 @@
@@ -5409,7 +5410,7 @@ index cfec6b9ad..6022a0e60 100644
      }
      void Register() override
 diff --git a/src/server/coa/AscensionRangerArchery.cpp b/src/server/coa/AscensionRangerArchery.cpp
-index 91ed1d7cf..b4139ab80 100644
+index 91ed1d7..b4139ab 100644
 --- a/src/server/coa/AscensionRangerArchery.cpp
 +++ b/src/server/coa/AscensionRangerArchery.cpp
 @@ -1,4 +1,5 @@
@@ -5437,7 +5438,7 @@ index 91ed1d7cf..b4139ab80 100644
          return target == ranger ||
              (!ranger->IsFriendlyTo(target) && target->GetAuraOfRankedSpell(CHAIN_HUNTING_SHOT, ranger->GetGUID()));
 diff --git a/src/server/coa/AscensionRangerAssault.cpp b/src/server/coa/AscensionRangerAssault.cpp
-index 285f71547..36abf96ba 100644
+index 285f715..36abf96 100644
 --- a/src/server/coa/AscensionRangerAssault.cpp
 +++ b/src/server/coa/AscensionRangerAssault.cpp
 @@ -1,5 +1,6 @@
@@ -5457,7 +5458,7 @@ index 285f71547..36abf96ba 100644
  
  void ScaleWeaponPercent(Spell* spell, SpellEffIndex effect, SpellValueMod basePoint, int64 numerator,
 diff --git a/src/server/coa/AscensionRangerDamage.cpp b/src/server/coa/AscensionRangerDamage.cpp
-index 7ce47d594..133a3721a 100644
+index 7ce47d5..133a372 100644
 --- a/src/server/coa/AscensionRangerDamage.cpp
 +++ b/src/server/coa/AscensionRangerDamage.cpp
 @@ -2,6 +2,7 @@
@@ -5496,7 +5497,7 @@ index 7ce47d594..133a3721a 100644
      }
  
 diff --git a/src/server/coa/AscensionRangerDirtyFighter.cpp b/src/server/coa/AscensionRangerDirtyFighter.cpp
-index 2dc44c256..963e854d8 100644
+index 2dc44c2..963e854 100644
 --- a/src/server/coa/AscensionRangerDirtyFighter.cpp
 +++ b/src/server/coa/AscensionRangerDirtyFighter.cpp
 @@ -1,4 +1,5 @@
@@ -5515,7 +5516,7 @@ index 2dc44c256..963e854d8 100644
  
  bool CanSuckerPunch(Player* player)
 diff --git a/src/server/coa/AscensionRangerFalconstrike.cpp b/src/server/coa/AscensionRangerFalconstrike.cpp
-index ce1b0a200..259d7b1fb 100644
+index ce1b0a2..259d7b1 100644
 --- a/src/server/coa/AscensionRangerFalconstrike.cpp
 +++ b/src/server/coa/AscensionRangerFalconstrike.cpp
 @@ -1,6 +1,7 @@
@@ -5554,7 +5555,7 @@ index ce1b0a200..259d7b1fb 100644
              return;
          if (info->SpellFamilyFlags[1] & 4194304)
 diff --git a/src/server/coa/AscensionRangerFlowers.cpp b/src/server/coa/AscensionRangerFlowers.cpp
-index 3e3a59b3d..09b45adc2 100644
+index 3e3a59b..09b45ad 100644
 --- a/src/server/coa/AscensionRangerFlowers.cpp
 +++ b/src/server/coa/AscensionRangerFlowers.cpp
 @@ -1,4 +1,5 @@
@@ -5635,7 +5636,7 @@ index 3e3a59b3d..09b45adc2 100644
                  if (player->HasAura(spell, player->GetGUID()))
                      player->RemoveAurasDueToSpell(spell, player->GetGUID());
 diff --git a/src/server/coa/AscensionRangerHookshot.cpp b/src/server/coa/AscensionRangerHookshot.cpp
-index dda6a02d2..7c5cb27c7 100644
+index dda6a02..7c5cb27 100644
 --- a/src/server/coa/AscensionRangerHookshot.cpp
 +++ b/src/server/coa/AscensionRangerHookshot.cpp
 @@ -1,4 +1,5 @@
@@ -5654,7 +5655,7 @@ index dda6a02d2..7c5cb27c7 100644
  
  Unit* HookTarget(Player* player)
 diff --git a/src/server/coa/AscensionRangerOutmaneuver.cpp b/src/server/coa/AscensionRangerOutmaneuver.cpp
-index e33086aa8..b80e57e09 100644
+index e33086a..b80e57e 100644
 --- a/src/server/coa/AscensionRangerOutmaneuver.cpp
 +++ b/src/server/coa/AscensionRangerOutmaneuver.cpp
 @@ -1,4 +1,5 @@
@@ -5673,7 +5674,7 @@ index e33086aa8..b80e57e09 100644
  
  bool CanManeuver(Player* player)
 diff --git a/src/server/coa/AscensionRangerPetalkeeper.cpp b/src/server/coa/AscensionRangerPetalkeeper.cpp
-index 597b5c242..45085c9ef 100644
+index 597b5c2..45085c9 100644
 --- a/src/server/coa/AscensionRangerPetalkeeper.cpp
 +++ b/src/server/coa/AscensionRangerPetalkeeper.cpp
 @@ -1,4 +1,5 @@
@@ -5734,7 +5735,7 @@ index 597b5c242..45085c9ef 100644
          if (info->SpellFamilyFlags[2] & 8192)
              player->CastSpell(player, SPELL_RED_FLOWER, true);
 diff --git a/src/server/coa/AscensionRangerScaling.cpp b/src/server/coa/AscensionRangerScaling.cpp
-index 7b845c9b0..539f136d8 100644
+index 7b845c9..539f136 100644
 --- a/src/server/coa/AscensionRangerScaling.cpp
 +++ b/src/server/coa/AscensionRangerScaling.cpp
 @@ -1,5 +1,6 @@
@@ -5772,7 +5773,7 @@ index 7b845c9b0..539f136d8 100644
  
      void ScaleDamage(SpellEffIndex)
 diff --git a/src/server/coa/AscensionRangerSecondary.cpp b/src/server/coa/AscensionRangerSecondary.cpp
-index f49459622..90505a178 100644
+index f494596..90505a1 100644
 --- a/src/server/coa/AscensionRangerSecondary.cpp
 +++ b/src/server/coa/AscensionRangerSecondary.cpp
 @@ -1,4 +1,5 @@
@@ -5830,7 +5831,7 @@ index f49459622..90505a178 100644
  
      void Select(std::list<WorldObject*>& targets)
 diff --git a/src/server/coa/AscensionRangerTalents.cpp b/src/server/coa/AscensionRangerTalents.cpp
-index 108a2f2dd..b3c5a893b 100644
+index 108a2f2..b3c5a89 100644
 --- a/src/server/coa/AscensionRangerTalents.cpp
 +++ b/src/server/coa/AscensionRangerTalents.cpp
 @@ -1,5 +1,6 @@
@@ -5912,7 +5913,7 @@ index 108a2f2dd..b3c5a893b 100644
          !player->HasAura(SPELL_DIRTY_BLADES, player->GetGUID()))
          return;
 diff --git a/src/server/coa/AscensionReaperBloodBinding.cpp b/src/server/coa/AscensionReaperBloodBinding.cpp
-index fa73a66bd..eeb8b4e02 100644
+index fa73a66..eeb8b4e 100644
 --- a/src/server/coa/AscensionReaperBloodBinding.cpp
 +++ b/src/server/coa/AscensionReaperBloodBinding.cpp
 @@ -1,4 +1,5 @@
@@ -5931,7 +5932,7 @@ index fa73a66bd..eeb8b4e02 100644
  
          uint32 const spellId = spell->GetSpellInfo()->Id;
 diff --git a/src/server/coa/AscensionReaperDirge.cpp b/src/server/coa/AscensionReaperDirge.cpp
-index 2d9584db9..8aa5becc2 100644
+index 2d9584d..8aa5bec 100644
 --- a/src/server/coa/AscensionReaperDirge.cpp
 +++ b/src/server/coa/AscensionReaperDirge.cpp
 @@ -1,6 +1,7 @@
@@ -5961,7 +5962,7 @@ index 2d9584db9..8aa5becc2 100644
  
      void ApplyDaggerMultiplier()
 diff --git a/src/server/coa/AscensionReaperGhostClaw.cpp b/src/server/coa/AscensionReaperGhostClaw.cpp
-index 12a6e0b0a..c33e182d1 100644
+index 12a6e0b..c33e182 100644
 --- a/src/server/coa/AscensionReaperGhostClaw.cpp
 +++ b/src/server/coa/AscensionReaperGhostClaw.cpp
 @@ -1,4 +1,5 @@
@@ -5980,7 +5981,7 @@ index 12a6e0b0a..c33e182d1 100644
  
          for (uint32 spellId : GhostClawSpells)
 diff --git a/src/server/coa/AscensionReaperPainmail.cpp b/src/server/coa/AscensionReaperPainmail.cpp
-index 44a3ac5e4..189ff790a 100644
+index 44a3ac5..189ff79 100644
 --- a/src/server/coa/AscensionReaperPainmail.cpp
 +++ b/src/server/coa/AscensionReaperPainmail.cpp
 @@ -1,6 +1,7 @@
@@ -6001,7 +6002,7 @@ index 44a3ac5e4..189ff790a 100644
          missInfo != SPELL_MISS_NONE || !damage || !player->HasAura(SPELL_PAINMAIL_TALENT) ||
          !IsPainmailAttack(spell->GetSpellInfo()) || !HasPainmailContract())
 diff --git a/src/server/coa/AscensionReaperRedshade.cpp b/src/server/coa/AscensionReaperRedshade.cpp
-index bd4653820..c00347759 100644
+index bd46538..c003477 100644
 --- a/src/server/coa/AscensionReaperRedshade.cpp
 +++ b/src/server/coa/AscensionReaperRedshade.cpp
 @@ -1,5 +1,6 @@
@@ -6050,7 +6051,7 @@ index bd4653820..c00347759 100644
              application->GetBase()->GetCasterGUID() != unit->GetGUID())
              return;
 diff --git a/src/server/coa/AscensionReaperReflexes.cpp b/src/server/coa/AscensionReaperReflexes.cpp
-index 9e52a2d95..aa0cb941d 100644
+index 9e52a2d..aa0cb94 100644
 --- a/src/server/coa/AscensionReaperReflexes.cpp
 +++ b/src/server/coa/AscensionReaperReflexes.cpp
 @@ -1,4 +1,5 @@
@@ -6078,7 +6079,7 @@ index 9e52a2d95..aa0cb941d 100644
      }
  };
 diff --git a/src/server/coa/AscensionReaperSecondary.cpp b/src/server/coa/AscensionReaperSecondary.cpp
-index efa2b7948..897dffcda 100644
+index efa2b79..897dffc 100644
 --- a/src/server/coa/AscensionReaperSecondary.cpp
 +++ b/src/server/coa/AscensionReaperSecondary.cpp
 @@ -1,5 +1,6 @@
@@ -6201,7 +6202,7 @@ index efa2b7948..897dffcda 100644
              victim->IsAlive() && !owner->IsFriendlyTo(victim) && damage && damage->GetDamage() &&
              damage->GetDamageType() != DOT && (!spell || spell->Id != SPELL_GHOSTLY_WEAPON_FROST) &&
 diff --git a/src/server/coa/AscensionReaperSoulStrike.cpp b/src/server/coa/AscensionReaperSoulStrike.cpp
-index c4e7e7932..84eee9764 100644
+index c4e7e79..84eee97 100644
 --- a/src/server/coa/AscensionReaperSoulStrike.cpp
 +++ b/src/server/coa/AscensionReaperSoulStrike.cpp
 @@ -1,6 +1,7 @@
@@ -6222,7 +6223,7 @@ index c4e7e7932..84eee9764 100644
          player->IsFriendlyTo(target) || missInfo != SPELL_MISS_NONE || !IsSoulStrike(spell->GetSpellInfo()))
          return;
 diff --git a/src/server/coa/AscensionReaperSpellContracts.cpp b/src/server/coa/AscensionReaperSpellContracts.cpp
-index ad4de8440..a40959686 100644
+index ad4de84..a409596 100644
 --- a/src/server/coa/AscensionReaperSpellContracts.cpp
 +++ b/src/server/coa/AscensionReaperSpellContracts.cpp
 @@ -1,5 +1,6 @@
@@ -6242,7 +6243,7 @@ index ad4de8440..a40959686 100644
  
              me->SetOwnerGUID(player->GetGUID());
 diff --git a/src/server/coa/AscensionReaperTalentProcs.cpp b/src/server/coa/AscensionReaperTalentProcs.cpp
-index 4595bb094..7aa8ea0b9 100644
+index 4595bb0..7aa8ea0 100644
 --- a/src/server/coa/AscensionReaperTalentProcs.cpp
 +++ b/src/server/coa/AscensionReaperTalentProcs.cpp
 @@ -1,6 +1,7 @@
@@ -6273,7 +6274,7 @@ index 4595bb094..7aa8ea0b9 100644
      }
  
 diff --git a/src/server/coa/AscensionReaperTalents.cpp b/src/server/coa/AscensionReaperTalents.cpp
-index 5aa782bd5..04eeabc31 100644
+index 5aa782b..04eeabc 100644
 --- a/src/server/coa/AscensionReaperTalents.cpp
 +++ b/src/server/coa/AscensionReaperTalents.cpp
 @@ -1,5 +1,6 @@
@@ -6391,7 +6392,7 @@ index 5aa782bd5..04eeabc31 100644
  
      CastTalentTrigger(player, SPELL_ESSENCE_INVIGORATION, SPELL_ESSENCE_INVIGORATION_HEAL);
 diff --git a/src/server/coa/AscensionResourceTalents.cpp b/src/server/coa/AscensionResourceTalents.cpp
-index 1d6671078..5733876b9 100644
+index 1d66710..5733876 100644
 --- a/src/server/coa/AscensionResourceTalents.cpp
 +++ b/src/server/coa/AscensionResourceTalents.cpp
 @@ -1,4 +1,5 @@
@@ -6476,7 +6477,7 @@ index 1d6671078..5733876b9 100644
          if (AuraEffect const* talent = caster->GetAuraEffect(Superconductor, EFFECT_0))
          {
 diff --git a/src/server/coa/AscensionRunemasterBrand.cpp b/src/server/coa/AscensionRunemasterBrand.cpp
-index 5b4c3db96..c5293bc85 100644
+index 5b4c3db..c5293bc 100644
 --- a/src/server/coa/AscensionRunemasterBrand.cpp
 +++ b/src/server/coa/AscensionRunemasterBrand.cpp
 @@ -1,6 +1,7 @@
@@ -6515,7 +6516,7 @@ index 5b4c3db96..c5293bc85 100644
  
      void PreventUnconditionalExplosion(SpellEffIndex effIndex)
 diff --git a/src/server/coa/AscensionRunemasterBurnedEtching.cpp b/src/server/coa/AscensionRunemasterBurnedEtching.cpp
-index 6c2d62cb9..c0e36094c 100644
+index 6c2d62c..c0e3609 100644
 --- a/src/server/coa/AscensionRunemasterBurnedEtching.cpp
 +++ b/src/server/coa/AscensionRunemasterBurnedEtching.cpp
 @@ -1,4 +1,5 @@
@@ -6534,7 +6535,7 @@ index 6c2d62cb9..c0e36094c 100644
  
  bool IsBurnedEtchingSource(uint32 spellId)
 diff --git a/src/server/coa/AscensionRunemasterDisappearance.cpp b/src/server/coa/AscensionRunemasterDisappearance.cpp
-index e5ef56c33..9c930d3ba 100644
+index e5ef56c..9c930d3 100644
 --- a/src/server/coa/AscensionRunemasterDisappearance.cpp
 +++ b/src/server/coa/AscensionRunemasterDisappearance.cpp
 @@ -1,4 +1,5 @@
@@ -6562,7 +6563,7 @@ index e5ef56c33..9c930d3ba 100644
              return;
  
 diff --git a/src/server/coa/AscensionRunemasterEchoes.cpp b/src/server/coa/AscensionRunemasterEchoes.cpp
-index 1d44fa703..53f26cba9 100644
+index 1d44fa7..53f26cb 100644
 --- a/src/server/coa/AscensionRunemasterEchoes.cpp
 +++ b/src/server/coa/AscensionRunemasterEchoes.cpp
 @@ -1,6 +1,7 @@
@@ -6592,7 +6593,7 @@ index 1d44fa703..53f26cba9 100644
  }
  
 diff --git a/src/server/coa/AscensionRunemasterElementalTalents.cpp b/src/server/coa/AscensionRunemasterElementalTalents.cpp
-index 93f425d07..dabc3c148 100644
+index 93f425d..dabc3c1 100644
 --- a/src/server/coa/AscensionRunemasterElementalTalents.cpp
 +++ b/src/server/coa/AscensionRunemasterElementalTalents.cpp
 @@ -66,7 +66,7 @@ PrimordialAlteration const* AlterationByBlast(uint32 blast)
@@ -6605,7 +6606,7 @@ index 93f425d07..dabc3c148 100644
  
  class spell_ascension_runemaster_primeval_carving : public SpellScript
 diff --git a/src/server/coa/AscensionRunemasterGlyphs.cpp b/src/server/coa/AscensionRunemasterGlyphs.cpp
-index f556d2131..43d4b3b33 100644
+index f556d21..43d4b3b 100644
 --- a/src/server/coa/AscensionRunemasterGlyphs.cpp
 +++ b/src/server/coa/AscensionRunemasterGlyphs.cpp
 @@ -1,6 +1,7 @@
@@ -6626,7 +6627,7 @@ index f556d2131..43d4b3b33 100644
  
  void GenerateGlyph(Unit* caster)
 diff --git a/src/server/coa/AscensionRunemasterHurricane.cpp b/src/server/coa/AscensionRunemasterHurricane.cpp
-index 1fc3b0298..4778e0945 100644
+index 1fc3b02..4778e09 100644
 --- a/src/server/coa/AscensionRunemasterHurricane.cpp
 +++ b/src/server/coa/AscensionRunemasterHurricane.cpp
 @@ -1,4 +1,5 @@
@@ -6657,7 +6658,7 @@ index 1fc3b0298..4778e0945 100644
      void Scale()
      {
 diff --git a/src/server/coa/AscensionRunemasterManuscription.cpp b/src/server/coa/AscensionRunemasterManuscription.cpp
-index 89bc2b2b2..1be577899 100644
+index 89bc2b2..1be5778 100644
 --- a/src/server/coa/AscensionRunemasterManuscription.cpp
 +++ b/src/server/coa/AscensionRunemasterManuscription.cpp
 @@ -1,5 +1,6 @@
@@ -6705,7 +6706,7 @@ index 89bc2b2b2..1be577899 100644
              !HoldsWaterTattoo(player))
              return;
 diff --git a/src/server/coa/AscensionRunemasterRiftClones.cpp b/src/server/coa/AscensionRunemasterRiftClones.cpp
-index 29daa288e..b8d7d5f36 100644
+index 29daa28..b8d7d5f 100644
 --- a/src/server/coa/AscensionRunemasterRiftClones.cpp
 +++ b/src/server/coa/AscensionRunemasterRiftClones.cpp
 @@ -1,4 +1,5 @@
@@ -6744,7 +6745,7 @@ index 29daa288e..b8d7d5f36 100644
      }
  };
 diff --git a/src/server/coa/AscensionRunemasterScaling.cpp b/src/server/coa/AscensionRunemasterScaling.cpp
-index ee373dddb..51ef58584 100644
+index ee373dd..51ef585 100644
 --- a/src/server/coa/AscensionRunemasterScaling.cpp
 +++ b/src/server/coa/AscensionRunemasterScaling.cpp
 @@ -1,6 +1,7 @@
@@ -6765,7 +6766,7 @@ index ee373dddb..51ef58584 100644
  
      void SuppressDefault(SpellEffIndex effIndex)
 diff --git a/src/server/coa/AscensionRunemasterSecondary.cpp b/src/server/coa/AscensionRunemasterSecondary.cpp
-index f32507f45..847240afb 100644
+index f32507f..847240a 100644
 --- a/src/server/coa/AscensionRunemasterSecondary.cpp
 +++ b/src/server/coa/AscensionRunemasterSecondary.cpp
 @@ -1,4 +1,5 @@
@@ -6854,7 +6855,7 @@ index f32507f45..847240afb 100644
              damage->GetDamageType() == DOT)
              return false;
 diff --git a/src/server/coa/AscensionRunemasterTalentEffects.cpp b/src/server/coa/AscensionRunemasterTalentEffects.cpp
-index a3db8e0c2..62e9ed23e 100644
+index a3db8e0..62e9ed2 100644
 --- a/src/server/coa/AscensionRunemasterTalentEffects.cpp
 +++ b/src/server/coa/AscensionRunemasterTalentEffects.cpp
 @@ -1,5 +1,6 @@
@@ -6874,7 +6875,7 @@ index a3db8e0c2..62e9ed23e 100644
  
  class spell_ascension_runemaster_earth_wind_and_fire : public SpellScript
 diff --git a/src/server/coa/AscensionRunemasterTalentMechanics.cpp b/src/server/coa/AscensionRunemasterTalentMechanics.cpp
-index 5bac149de..35399614c 100644
+index 5bac149..3539961 100644
 --- a/src/server/coa/AscensionRunemasterTalentMechanics.cpp
 +++ b/src/server/coa/AscensionRunemasterTalentMechanics.cpp
 @@ -1,5 +1,6 @@
@@ -6894,7 +6895,7 @@ index 5bac149de..35399614c 100644
  
  void ReduceRankCooldowns(Player* player, uint32 firstRank, int32 delta)
 diff --git a/src/server/coa/AscensionRunemasterTalentProcs.cpp b/src/server/coa/AscensionRunemasterTalentProcs.cpp
-index 3f667555f..c4e15b245 100644
+index 3f66755..c4e15b2 100644
 --- a/src/server/coa/AscensionRunemasterTalentProcs.cpp
 +++ b/src/server/coa/AscensionRunemasterTalentProcs.cpp
 @@ -1,6 +1,7 @@
@@ -6915,7 +6916,7 @@ index 3f667555f..c4e15b245 100644
  
  void ReduceSharedCooldowns(Player* player, uint32 spellId, int32 delta)
 diff --git a/src/server/coa/AscensionRunemasterTalents.cpp b/src/server/coa/AscensionRunemasterTalents.cpp
-index 564a6757d..9577f693f 100644
+index 564a675..9577f69 100644
 --- a/src/server/coa/AscensionRunemasterTalents.cpp
 +++ b/src/server/coa/AscensionRunemasterTalents.cpp
 @@ -1,5 +1,6 @@
@@ -6981,7 +6982,7 @@ index 564a6757d..9577f693f 100644
          SyncRuneshroudOrWaveforged(player);
          KeepRunicTempestMarker(player);
 diff --git a/src/server/coa/AscensionRunemasterTravel.cpp b/src/server/coa/AscensionRunemasterTravel.cpp
-index 9fbddf3a3..2dbe9ccac 100644
+index 9fbddf3..2dbe9cc 100644
 --- a/src/server/coa/AscensionRunemasterTravel.cpp
 +++ b/src/server/coa/AscensionRunemasterTravel.cpp
 @@ -1,5 +1,6 @@
@@ -7046,7 +7047,7 @@ index 9fbddf3a3..2dbe9ccac 100644
          for (uint32 spell : {SPELL_ECHO_RUNE, SPELL_WARPDAGGER})
              if ((MarkerGuid(player->GetGUID(), spell) || player->GetTemporarySpellReplacement(spell) != spell) &&
 diff --git a/src/server/coa/AscensionRunemasterZenith.cpp b/src/server/coa/AscensionRunemasterZenith.cpp
-index 8e77c884a..b8e6550cd 100644
+index 8e77c88..b8e6550 100644
 --- a/src/server/coa/AscensionRunemasterZenith.cpp
 +++ b/src/server/coa/AscensionRunemasterZenith.cpp
 @@ -1,6 +1,7 @@
@@ -7067,7 +7068,7 @@ index 8e77c884a..b8e6550cd 100644
  
  bool HasPlainAttributes(SpellInfo const* info)
 diff --git a/src/server/coa/AscensionSpecialization.h b/src/server/coa/AscensionSpecialization.h
-index d44b9951b..3a7d2ef9f 100644
+index d44b995..3a7d2ef 100644
 --- a/src/server/coa/AscensionSpecialization.h
 +++ b/src/server/coa/AscensionSpecialization.h
 @@ -1,6 +1,7 @@
@@ -7145,7 +7146,7 @@ index d44b9951b..3a7d2ef9f 100644
  bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank);
  
 diff --git a/src/server/coa/AscensionStarcallerAbilities.cpp b/src/server/coa/AscensionStarcallerAbilities.cpp
-index 5aeffa2a0..db86e6ced 100644
+index 3a77f19..cc38c5e 100644
 --- a/src/server/coa/AscensionStarcallerAbilities.cpp
 +++ b/src/server/coa/AscensionStarcallerAbilities.cpp
 @@ -1,4 +1,5 @@
@@ -7154,7 +7155,7 @@ index 5aeffa2a0..db86e6ced 100644
  #include "AscensionBattlegroundCombat.h"
  #include "AscensionStarcaller.h"
  #include "AscensionStarcallerData.h"
-@@ -466,7 +467,7 @@ class aura_ascension_starcaller_shattered_stars : public AuraScript
+@@ -464,7 +465,7 @@ class aura_ascension_starcaller_shattered_stars : public AuraScript
      void Extend(AuraEffect const* effect)
      {
          Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
@@ -7164,7 +7165,7 @@ index 5aeffa2a0..db86e6ced 100644
              return;
          AuraEffect const* talent = player->GetAuraEffect(704771, EFFECT_0, player->GetGUID());
 diff --git a/src/server/coa/AscensionStormbringerDrown.cpp b/src/server/coa/AscensionStormbringerDrown.cpp
-index 3724408b1..4e9903fdb 100644
+index 3724408..4e9903f 100644
 --- a/src/server/coa/AscensionStormbringerDrown.cpp
 +++ b/src/server/coa/AscensionStormbringerDrown.cpp
 @@ -1,5 +1,6 @@
@@ -7184,7 +7185,7 @@ index 3724408b1..4e9903fdb 100644
  }
  
 diff --git a/src/server/coa/AscensionStormbringerLightning.cpp b/src/server/coa/AscensionStormbringerLightning.cpp
-index caab57d76..e2a96bd6e 100644
+index caab57d..e2a96bd 100644
 --- a/src/server/coa/AscensionStormbringerLightning.cpp
 +++ b/src/server/coa/AscensionStormbringerLightning.cpp
 @@ -1,4 +1,5 @@
@@ -7203,7 +7204,7 @@ index caab57d76..e2a96bd6e 100644
              miss != SPELL_MISS_NONE)
              return;
 diff --git a/src/server/coa/AscensionStormbringerPet.cpp b/src/server/coa/AscensionStormbringerPet.cpp
-index f4496d171..dc18ff94a 100644
+index f4496d1..dc18ff9 100644
 --- a/src/server/coa/AscensionStormbringerPet.cpp
 +++ b/src/server/coa/AscensionStormbringerPet.cpp
 @@ -1,4 +1,5 @@
@@ -7247,7 +7248,7 @@ index f4496d171..dc18ff94a 100644
          Pet* pet = player->GetPet();
          if (!pet || pet->GetEntry() != NPC_AIR_ELEMENTAL || pet->isBeingLoaded())
 diff --git a/src/server/coa/AscensionStormbringerSphere.cpp b/src/server/coa/AscensionStormbringerSphere.cpp
-index d396bd098..c6501d285 100644
+index d396bd0..c6501d2 100644
 --- a/src/server/coa/AscensionStormbringerSphere.cpp
 +++ b/src/server/coa/AscensionStormbringerSphere.cpp
 @@ -1,4 +1,5 @@
@@ -7276,7 +7277,7 @@ index d396bd098..c6501d285 100644
              !owner->IsValidAttackTarget(target) || miss != SPELL_MISS_NONE || info->Id == SPELL_POWER_SPHERE)
              return;
 diff --git a/src/server/coa/AscensionStormbringerStormflow.cpp b/src/server/coa/AscensionStormbringerStormflow.cpp
-index 28cc18ae7..7c19ee0ad 100644
+index 28cc18a..7c19ee0 100644
 --- a/src/server/coa/AscensionStormbringerStormflow.cpp
 +++ b/src/server/coa/AscensionStormbringerStormflow.cpp
 @@ -1,5 +1,6 @@
@@ -7314,7 +7315,7 @@ index 28cc18ae7..7c19ee0ad 100644
              !damage || spell->IsTriggered())
              return;
 diff --git a/src/server/coa/AscensionStormbringerSurge.cpp b/src/server/coa/AscensionStormbringerSurge.cpp
-index 6ca166d2f..88f0e6018 100644
+index 6ca166d..88f0e60 100644
 --- a/src/server/coa/AscensionStormbringerSurge.cpp
 +++ b/src/server/coa/AscensionStormbringerSurge.cpp
 @@ -1,5 +1,6 @@
@@ -7334,7 +7335,7 @@ index 6ca166d2f..88f0e6018 100644
              value += 0.7f * float(std::max(0,
                  const_cast<Unit*>(caster)->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE)));
 diff --git a/src/server/coa/AscensionStormbringerTalents.cpp b/src/server/coa/AscensionStormbringerTalents.cpp
-index 05ab41bb7..f4bea16cd 100644
+index 05ab41b..f4bea16 100644
 --- a/src/server/coa/AscensionStormbringerTalents.cpp
 +++ b/src/server/coa/AscensionStormbringerTalents.cpp
 @@ -1,6 +1,7 @@
@@ -7408,7 +7409,7 @@ index 05ab41bb7..f4bea16cd 100644
  
      bool Check(ProcEventInfo& event)
 diff --git a/src/server/coa/AscensionStormbringerThunderOrb.cpp b/src/server/coa/AscensionStormbringerThunderOrb.cpp
-index 853116ca5..5ccc2b44f 100644
+index 853116c..5ccc2b4 100644
 --- a/src/server/coa/AscensionStormbringerThunderOrb.cpp
 +++ b/src/server/coa/AscensionStormbringerThunderOrb.cpp
 @@ -1,4 +1,5 @@
@@ -7445,7 +7446,7 @@ index 853116ca5..5ccc2b44f 100644
  
      void Summon(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionStormbringerWindGate.cpp b/src/server/coa/AscensionStormbringerWindGate.cpp
-index d4edc90a2..206fe1aaa 100644
+index d4edc90..206fe1a 100644
 --- a/src/server/coa/AscensionStormbringerWindGate.cpp
 +++ b/src/server/coa/AscensionStormbringerWindGate.cpp
 @@ -1,4 +1,5 @@
@@ -7492,7 +7493,7 @@ index d4edc90a2..206fe1aaa 100644
  
      void Summon(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionStormbringerZephyr.cpp b/src/server/coa/AscensionStormbringerZephyr.cpp
-index 114dc6eae..2b279951e 100644
+index 114dc6e..2b27995 100644
 --- a/src/server/coa/AscensionStormbringerZephyr.cpp
 +++ b/src/server/coa/AscensionStormbringerZephyr.cpp
 @@ -1,4 +1,5 @@
@@ -7531,7 +7532,7 @@ index 114dc6eae..2b279951e 100644
  
      void Summon(SpellEffIndex index)
 diff --git a/src/server/coa/AscensionSunCleric.cpp b/src/server/coa/AscensionSunCleric.cpp
-index f01780196..6bf0c027b 100644
+index f017801..6bf0c02 100644
 --- a/src/server/coa/AscensionSunCleric.cpp
 +++ b/src/server/coa/AscensionSunCleric.cpp
 @@ -1,6 +1,8 @@
@@ -7562,7 +7563,7 @@ index f01780196..6bf0c027b 100644
      if (delta > 0 && (player->HasAura(Dawn) || State(player).dawnEvent))
          return true;
 diff --git a/src/server/coa/AscensionSunClericBattleCleric.cpp b/src/server/coa/AscensionSunClericBattleCleric.cpp
-index c6d0cd31c..d7a6aaf68 100644
+index c6d0cd3..d7a6aaf 100644
 --- a/src/server/coa/AscensionSunClericBattleCleric.cpp
 +++ b/src/server/coa/AscensionSunClericBattleCleric.cpp
 @@ -1,4 +1,5 @@
@@ -7590,7 +7591,7 @@ index c6d0cd31c..d7a6aaf68 100644
  
      void Apply(AuraEffect const*, AuraEffectHandleModes)
 diff --git a/src/server/coa/AscensionTemplar.cpp b/src/server/coa/AscensionTemplar.cpp
-index f2be1db9e..179771a0c 100644
+index f2be1db..179771a 100644
 --- a/src/server/coa/AscensionTemplar.cpp
 +++ b/src/server/coa/AscensionTemplar.cpp
 @@ -1,4 +1,5 @@
@@ -7609,7 +7610,7 @@ index f2be1db9e..179771a0c 100644
  TemplarState& State(Player* player)
  {
 diff --git a/src/server/coa/AscensionTemplarTemporaryLibramProcs.cpp b/src/server/coa/AscensionTemplarTemporaryLibramProcs.cpp
-index 8fcbb34ca..a6cd8f938 100644
+index 8fcbb34..a6cd8f9 100644
 --- a/src/server/coa/AscensionTemplarTemporaryLibramProcs.cpp
 +++ b/src/server/coa/AscensionTemplarTemporaryLibramProcs.cpp
 @@ -1,5 +1,6 @@
@@ -7631,7 +7632,7 @@ index 8fcbb34ca..a6cd8f938 100644
  
          SpellInfo const* castInfo = eventInfo.GetSpellInfo();
 diff --git a/src/server/coa/AscensionTinker.cpp b/src/server/coa/AscensionTinker.cpp
-index b47c0749c..ed21f34f1 100644
+index b47c074..ed21f34 100644
 --- a/src/server/coa/AscensionTinker.cpp
 +++ b/src/server/coa/AscensionTinker.cpp
 @@ -1,6 +1,8 @@
@@ -7662,7 +7663,7 @@ index b47c0749c..ed21f34f1 100644
      uint32 after = uint32(std::clamp<int64>(int64(Count(player,Scrap)) + delta,0,100));
      if (!after)
 diff --git a/src/server/coa/AscensionTinkerAugmentationTalents.cpp b/src/server/coa/AscensionTinkerAugmentationTalents.cpp
-index 978db5930..abfff2ccf 100644
+index 978db59..abfff2c 100644
 --- a/src/server/coa/AscensionTinkerAugmentationTalents.cpp
 +++ b/src/server/coa/AscensionTinkerAugmentationTalents.cpp
 @@ -1,5 +1,6 @@
@@ -7709,7 +7710,7 @@ index 978db5930..abfff2ccf 100644
  
          for (uint32 id : MED_PACK_RANKS)
 diff --git a/src/server/coa/AscensionTinkerAugmentations.cpp b/src/server/coa/AscensionTinkerAugmentations.cpp
-index 89ce6fc0c..8dbb984bf 100644
+index 89ce6fc..8dbb984 100644
 --- a/src/server/coa/AscensionTinkerAugmentations.cpp
 +++ b/src/server/coa/AscensionTinkerAugmentations.cpp
 @@ -1,6 +1,7 @@
@@ -7775,7 +7776,7 @@ index 89ce6fc0c..8dbb984bf 100644
              spellInfo && spellInfo->Id != SPELL_STIM_HEAL &&
              !(eventInfo.GetTypeMask() & PROC_FLAG_DONE_PERIODIC);
 diff --git a/src/server/coa/AscensionTinkerCombatSymbiosis.cpp b/src/server/coa/AscensionTinkerCombatSymbiosis.cpp
-index a2ea79ae7..8336715cb 100644
+index a2ea79a..8336715 100644
 --- a/src/server/coa/AscensionTinkerCombatSymbiosis.cpp
 +++ b/src/server/coa/AscensionTinkerCombatSymbiosis.cpp
 @@ -1,6 +1,7 @@
@@ -7796,7 +7797,7 @@ index a2ea79ae7..8336715cb 100644
  
      bool CheckDamage(ProcEventInfo& eventInfo)
 diff --git a/src/server/coa/AscensionTinkerHacking.cpp b/src/server/coa/AscensionTinkerHacking.cpp
-index 4be943c54..cdecc4d26 100644
+index 4be943c..cdecc4d 100644
 --- a/src/server/coa/AscensionTinkerHacking.cpp
 +++ b/src/server/coa/AscensionTinkerHacking.cpp
 @@ -1,5 +1,6 @@
@@ -7816,7 +7817,7 @@ index 4be943c54..cdecc4d26 100644
              modifier->ownerAura != GetAura() || modifier->spellId != SPELL_HACKING_THE_ENEMY ||
              modifier->type != SPELLMOD_FLAT || modifier->op != SpellModOp(effect->GetMiscValue()) ||
 diff --git a/src/server/coa/AscensionTinkerOverload.cpp b/src/server/coa/AscensionTinkerOverload.cpp
-index c4a5db74e..bf41a47c1 100644
+index c4a5db7..bf41a47 100644
 --- a/src/server/coa/AscensionTinkerOverload.cpp
 +++ b/src/server/coa/AscensionTinkerOverload.cpp
 @@ -1,6 +1,7 @@
@@ -7846,7 +7847,7 @@ index c4a5db74e..bf41a47c1 100644
              player->RemoveAurasDueToSpell(SPELL_MECHANICAL_ARM, player->GetGUID());
      }
 diff --git a/src/server/coa/AscensionTinkerRockadier.cpp b/src/server/coa/AscensionTinkerRockadier.cpp
-index 6bf1e287b..e80197a99 100644
+index 6bf1e28..e80197a 100644
 --- a/src/server/coa/AscensionTinkerRockadier.cpp
 +++ b/src/server/coa/AscensionTinkerRockadier.cpp
 @@ -1,5 +1,6 @@
@@ -7866,7 +7867,7 @@ index 6bf1e287b..e80197a99 100644
  
          GetAura()->SetCharges(0);
 diff --git a/src/server/coa/AscensionVenomancer.cpp b/src/server/coa/AscensionVenomancer.cpp
-index f2a1be3e9..9dd560d83 100644
+index f2a1be3..9dd560d 100644
 --- a/src/server/coa/AscensionVenomancer.cpp
 +++ b/src/server/coa/AscensionVenomancer.cpp
 @@ -1,6 +1,7 @@
@@ -7896,7 +7897,7 @@ index f2a1be3e9..9dd560d83 100644
      uint32 maximum = sSpellMgr->GetSpellInfo(Brood)->CalcMaxAuraStacks(player);
      uint32 after = uint32(std::clamp<int64>(int64(Count(player, Brood)) + delta, 0, maximum));
 diff --git a/src/server/coa/AscensionVenomancerCatalyst.cpp b/src/server/coa/AscensionVenomancerCatalyst.cpp
-index 400d93127..44af41db4 100644
+index 400d931..44af41d 100644
 --- a/src/server/coa/AscensionVenomancerCatalyst.cpp
 +++ b/src/server/coa/AscensionVenomancerCatalyst.cpp
 @@ -1,6 +1,7 @@
@@ -7918,7 +7919,7 @@ index 400d93127..44af41db4 100644
  
      void GrantImmediateRage()
 diff --git a/src/server/coa/AscensionVenomancerSerpentFang.cpp b/src/server/coa/AscensionVenomancerSerpentFang.cpp
-index 8abb477cc..317020b40 100644
+index 8abb477..317020b 100644
 --- a/src/server/coa/AscensionVenomancerSerpentFang.cpp
 +++ b/src/server/coa/AscensionVenomancerSerpentFang.cpp
 @@ -1,4 +1,5 @@
@@ -7939,7 +7940,7 @@ index 8abb477cc..317020b40 100644
              !target || !target->IsInWorld() || target == player || player->IsFriendlyTo(target) ||
              player->GetMap() != target->GetMap() || !player->InSamePhase(target) || miss != SPELL_MISS_NONE ||
 diff --git a/src/server/coa/AscensionVenomancerVenomPayloads.cpp b/src/server/coa/AscensionVenomancerVenomPayloads.cpp
-index 21c69e5d1..63cb9ed43 100644
+index 21c69e5..63cb9ed 100644
 --- a/src/server/coa/AscensionVenomancerVenomPayloads.cpp
 +++ b/src/server/coa/AscensionVenomancerVenomPayloads.cpp
 @@ -1,5 +1,6 @@
@@ -7959,7 +7960,7 @@ index 21c69e5d1..63cb9ed43 100644
          return;
  
 diff --git a/src/server/coa/AscensionVenomancerVenomProcs.cpp b/src/server/coa/AscensionVenomancerVenomProcs.cpp
-index c7e58f888..4532c1243 100644
+index c7e58f8..4532c12 100644
 --- a/src/server/coa/AscensionVenomancerVenomProcs.cpp
 +++ b/src/server/coa/AscensionVenomancerVenomProcs.cpp
 @@ -1,5 +1,6 @@
@@ -7979,7 +7980,7 @@ index c7e58f888..4532c1243 100644
              IsActivation(GetSpellInfo()) && event.GetActor() == owner && source && !source->IsTriggered() &&
              source->GetCaster() == owner && source->GetOriginalCaster() == owner &&
 diff --git a/src/server/coa/AscensionVenomancerVenomTalents.cpp b/src/server/coa/AscensionVenomancerVenomTalents.cpp
-index deb18f687..635efc00f 100644
+index deb18f6..635efc0 100644
 --- a/src/server/coa/AscensionVenomancerVenomTalents.cpp
 +++ b/src/server/coa/AscensionVenomancerVenomTalents.cpp
 @@ -1,5 +1,6 @@
@@ -8008,7 +8009,7 @@ index deb18f687..635efc00f 100644
  
      for (uint32 id : {805731u, 805775u})
 diff --git a/src/server/coa/AscensionVenomancerVenoms.cpp b/src/server/coa/AscensionVenomancerVenoms.cpp
-index c45d82d7f..2cc044bdc 100644
+index c45d82d..2cc044b 100644
 --- a/src/server/coa/AscensionVenomancerVenoms.cpp
 +++ b/src/server/coa/AscensionVenomancerVenoms.cpp
 @@ -1,6 +1,7 @@
@@ -8029,7 +8030,7 @@ index c45d82d7f..2cc044bdc 100644
  
  Aura* OwnActiveVenom(Player* player, uint32 spellId)
 diff --git a/src/server/coa/AscensionWarcraftReborn.cpp b/src/server/coa/AscensionWarcraftReborn.cpp
-index 90a0cf43f..10f388916 100644
+index 90a0cf4..10f3889 100644
 --- a/src/server/coa/AscensionWarcraftReborn.cpp
 +++ b/src/server/coa/AscensionWarcraftReborn.cpp
 @@ -26,6 +26,7 @@ Data Loaded;
@@ -8074,7 +8075,7 @@ index 90a0cf43f..10f388916 100644
          LearnOutfitSkills(player);
          LearnMissing(player, StartingSpells(Loaded, CurrentRealm, player->getClass(), StartLevel(player)));
 diff --git a/src/server/coa/AscensionWarcraftRebornRules.cpp b/src/server/coa/AscensionWarcraftRebornRules.cpp
-index 3029303ef..70c04d1de 100644
+index 3029303..70c04d1 100644
 --- a/src/server/coa/AscensionWarcraftRebornRules.cpp
 +++ b/src/server/coa/AscensionWarcraftRebornRules.cpp
 @@ -43,7 +43,7 @@ bool Stock(Data const& data, Row const& row)
@@ -8167,7 +8168,7 @@ index 3029303ef..70c04d1de 100644
      std::sort(missing.begin(), missing.end());
      for (std::uint32_t spellId : missing)
 diff --git a/src/server/coa/AscensionWarcraftRebornRules.h b/src/server/coa/AscensionWarcraftRebornRules.h
-index fcf9e82b3..d0b17c956 100644
+index fcf9e82..d0b17c9 100644
 --- a/src/server/coa/AscensionWarcraftRebornRules.h
 +++ b/src/server/coa/AscensionWarcraftRebornRules.h
 @@ -4,6 +4,7 @@
@@ -8208,7 +8209,7 @@ index fcf9e82b3..d0b17c956 100644
      std::uint32_t classId, std::uint32_t level);
  std::vector<std::uint32_t> ClassSkillLines(Data const& data, AscensionFreepick::Realm const& realm,
 diff --git a/src/server/coa/AscensionWitchDoctorCompletion.cpp b/src/server/coa/AscensionWitchDoctorCompletion.cpp
-index e6ba00a21..424fd4f46 100644
+index e6ba00a..424fd4f 100644
 --- a/src/server/coa/AscensionWitchDoctorCompletion.cpp
 +++ b/src/server/coa/AscensionWitchDoctorCompletion.cpp
 @@ -1,6 +1,7 @@
@@ -8229,7 +8230,7 @@ index e6ba00a21..424fd4f46 100644
  DoctorState& State(Player* player)
  {
 diff --git a/src/server/coa/AscensionWitchDoctorSummons.cpp b/src/server/coa/AscensionWitchDoctorSummons.cpp
-index ea208688f..513925968 100644
+index ea20868..5139259 100644
 --- a/src/server/coa/AscensionWitchDoctorSummons.cpp
 +++ b/src/server/coa/AscensionWitchDoctorSummons.cpp
 @@ -1,5 +1,6 @@
@@ -8276,7 +8277,7 @@ index ea208688f..513925968 100644
          int32 mana = 0;
          auto summons = State(player).summons;
 diff --git a/src/server/coa/AscensionWitchHunterCompletion.cpp b/src/server/coa/AscensionWitchHunterCompletion.cpp
-index fca652893..f40c75192 100644
+index fca6528..f40c751 100644
 --- a/src/server/coa/AscensionWitchHunterCompletion.cpp
 +++ b/src/server/coa/AscensionWitchHunterCompletion.cpp
 @@ -1,6 +1,7 @@
@@ -8315,7 +8316,7 @@ index fca652893..f40c75192 100644
          for (WitchCoefficient const& c : WitchCoefficients)
              if (c.id == info->Id && c.effect == index)
 diff --git a/src/server/coa/AscensionWitchHunterDefenses.cpp b/src/server/coa/AscensionWitchHunterDefenses.cpp
-index ecba6bb39..829067f7c 100644
+index ecba6bb..829067f 100644
 --- a/src/server/coa/AscensionWitchHunterDefenses.cpp
 +++ b/src/server/coa/AscensionWitchHunterDefenses.cpp
 @@ -1,6 +1,7 @@
@@ -8336,7 +8337,7 @@ index ecba6bb39..829067f7c 100644
          };
          if (unit && target && (disguise(unit, target) || disguise(target, unit)) &&
 diff --git a/src/server/coa/AscensionWitchHunterFlames.cpp b/src/server/coa/AscensionWitchHunterFlames.cpp
-index 0dd4b4770..d052a40ac 100644
+index 0dd4b47..d052a40 100644
 --- a/src/server/coa/AscensionWitchHunterFlames.cpp
 +++ b/src/server/coa/AscensionWitchHunterFlames.cpp
 @@ -1,6 +1,7 @@
@@ -8357,7 +8358,7 @@ index 0dd4b4770..d052a40ac 100644
  
  bool IsFlameGrantHelper(uint32 id)
 diff --git a/src/server/coa/AscensionWitchHunterTonicTalents.cpp b/src/server/coa/AscensionWitchHunterTonicTalents.cpp
-index 40a4d8c5b..765f9fe98 100644
+index 40a4d8c..765f9fe 100644
 --- a/src/server/coa/AscensionWitchHunterTonicTalents.cpp
 +++ b/src/server/coa/AscensionWitchHunterTonicTalents.cpp
 @@ -1,5 +1,6 @@
@@ -8378,7 +8379,7 @@ index 40a4d8c5b..765f9fe98 100644
  
      void ReduceOtherTonics()
 diff --git a/src/server/coa/AscensionWitchHunterTonics.cpp b/src/server/coa/AscensionWitchHunterTonics.cpp
-index 6a8b6a690..1ed4c4a76 100644
+index 6a8b6a6..1ed4c4a 100644
 --- a/src/server/coa/AscensionWitchHunterTonics.cpp
 +++ b/src/server/coa/AscensionWitchHunterTonics.cpp
 @@ -1,5 +1,6 @@
@@ -8398,7 +8399,7 @@ index 6a8b6a690..1ed4c4a76 100644
  
  bool IsDarkTonicContract(SpellInfo const* spellInfo)
 diff --git a/src/server/coa/AscensionWitchHunterTorch.cpp b/src/server/coa/AscensionWitchHunterTorch.cpp
-index 72cd15e2a..8d6fcc9a0 100644
+index 72cd15e..8d6fcc9 100644
 --- a/src/server/coa/AscensionWitchHunterTorch.cpp
 +++ b/src/server/coa/AscensionWitchHunterTorch.cpp
 @@ -1,5 +1,6 @@
@@ -8429,7 +8430,7 @@ index 72cd15e2a..8d6fcc9a0 100644
  
      void ResetTorchlight()
 diff --git a/src/server/coa/AscensionWitchHunterTorchlight.cpp b/src/server/coa/AscensionWitchHunterTorchlight.cpp
-index eed64e87d..86b241eac 100644
+index eed64e8..86b241e 100644
 --- a/src/server/coa/AscensionWitchHunterTorchlight.cpp
 +++ b/src/server/coa/AscensionWitchHunterTorchlight.cpp
 @@ -1,5 +1,6 @@
@@ -8449,7 +8450,7 @@ index eed64e87d..86b241eac 100644
      }
  
 diff --git a/src/server/coa/CoASpellbook.cpp b/src/server/coa/CoASpellbook.cpp
-index cc56ceb4c..9ceb7eb07 100644
+index cc56ceb..9ceb7eb 100644
 --- a/src/server/coa/CoASpellbook.cpp
 +++ b/src/server/coa/CoASpellbook.cpp
 @@ -3,6 +3,17 @@
@@ -8471,7 +8472,7 @@ index cc56ceb4c..9ceb7eb07 100644
  
  void CoASpellbook::SetProvider(Provider provider)
 diff --git a/src/server/coa/CoASpellbook.h b/src/server/coa/CoASpellbook.h
-index aa2fe5082..b0c4a5c08 100644
+index aa2fe50..b0c4a5c 100644
 --- a/src/server/coa/CoASpellbook.h
 +++ b/src/server/coa/CoASpellbook.h
 @@ -2,6 +2,7 @@
@@ -8495,7 +8496,7 @@ index aa2fe5082..b0c4a5c08 100644
      double RowCount(Player* player);
      double OffersSpell(Player* player, std::uint32_t spellId);
 diff --git a/src/server/coa/conf/coa.conf.dist b/src/server/coa/conf/coa.conf.dist
-index 3d6d08b61..be45aca87 100644
+index 3d6d08b..be45aca 100644
 --- a/src/server/coa/conf/coa.conf.dist
 +++ b/src/server/coa/conf/coa.conf.dist
 @@ -110,6 +110,9 @@ CoA.EquippedGearLootChance = 5
@@ -8566,7 +8567,7 @@ index 3d6d08b61..be45aca87 100644
  CoA.ChatLog.KeepDays = 30
  # Most rows held in memory while the character database writes earlier ones. Rows beyond it are not logged,
 diff --git a/src/server/game/DungeonFinding/LFGMgr.cpp b/src/server/game/DungeonFinding/LFGMgr.cpp
-index d46210674..f16c50cfb 100644
+index d462106..f16c50c 100644
 --- a/src/server/game/DungeonFinding/LFGMgr.cpp
 +++ b/src/server/game/DungeonFinding/LFGMgr.cpp
 @@ -26,6 +26,7 @@
@@ -8589,7 +8590,7 @@ index d46210674..f16c50cfb 100644
  
          if (!player->IsAlive())
 diff --git a/src/server/game/Entities/Creature/Trainer.cpp b/src/server/game/Entities/Creature/Trainer.cpp
-index 2b73ab6ba..26ccab64c 100644
+index 2b73ab6..26ccab6 100644
 --- a/src/server/game/Entities/Creature/Trainer.cpp
 +++ b/src/server/game/Entities/Creature/Trainer.cpp
 @@ -29,6 +29,7 @@
@@ -8613,7 +8614,7 @@ index 2b73ab6ba..26ccab64c 100644
  
      void SetRankTrainerHero(RankTrainerHero heroes)
 diff --git a/src/server/game/Entities/Creature/Trainer.h b/src/server/game/Entities/Creature/Trainer.h
-index b31b67140..8e35a8265 100644
+index b31b671..8e35a82 100644
 --- a/src/server/game/Entities/Creature/Trainer.h
 +++ b/src/server/game/Entities/Creature/Trainer.h
 @@ -109,9 +109,10 @@ namespace Trainer
@@ -8630,7 +8631,7 @@ index b31b67140..8e35a8265 100644
      /// The trainer that serves this player at this unit: its own, or the class trainer the realm puts in its place,
      /// except that a rank-training Hero is taught the next rank of each ability it knows at any class trainer or
 diff --git a/src/server/game/Entities/Player/Player.cpp b/src/server/game/Entities/Player/Player.cpp
-index c6f3ff769..2547bdb31 100644
+index c6f3ff7..2547bdb 100644
 --- a/src/server/game/Entities/Player/Player.cpp
 +++ b/src/server/game/Entities/Player/Player.cpp
 @@ -3539,7 +3539,13 @@ bool Player::_addSpell(uint32 spellId, uint8 addSpecMask, bool temporary, bool l
@@ -8708,7 +8709,7 @@ index c6f3ff769..2547bdb31 100644
              {
                  LOG_ERROR("entities.player", "Player {} (GUID: {}), has skill ({}) that is invalid for the race/class combination (Race: {}, Class: {}). Will be deleted.",
 diff --git a/src/server/game/Entities/Player/Player.h b/src/server/game/Entities/Player/Player.h
-index 45893e207..b681fc99d 100644
+index 45893e2..b681fc9 100644
 --- a/src/server/game/Entities/Player/Player.h
 +++ b/src/server/game/Entities/Player/Player.h
 @@ -1722,6 +1722,8 @@ public:
@@ -8721,7 +8722,7 @@ index 45893e207..b681fc99d 100644
      bool IsNeedCastPassiveSpellAtLearn(SpellInfo const* spellInfo) const;
  
 diff --git a/src/server/game/Entities/Player/PlayerQuest.cpp b/src/server/game/Entities/Player/PlayerQuest.cpp
-index b6339801a..42ce88fdf 100644
+index b633980..42ce88f 100644
 --- a/src/server/game/Entities/Player/PlayerQuest.cpp
 +++ b/src/server/game/Entities/Player/PlayerQuest.cpp
 @@ -1225,7 +1225,7 @@ bool Player::SatisfyQuestRace(Quest const* qInfo, bool msg) const
@@ -8734,7 +8735,7 @@ index b6339801a..42ce88fdf 100644
          if (msg)
              SendCanTakeQuestResponse(INVALIDREASON_QUEST_FAILED_WRONG_RACE);
 diff --git a/src/server/game/Entities/Unit/Unit.cpp b/src/server/game/Entities/Unit/Unit.cpp
-index 68f9d0c8c..a7973f2b2 100644
+index 68f9d0c..a7973f2 100644
 --- a/src/server/game/Entities/Unit/Unit.cpp
 +++ b/src/server/game/Entities/Unit/Unit.cpp
 @@ -3885,6 +3885,11 @@ SpellMissInfo Unit::MeleeSpellHitResult(Unit* victim, SpellInfo const* spellInfo
@@ -8812,7 +8813,7 @@ index 68f9d0c8c..a7973f2b2 100644
      if (creature && creature->IsAIEnabled)
      {
 diff --git a/src/server/game/Entities/Vehicle/Vehicle.h b/src/server/game/Entities/Vehicle/Vehicle.h
-index c5153ca80..cd066b2c1 100644
+index c5153ca..cd066b2 100644
 --- a/src/server/game/Entities/Vehicle/Vehicle.h
 +++ b/src/server/game/Entities/Vehicle/Vehicle.h
 @@ -37,6 +37,8 @@ public:
@@ -8833,7 +8834,7 @@ index c5153ca80..cd066b2c1 100644
      bool _accessoriesInstalled;
  };
 diff --git a/src/server/game/Groups/Group.cpp b/src/server/game/Groups/Group.cpp
-index 6d2d49f08..8d69421f5 100644
+index 6d2d49f..8d69421 100644
 --- a/src/server/game/Groups/Group.cpp
 +++ b/src/server/game/Groups/Group.cpp
 @@ -16,6 +16,7 @@
@@ -8994,7 +8995,7 @@ index 6d2d49f08..8d69421f5 100644
  uint8 Group::GetMemberGroup(ObjectGuid guid) const
 diff --git a/src/server/game/Groups/GroupSharedSlots.h b/src/server/game/Groups/GroupSharedSlots.h
 new file mode 100644
-index 000000000..355345f61
+index 0000000..355345f
 --- /dev/null
 +++ b/src/server/game/Groups/GroupSharedSlots.h
 @@ -0,0 +1,23 @@
@@ -9022,7 +9023,7 @@ index 000000000..355345f61
 +
 +#endif
 diff --git a/src/server/game/Handlers/GroupHandler.cpp b/src/server/game/Handlers/GroupHandler.cpp
-index b2f2f9173..593509f03 100644
+index b2f2f91..593509f 100644
 --- a/src/server/game/Handlers/GroupHandler.cpp
 +++ b/src/server/game/Handlers/GroupHandler.cpp
 @@ -18,6 +18,7 @@
@@ -9052,7 +9053,7 @@ index b2f2f9173..593509f03 100644
          SendPartyResult(PARTY_OP_INVITE, "", ERR_GROUP_FULL);
          return;
 diff --git a/src/server/game/Maps/Map.cpp b/src/server/game/Maps/Map.cpp
-index 94e464f75..7f3228e9c 100644
+index 94e464f..7f3228e 100644
 --- a/src/server/game/Maps/Map.cpp
 +++ b/src/server/game/Maps/Map.cpp
 @@ -25,6 +25,7 @@
@@ -9087,7 +9088,7 @@ index 94e464f75..7f3228e9c 100644
          LOG_DEBUG("maps", "MAP: Instance '{}' of map '{}' cannot have more than '{}' players. Player '{}' rejected", GetInstanceId(), GetMapName(), maxPlayers, player->GetName());
          player->SendTransferAborted(GetId(), TRANSFER_ABORT_MAX_PLAYERS);
 diff --git a/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp b/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp
-index bd399696d..985d300b0 100644
+index bd39969..985d300 100644
 --- a/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp
 +++ b/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp
 @@ -1278,6 +1278,44 @@ std::optional<uint32> ScriptMgr::OnPlayerGetGameModeMask(Player const* player)
@@ -9136,7 +9137,7 @@ index bd399696d..985d300b0 100644
      : ScriptObject(name, PLAYERHOOK_END)
  {
 diff --git a/src/server/game/Scripting/ScriptDefines/PlayerScript.h b/src/server/game/Scripting/ScriptDefines/PlayerScript.h
-index c3392fd12..061eeccd0 100644
+index c3392fd..061eecc 100644
 --- a/src/server/game/Scripting/ScriptDefines/PlayerScript.h
 +++ b/src/server/game/Scripting/ScriptDefines/PlayerScript.h
 @@ -30,6 +30,7 @@
@@ -9183,7 +9184,7 @@ index c3392fd12..061eeccd0 100644
  
  #endif
 diff --git a/src/server/game/Scripting/ScriptDefines/UnitScript.cpp b/src/server/game/Scripting/ScriptDefines/UnitScript.cpp
-index 5a58c9ccf..bc51a920a 100644
+index 5a58c9c..bc51a92 100644
 --- a/src/server/game/Scripting/ScriptDefines/UnitScript.cpp
 +++ b/src/server/game/Scripting/ScriptDefines/UnitScript.cpp
 @@ -108,6 +108,11 @@ void ScriptMgr::OnBeforeRollMeleeOutcomeAgainst(Unit const* attacker, Unit const
@@ -9199,7 +9200,7 @@ index 5a58c9ccf..bc51a920a 100644
  {
      CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AURA_APPLY, script->OnAuraApply(unit, aura));
 diff --git a/src/server/game/Scripting/ScriptDefines/UnitScript.h b/src/server/game/Scripting/ScriptDefines/UnitScript.h
-index 25b9ca586..3bc2bf718 100644
+index 25b9ca5..3bc2bf7 100644
 --- a/src/server/game/Scripting/ScriptDefines/UnitScript.h
 +++ b/src/server/game/Scripting/ScriptDefines/UnitScript.h
 @@ -60,6 +60,7 @@ enum UnitHook
@@ -9221,7 +9222,7 @@ index 25b9ca586..3bc2bf718 100644
  
      virtual void OnAuraRemove(Unit* /*unit*/, AuraApplication* /*aurApp*/, AuraRemoveMode /*mode*/) { }
 diff --git a/src/server/game/Scripting/ScriptMgr.h b/src/server/game/Scripting/ScriptMgr.h
-index 8b7dce226..26def3d3b 100644
+index 8b7dce2..26def3d 100644
 --- a/src/server/game/Scripting/ScriptMgr.h
 +++ b/src/server/game/Scripting/ScriptMgr.h
 @@ -85,6 +85,7 @@ class SpellScriptLoader;
@@ -9253,7 +9254,7 @@ index 8b7dce226..26def3d3b 100644
      void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode mode);
      void OnAuraStackAmountChange(Unit* unit, Aura* aura, uint8 oldStackAmount);
 diff --git a/src/server/game/Spells/Auras/SpellAuraEffects.cpp b/src/server/game/Spells/Auras/SpellAuraEffects.cpp
-index 809f512f0..f0a808da0 100644
+index 809f512..f0a808d 100644
 --- a/src/server/game/Spells/Auras/SpellAuraEffects.cpp
 +++ b/src/server/game/Spells/Auras/SpellAuraEffects.cpp
 @@ -2492,6 +2492,9 @@ void AuraEffect::HandleAuraTransform(AuraApplication const* aurApp, uint8 mode,
@@ -9267,7 +9268,7 @@ index 809f512f0..f0a808da0 100644
          if (GetSpellInfo()->HasAttribute(SPELL_ATTR0_NO_IMMUNITIES) || !target->GetModelForForm(target->GetShapeshiftForm(), GetId()) || !GetSpellInfo()->IsPositive())
          {
 diff --git a/src/server/game/Spells/Spell.cpp b/src/server/game/Spells/Spell.cpp
-index d40f0f4c2..b297e81c6 100644
+index d40f0f4..b297e81 100644
 --- a/src/server/game/Spells/Spell.cpp
 +++ b/src/server/game/Spells/Spell.cpp
 @@ -3668,7 +3668,7 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
@@ -9339,7 +9340,7 @@ index d40f0f4c2..b297e81c6 100644
          return false;
      }
 diff --git a/src/server/game/Spells/Spell.h b/src/server/game/Spells/Spell.h
-index ab695f561..e5934d9b2 100644
+index ab695f5..e5934d9 100644
 --- a/src/server/game/Spells/Spell.h
 +++ b/src/server/game/Spells/Spell.h
 @@ -594,8 +594,12 @@ public:
@@ -9357,7 +9358,7 @@ index ab695f561..e5934d9b2 100644
      bool IsChannelActive() const { return m_caster->GetUInt32Value(UNIT_CHANNEL_SPELL) != 0; }
      bool IsAutoActionResetSpell() const;
 diff --git a/src/server/game/Spells/SpellDefines.h b/src/server/game/Spells/SpellDefines.h
-index 4914a6abe..294f35411 100644
+index 4914a6a..294f354 100644
 --- a/src/server/game/Spells/SpellDefines.h
 +++ b/src/server/game/Spells/SpellDefines.h
 @@ -172,6 +172,7 @@ enum TriggerCastFlags
