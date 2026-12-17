@@ -29,7 +29,7 @@ index 0ce97c132..ec4f33ba0 100644
  
      SpellInfo const* info = spell->GetSpellInfo();
 diff --git a/src/server/coa/AscensionBarbarianCompletion.cpp b/src/server/coa/AscensionBarbarianCompletion.cpp
-index cff8cd816..dad6e45f1 100644
+index 55b0a38cb..0549d21fa 100644
 --- a/src/server/coa/AscensionBarbarianCompletion.cpp
 +++ b/src/server/coa/AscensionBarbarianCompletion.cpp
 @@ -2,6 +2,7 @@
@@ -58,7 +58,7 @@ index cff8cd816..dad6e45f1 100644
              return;
  
          uint32 const displayId = player->getRace() == RACE_DWARF ? 260901 : 173031;
-@@ -390,7 +391,7 @@ public:
+@@ -393,7 +394,7 @@ public:
      void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
      {
          Player const* player = caster ? caster->ToPlayer() : nullptr;
@@ -560,7 +560,7 @@ index 159bcd950..3739fb7f9 100644
  
  bool IsRank(uint32 spell, uint32 root)
 diff --git a/src/server/coa/AscensionClassMechanics.cpp b/src/server/coa/AscensionClassMechanics.cpp
-index 98ff9cede..267d4b820 100644
+index a458201a4..86df403b4 100644
 --- a/src/server/coa/AscensionClassMechanics.cpp
 +++ b/src/server/coa/AscensionClassMechanics.cpp
 @@ -7,6 +7,7 @@
@@ -571,7 +571,7 @@ index 98ff9cede..267d4b820 100644
  #include "AscensionWitchHunterTonics.h"
  #include "AscensionWitchHunterFlames.h"
  #include "AscensionWitchHunterScaling.h"
-@@ -467,7 +468,7 @@ bool IsRangerToxicDart(uint32 spellId)
+@@ -465,7 +466,7 @@ bool IsRangerToxicDart(uint32 spellId)
  
  void ApplyRangerEludeExitEffects(Player* player, bool removedByDeath)
  {
@@ -580,7 +580,7 @@ index 98ff9cede..267d4b820 100644
          !player->IsInWorld() || !player->GetSession() || player->GetSession()->PlayerLogout() ||
          player->HasAura(SPELL_RANGER_ELUDE) || !player->HasAura(SPELL_RANGER_ELUSIVE_CHARACTER))
          return;
-@@ -477,7 +478,7 @@ void ApplyRangerEludeExitEffects(Player* player, bool removedByDeath)
+@@ -475,7 +476,7 @@ void ApplyRangerEludeExitEffects(Player* player, bool removedByDeath)
  
  void RefreshRangerEludePenalty(Player* player)
  {
@@ -589,7 +589,7 @@ index 98ff9cede..267d4b820 100644
          return;
  
      AuraEffect* penalty = player->GetAuraEffect(SPELL_RANGER_ELUDE_SPEED_PENALTY, EFFECT_2);
-@@ -1273,7 +1274,7 @@ void ApplyAscensionClassMechanics(SpellInfo* spellInfo)
+@@ -1262,7 +1263,7 @@ void ApplyAscensionClassMechanics(SpellInfo* spellInfo)
  
  void SynchronizeAscensionClassMechanics(Player* player)
  {
@@ -598,7 +598,7 @@ index 98ff9cede..267d4b820 100644
          return;
  
      std::vector<uint32> obsolete;
-@@ -1286,7 +1287,7 @@ void SynchronizeAscensionClassMechanics(Player* player)
+@@ -1275,7 +1276,7 @@ void SynchronizeAscensionClassMechanics(Player* player)
      for (uint32 spellId : obsolete)
          player->removeSpell(spellId, SPEC_MASK_ALL, false);
  
@@ -607,7 +607,7 @@ index 98ff9cede..267d4b820 100644
      {
          if (player->HasAura(SPELL_GUARDIAN_TOWER_FORMATION))
              ApplyGuardianFormation(player, SPELL_GUARDIAN_TOWER_FORMATION);
-@@ -1297,7 +1298,7 @@ void SynchronizeAscensionClassMechanics(Player* player)
+@@ -1286,7 +1287,7 @@ void SynchronizeAscensionClassMechanics(Player* player)
          else
              RemoveGuardianFormationHelpers(player);
      }
@@ -616,7 +616,7 @@ index 98ff9cede..267d4b820 100644
      {
          SynchronizeRangerQuiver(player);
          if (player->HasAura(SPELL_RANGER_ELUDE))
-@@ -1324,7 +1325,7 @@ void PrepareAscensionClassMechanicsCast(Spell* spell)
+@@ -1313,7 +1314,7 @@ void PrepareAscensionClassMechanicsCast(Spell* spell)
          return;
  
      Player* player = spell->GetCaster()->ToPlayer();
@@ -625,7 +625,7 @@ index 98ff9cede..267d4b820 100644
          !IsGuardianCenturionStrike(spell->GetSpellInfo()->Id))
          return;
  
-@@ -1348,6 +1349,66 @@ void HandleAscensionClassMechanicsCalculatedTarget(Spell* spell, Player* player,
+@@ -1337,6 +1338,66 @@ void HandleAscensionClassMechanicsCalculatedTarget(Spell* spell, Player* player,
          targetInfo);
  }
  
@@ -692,7 +692,7 @@ index 98ff9cede..267d4b820 100644
  void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
      Unit* target, std::uint8_t missInfo, std::uint32_t damage,
      std::uint32_t, bool critical)
-@@ -1366,7 +1427,8 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
+@@ -1355,7 +1416,8 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
          return;
  
      uint32 spellId = spell->GetSpellInfo()->Id;
@@ -702,7 +702,7 @@ index 98ff9cede..267d4b820 100644
      {
          HandleRangerBountyHunterHit(player, target, spellId, damage);
          if (spellId == SPELL_RANGER_QUICK_WITTED_STAB && spell->IsTriggered())
-@@ -1376,73 +1438,13 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
+@@ -1365,67 +1427,10 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
      if (spell->IsTriggered())
          return;
  
@@ -768,19 +768,12 @@ index 98ff9cede..267d4b820 100644
 -        return;
 -    }
 -
--    if (player->getClass() == CLASS_CULTIST && IsCultistTwilightShieldtoss(spellId))
--    {
-+    if (UsesAscensionClassMechanics(player, CLASS_CULTIST) && IsCultistTwilightShieldtoss(spellId))
-         player->CastSpell(target, SPELL_CULTIST_TWILIGHT_SHIELDTOSS_SLOW, true);
--        return;
--    }
- 
 -    if (player->getClass() != CLASS_RANGER)
 +    if (!usesRangerMechanics)
          return;
  
      HandleRangerQuiverHit(player, target, spell->GetSpellInfo(), damage);
-@@ -1452,55 +1454,8 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
+@@ -1435,63 +1440,8 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
          AddRangerAdvantage(player, 1);
  }
  
@@ -803,7 +796,15 @@ index 98ff9cede..267d4b820 100644
 -            player->CastSpell(target, 281295, true);
 -    }
 -    if (player->getClass() == CLASS_RANGER)
+-    {
 -        HandleRangerAdvantageCast(spell, player);
+-        if (IsRangerPrecisionShot(info->Id) &&
+-            !spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_AURA_INTERRUPT_FLAGS))
+-        {
+-            player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, 0, false, info);
+-            player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, 0, false, info);
+-        }
+-    }
 -
 -    if (player->getClass() == CLASS_RANGER &&
 -        info->CasterAuraSpell == SPELL_RANGER_ADVANTAGE)
@@ -837,7 +838,7 @@ index 98ff9cede..267d4b820 100644
      uint32 firstRank = sSpellMgr->GetFirstSpellInChain(info->Id);
      if (firstRank == 800316)
      {
-@@ -1582,9 +1537,59 @@ void HandleAscensionClassMechanicsCast(Spell* spell)
+@@ -1573,9 +1523,65 @@ void HandleAscensionClassMechanicsCast(Spell* spell)
          RemoveGuardianCenturionWeaponEffects(player);
  }
  
@@ -865,6 +866,12 @@ index 98ff9cede..267d4b820 100644
 +        return;
 +
 +    HandleRangerAdvantageCast(spell, player);
++    if (IsRangerPrecisionShot(info->Id) &&
++        !spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_AURA_INTERRUPT_FLAGS))
++    {
++        player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, 0, false, info);
++        player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, 0, false, info);
++    }
 +
 +    if (info->CasterAuraSpell == SPELL_RANGER_ADVANTAGE)
 +    {
@@ -898,7 +905,7 @@ index 98ff9cede..267d4b820 100644
          return;
  
      if (player->HasAura(SPELL_GUARDIAN_RAISE_SHIELD))
-@@ -1604,12 +1609,12 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
+@@ -1595,12 +1601,12 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
      if (!player)
          return;
  
@@ -913,7 +920,7 @@ index 98ff9cede..267d4b820 100644
      {
          ApplyGuardianFormation(player, spellId);
          if (spellId == SPELL_GUARDIAN_TOWER_FORMATION)
-@@ -1617,7 +1622,7 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
+@@ -1608,7 +1614,7 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
          return;
      }
  
@@ -922,7 +929,7 @@ index 98ff9cede..267d4b820 100644
          spellId == SPELL_GUARDIAN_FOOTMANS_CALLING)
      {
          if (player->HasAura(SPELL_GUARDIAN_TOWER_FORMATION))
-@@ -1627,7 +1632,7 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
+@@ -1618,7 +1624,7 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
          return;
      }
  
@@ -931,7 +938,7 @@ index 98ff9cede..267d4b820 100644
      {
          player->CastSpell(player, SPELL_RANGER_ELUDE_EFFECTS, true);
          player->CastSpell(player, SPELL_RANGER_ELUDE_SPEED_PENALTY, true);
-@@ -1640,7 +1645,7 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
+@@ -1631,7 +1637,7 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
          }
      }
  
@@ -940,7 +947,7 @@ index 98ff9cede..267d4b820 100644
          std::find(RANGER_QUIVERS.begin(), RANGER_QUIVERS.end(), spellId) !=
              RANGER_QUIVERS.end())
      {
-@@ -1656,13 +1661,13 @@ void HandleAscensionClassMechanicsAuraRemove(Player* player, std::uint32_t spell
+@@ -1647,13 +1653,13 @@ void HandleAscensionClassMechanicsAuraRemove(Player* player, std::uint32_t spell
          return;
  
      auto formation = std::find(GUARDIAN_FORMATIONS.begin(), GUARDIAN_FORMATIONS.end(), spellId);
@@ -956,7 +963,7 @@ index 98ff9cede..267d4b820 100644
          spellId == SPELL_GUARDIAN_FOOTMANS_CALLING)
      {
          player->RemoveAurasDueToSpell(
-@@ -1681,16 +1686,16 @@ void HandleAscensionClassMechanicsAuraRemove(Player* player, std::uint32_t spell
+@@ -1672,16 +1678,16 @@ void HandleAscensionClassMechanicsAuraRemove(Player* player, std::uint32_t spell
                          return;
                      }
  
@@ -1454,7 +1461,7 @@ index 04c30ac05..5e383eb50 100644
  extern std::vector<CoAAutomaticDependency> CoAAutomaticDependencies;
  extern std::vector<CoASpecialization> CoASpecializations;
 diff --git a/src/server/coa/AscensionCoATalentState.cpp b/src/server/coa/AscensionCoATalentState.cpp
-index ff3d151f1..18f7487e8 100644
+index 28686708d..3f8e2d7f0 100644
 --- a/src/server/coa/AscensionCoATalentState.cpp
 +++ b/src/server/coa/AscensionCoATalentState.cpp
 @@ -66,7 +66,7 @@ std::vector<std::uint32_t> SpecializationSlotRecord(SpecializationSlot const& sl
@@ -1466,7 +1473,7 @@ index ff3d151f1..18f7487e8 100644
          record[3] > (record.size() - 5) / 2)
          return false;
  
-@@ -115,6 +115,89 @@ std::vector<KnownEntry> KnownEntries(std::uint8_t classId, HasSpell const& hasSp
+@@ -117,6 +117,89 @@ std::vector<KnownEntry> KnownEntries(std::uint8_t classId, HasSpell const& hasSp
      return known;
  }
  
@@ -1556,7 +1563,7 @@ index ff3d151f1..18f7487e8 100644
  bool CanGrantAutomatic(AscensionCompatData::CoATalentEntry const& entry, std::uint8_t classId, std::uint32_t level,
      std::uint32_t specId, HasSpell const& hasSpell)
  {
-@@ -141,6 +224,36 @@ bool CanGrantAutomatic(AscensionCompatData::CoATalentEntry const& entry, std::ui
+@@ -143,6 +226,36 @@ bool CanGrantAutomatic(AscensionCompatData::CoATalentEntry const& entry, std::ui
      return true;
  }
  
@@ -1593,7 +1600,7 @@ index ff3d151f1..18f7487e8 100644
  std::vector<KnownEntry> SlotKnownEntries(SpecializationSlot const& slot, std::uint32_t level,
      HasSpell const& carried)
  {
-@@ -206,6 +319,11 @@ SpentPoints Spent(std::vector<KnownEntry> const& known)
+@@ -208,6 +321,11 @@ SpentPoints Spent(std::vector<KnownEntry> const& known)
      return spent;
  }
  
@@ -1606,10 +1613,10 @@ index ff3d151f1..18f7487e8 100644
  {
      std::vector<std::uint8_t> out;
 diff --git a/src/server/coa/AscensionCoATalentState.h b/src/server/coa/AscensionCoATalentState.h
-index 1f32ce543..a20af6869 100644
+index e9eccf05d..99afde1d0 100644
 --- a/src/server/coa/AscensionCoATalentState.h
 +++ b/src/server/coa/AscensionCoATalentState.h
-@@ -38,9 +38,57 @@ std::uint32_t KnownRank(AscensionCompatData::CoATalentEntry const& entry, HasSpe
+@@ -54,9 +54,57 @@ std::uint32_t KnownRank(AscensionCompatData::CoATalentEntry const& entry, HasSpe
  
  std::vector<KnownEntry> KnownEntries(std::uint8_t classId, HasSpell const& hasSpell);
  
@@ -1667,7 +1674,7 @@ index 1f32ce543..a20af6869 100644
  std::vector<KnownEntry> SlotKnownEntries(SpecializationSlot const& slot, std::uint32_t level,
      HasSpell const& carried);
  
-@@ -54,6 +102,8 @@ struct SpentPoints
+@@ -70,6 +118,8 @@ struct SpentPoints
  
  SpentPoints Spent(std::vector<KnownEntry> const& known);
  
@@ -1677,7 +1684,7 @@ index 1f32ce543..a20af6869 100644
  
  bool ParseKnownEntriesUpload(std::uint8_t const* data, std::size_t size, std::vector<KnownEntry>& known);
 diff --git a/src/server/coa/AscensionCompat.cpp b/src/server/coa/AscensionCompat.cpp
-index eb0aa5cad..e51b6d209 100644
+index 17eb00338..d2011862d 100644
 --- a/src/server/coa/AscensionCompat.cpp
 +++ b/src/server/coa/AscensionCompat.cpp
 @@ -4,6 +4,7 @@
@@ -1704,7 +1711,7 @@ index eb0aa5cad..e51b6d209 100644
  #include "AscensionAmmunitionData.h"
  #include "AscensionAverageItemLevel.h"
  #include "AscensionPersonalBank.h"
-@@ -123,6 +126,7 @@
+@@ -124,6 +127,7 @@
  #include "Map.h"
  #include "ObjectAccessor.h"
  #include "ObjectMgr.h"
@@ -1712,7 +1719,7 @@ index eb0aa5cad..e51b6d209 100644
  #include "Opcodes.h"
  #include "Pet.h"
  #include "Player.h"
-@@ -174,6 +178,8 @@ extern char** environ;
+@@ -175,6 +179,8 @@ extern char** environ;
  
  using namespace Acore::ChatCommands;
  
@@ -1721,7 +1728,7 @@ index eb0aa5cad..e51b6d209 100644
  namespace {
  constexpr uint16 CMSG_ANTICHEAT_ALERT = 0x051F;
  constexpr uint16 CMSG_CUSTOM_ASCENSION_POINT_SPEND_REQUEST = 0x0523;
-@@ -518,6 +524,8 @@ enum class AscensionCompatConfig {
+@@ -519,6 +525,8 @@ enum class AscensionCompatConfig {
    ALLOW_LEARNED_SPELL_DELIVERY,
    LEARN_OWNED_COMPANIONS,
    MAX_RIDING_FROM_START,
@@ -1730,7 +1737,7 @@ index eb0aa5cad..e51b6d209 100644
    QUEST_LEVEL_SCALING,
    AUTO_PROGRESSION,
    GAME_MODE_MASK,
-@@ -538,9 +546,12 @@ public:
+@@ -539,9 +547,12 @@ public:
    AscensionCompatConfigData()
        : ConfigValueCache(AscensionCompatConfig::NUM_CONFIGS) {}
  
@@ -1743,7 +1750,7 @@ index eb0aa5cad..e51b6d209 100644
      SetConfigValue<bool>(AscensionCompatConfig::LOG_CONSUMED_PACKETS,
                           "CoA.LogConsumedPackets", true);
      SetConfigValue<uint32>(AscensionCompatConfig::FIRST_EXTENSION_OPCODE,
-@@ -572,6 +583,10 @@ public:
+@@ -573,6 +584,10 @@ public:
                           "CoA.LearnOwnedCompanions", true);
      SetConfigValue<bool>(AscensionCompatConfig::MAX_RIDING_FROM_START,
                           "CoA.MaxRidingFromStart", true);
@@ -1754,7 +1761,7 @@ index eb0aa5cad..e51b6d209 100644
      SetConfigValue<bool>(AscensionCompatConfig::QUEST_LEVEL_SCALING,
                           "CoA.QuestLevelScaling", true);
      SetConfigValue<uint32>(AscensionCompatConfig::COLLECTIONS_FOR_BOTS,
-@@ -585,6 +600,8 @@ public:
+@@ -586,6 +601,8 @@ public:
      SetConfigValue<std::string>(AscensionCompatConfig::CLIENT_DBC_DIRECTORY,
                                  "CoA.ClientDbcDirectory", "");
    }
@@ -1763,7 +1770,7 @@ index eb0aa5cad..e51b6d209 100644
  };
  
  AscensionCompatConfigData ascensionCompatConfig;
-@@ -753,6 +770,22 @@ bool IsAscensionCustomClass(Player const *player) {
+@@ -754,6 +771,22 @@ bool IsAscensionCustomClass(Player const *player) {
    return playerClass >= CLASS_BARBARIAN && playerClass <= CLASS_SPIRIT_MAGE;
  }
  
@@ -1786,7 +1793,7 @@ index eb0aa5cad..e51b6d209 100644
  bool ReceivesClientRequests(Player const *player) {
    return !player->GetSession()->IsBot();
  }
-@@ -914,6 +947,54 @@ std::string SpecializationSwitchRefusal(Player* player, uint32 activeSpecializat
+@@ -915,6 +948,54 @@ std::string SpecializationSwitchRefusal(Player* player, uint32 activeSpecializat
      return {};
  }
  
@@ -1841,7 +1848,7 @@ index eb0aa5cad..e51b6d209 100644
  struct UpdateEntriesRefusal
  {
      char const* Result = "CA_UPDATE_ENTRIES_UNKNOWN";
-@@ -1033,6 +1114,24 @@ public:
+@@ -1100,6 +1181,24 @@ public:
          return classId < MAX_CLASSES ? &GetProgressionTables().byClass[classId] : nullptr;
      }
  
@@ -1866,7 +1873,7 @@ index eb0aa5cad..e51b6d209 100644
      ActiveBatch* ActiveBatchFor(Player const* player) const
      {
          if (!player)
-@@ -1048,7 +1147,11 @@ public:
+@@ -1115,7 +1214,11 @@ public:
  
    uint32 SynchronizeProgression(Player *player, bool explicitRequest = false) {
      if (!IsAscensionCustomClass(player))
@@ -1879,7 +1886,7 @@ index eb0aa5cad..e51b6d209 100644
  
      ClassProgressionIndex const* cls = ClassIndex(player->getClass());
      if (!cls)
-@@ -1060,6 +1163,8 @@ public:
+@@ -1128,6 +1231,8 @@ public:
      uint32 const activeSpec = GetActiveSpecialization(player);
      AscensionClassTuning::Synchronize(player, activeSpec, true);
      auto const racialSpells = GetAscensionRacialSpells(player);
@@ -1888,7 +1895,7 @@ index eb0aa5cad..e51b6d209 100644
  
      std::unordered_set<uint32> allowedBaselineSpells;
      for (AscensionLiveBaseline::Spell const* entry : cls->baselineSpells)
-@@ -1072,17 +1177,19 @@ public:
+@@ -1140,17 +1245,19 @@ public:
          allowedClassSpells.insert(entry->SpellId);
  
      std::unordered_set<uint32> ownedTalentSpells;
@@ -1918,7 +1925,7 @@ index eb0aa5cad..e51b6d209 100644
                                 &allowedClassSpells, &ownedTalentSpells](uint32 spellId)
      {
        if (!CanGrantAscensionRacialSpell(player, spellId))
-@@ -1107,13 +1214,16 @@ public:
+@@ -1175,13 +1282,16 @@ public:
        if (taughtByKnownSpell)
          return true;
  
@@ -1941,7 +1948,7 @@ index eb0aa5cad..e51b6d209 100644
            });
      };
  
-@@ -1135,7 +1245,7 @@ public:
+@@ -1203,7 +1313,7 @@ public:
        player->RemoveAurasDueToSpell(ResilientConstitution::LegacyAura);
        ++removed;
      }
@@ -1950,7 +1957,7 @@ index eb0aa5cad..e51b6d209 100644
        for (FelswornRiftGrant const& rift : FelswornHordeCapitalRifts)
          if (rift.RequiredLevel > player->GetLevel() && player->HasSpell(rift.SpellId))
          {
-@@ -1193,7 +1303,7 @@ public:
+@@ -1261,7 +1371,7 @@ public:
        player->learnSpell(progressionSpell->SpellId, false);
        ++learned;
      }
@@ -1959,7 +1966,7 @@ index eb0aa5cad..e51b6d209 100644
        for (FelswornRiftGrant const& rift : FelswornHordeCapitalRifts)
          if (automaticProgression && rift.RequiredLevel <= player->GetLevel() &&
              CanGrantAscensionRacialSpell(player, rift.SpellId) &&
-@@ -1581,6 +1691,7 @@ public:
+@@ -1654,6 +1764,7 @@ public:
  
      uint32 learned = 0;
      uint32 removed = 0;
@@ -1967,7 +1974,7 @@ index eb0aa5cad..e51b6d209 100644
      for (AscensionCompatData::ProficiencyDefinition const &definition :
           AscensionCompatData::ProficiencyDefinitions) {
        bool const allowed = isAllowed(definition.SpellId);
-@@ -1615,6 +1726,8 @@ public:
+@@ -1688,6 +1799,8 @@ public:
        {
          player->removeSpell(definition.SpellId, SPEC_MASK_ALL, false);
          ++removed;
@@ -1976,7 +1983,7 @@ index eb0aa5cad..e51b6d209 100644
        }
        if (player->HasSkill(definition.SkillId))
          player->SetSkill(definition.SkillId, 0, 0, 0);
-@@ -1637,9 +1750,9 @@ public:
+@@ -1710,9 +1823,9 @@ public:
      {
        LOG_INFO("coa",
                 "Synchronized proficiencies for {} (class {}, level {}): "
@@ -1988,7 +1995,7 @@ index eb0aa5cad..e51b6d209 100644
      }
    }
  
-@@ -1887,11 +2000,12 @@ public:
+@@ -1960,11 +2073,12 @@ public:
    }
  
    void OnPlayerLogin(Player *player) {
@@ -2002,25 +2009,21 @@ index eb0aa5cad..e51b6d209 100644
  
      uint32 const specializationId = player->GetPlayerSetting(ASCENSION_ACTIVE_SPEC_SETTING, 0).value;
      if (specializationId)
-@@ -1904,9 +2018,14 @@ public:
-         stored && stored->size() > 1 && (*stored)[0].value && (*stored)[1].value != player->getClass())
-       ClearSlots(player);
-     player->learnSpell(AscensionWildcard::SPECIALIZATION_SWAP_SPELLS[0]);
--    SynchronizeProgression(player);
+@@ -1981,8 +2095,11 @@ public:
+       RankGainSourceScope loginRestore(player, RankGainSource::OwnedRankRestore);
+       SynchronizeProgression(player);
+     }
 -    SynchronizeProficiencies(player);
 -    RepairStarterKit(player, false);
 +    if (customClass)
 +    {
-+      SynchronizeProgression(player);
 +      SynchronizeProficiencies(player);
 +      RepairStarterKit(player, false);
 +    }
-+    else
-+      SynchronizeProgression(player);
      QueueCharacterAdvancementState(player);
  
      if (player->RestoreDeferredActionButtons(false))
-@@ -2040,10 +2159,11 @@ public:
+@@ -2116,10 +2233,11 @@ public:
      {
          if (!SharedPaidEntries().contains(entry.EntryId))
              return false;
@@ -2033,7 +2036,7 @@ index eb0aa5cad..e51b6d209 100644
                  continue;
              uint32 const rank = KnownRank(player, *other);
              for (uint32 index = 0; index < rank; ++index)
-@@ -2060,12 +2180,12 @@ public:
+@@ -2136,12 +2254,12 @@ public:
      if (AscensionFreepick::HasFreepickBuild(player))
        return AscensionFreepick::KnownEntries(player);
      std::vector<AscensionCoATalentState::KnownEntry> known;
@@ -2052,7 +2055,7 @@ index eb0aa5cad..e51b6d209 100644
      return known;
    }
  
-@@ -2092,7 +2212,7 @@ public:
+@@ -2168,7 +2286,7 @@ public:
      WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
      bool const wildcard = AscensionWildcard::IsWildcardHero(player);
      packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
@@ -2061,7 +2064,7 @@ index eb0aa5cad..e51b6d209 100644
          AscensionWildcard::SPECIALIZATION_COUNT : 1);
      player->GetSession()->SendPacket(&packet);
  
-@@ -2180,7 +2300,8 @@ public:
+@@ -2256,7 +2374,8 @@ public:
    uint32 SendKnownTalentEntries(Player* player)
    {
      SendResetCredits(player);
@@ -2071,7 +2074,7 @@ index eb0aa5cad..e51b6d209 100644
      std::vector<uint8> const body = AscensionCoATalentState::KnownEntriesPayload(known);
      WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_KNOWN_ENTRIES, body.size());
      packet.append(body.data(), body.size());
-@@ -2192,20 +2313,22 @@ public:
+@@ -2268,20 +2387,22 @@ public:
                       std::string& error, bool checkBudget = true, bool inBatch = false)
    {
      uint32 const entryId = entry.EntryId;
@@ -2097,7 +2100,7 @@ index eb0aa5cad..e51b6d209 100644
      {
        error = Acore::StringFormat(
            "Talent entry {} belongs to specialization {}, but your active specialization is {}.",
-@@ -2235,7 +2358,8 @@ public:
+@@ -2311,7 +2432,8 @@ public:
  
      if (automaticallyGranted)
      {
@@ -2107,7 +2110,7 @@ index eb0aa5cad..e51b6d209 100644
        if (!inBatch)
          SynchronizeProgression(player);
        if (!grantable)
-@@ -2298,7 +2422,7 @@ public:
+@@ -2374,7 +2496,7 @@ public:
        StorePurchasedRanks(player);
      if (rank > 0 && freeChoiceGroup)
      {
@@ -2116,7 +2119,7 @@ index eb0aa5cad..e51b6d209 100644
          for (AscensionCompatData::CoATalentEntry const* other : cls->selectableFreeTalents)
            if (other->SpecId == entry.SpecId && other->EntryId != entryId &&
                GetSelectableFreeGroup(other->EntryId) == freeChoiceGroup)
-@@ -2332,12 +2456,16 @@ public:
+@@ -2408,12 +2530,16 @@ public:
  
    char const* PurgeTalents(Player* player)
    {
@@ -2137,7 +2140,7 @@ index eb0aa5cad..e51b6d209 100644
      if (!anyPaid)
        return "CA_PURGE_TALENTS_NO_KNOWN_TALENTS";
  
-@@ -2367,8 +2495,11 @@ public:
+@@ -2443,8 +2569,11 @@ public:
      Player::ActionButtonsBatchScope actionBarBatch(player);
      ProgressionBatchScope batch(*this, player, true);
      uint32 removed = 0;
@@ -2151,7 +2154,7 @@ index eb0aa5cad..e51b6d209 100644
          if (spellId && player->HasSpell(spellId))
          {
            player->removeSpell(spellId, SPEC_MASK_ALL, false);
-@@ -2384,9 +2515,27 @@ public:
+@@ -2460,9 +2589,27 @@ public:
  
    bool TalentBudget(Player const* player, uint32& classBudget, uint32& specializationBudget, std::string& error)
    {
@@ -2180,7 +2183,7 @@ index eb0aa5cad..e51b6d209 100644
  
      LOG_ERROR("coa", "No CoA talent budget row for class {} at level {} ({})",
                uint32(player->getClass()), uint32(player->GetLevel()), player->GetName());
-@@ -2416,10 +2565,115 @@ public:
+@@ -2492,10 +2639,115 @@ public:
      return rank;
    }
  
@@ -2297,7 +2300,7 @@ index eb0aa5cad..e51b6d209 100644
      if (uploaded.Mixed)
      {
        refusal = { "CA_UPDATE_ENTRIES_BAD_ENTRY", "", 0, 0, "The uploaded build mixes specializations." };
-@@ -2438,13 +2692,14 @@ public:
+@@ -2514,13 +2766,14 @@ public:
      uint32 const targetSpec = requestedSpec.value_or(uploaded.SpecId ? uploaded.SpecId : activeSpecialization);
      bool const switching = targetSpec != activeSpecialization;
      bool const callerPlacesBar = requestedSpec.has_value();
@@ -2313,7 +2316,7 @@ index eb0aa5cad..e51b6d209 100644
        {
          refusal = { "CA_UPDATE_ENTRIES_BAD_ENTRY", "CA_LEARN_WRONG_CLASS", item.EntryId, item.Rank,
                      Acore::StringFormat("Talent entry {} does not belong to your custom class.", item.EntryId) };
-@@ -2480,8 +2735,14 @@ public:
+@@ -2556,8 +2809,14 @@ public:
            return false;
          }
        }
@@ -2329,7 +2332,7 @@ index eb0aa5cad..e51b6d209 100644
          refusal = { "CA_UPDATE_ENTRIES_BAD_ENTRY", "CA_LEARN_WRONG_CLASS", item.EntryId, item.Rank,
                      "The uploaded build includes an entry of another specialization." };
          return false;
-@@ -2498,12 +2759,15 @@ public:
+@@ -2574,12 +2833,15 @@ public:
      }
  
      std::vector<AscensionCoATalentState::KnownEntry> priced;
@@ -2348,7 +2351,7 @@ index eb0aa5cad..e51b6d209 100644
        if (rank)
          priced.push_back({ entry->EntryId, rank });
      }
-@@ -2516,7 +2780,7 @@ public:
+@@ -2592,7 +2854,7 @@ public:
          if (rank && GetSelectableFreeGroup(entryId))
              proposed.Entries.push_back({ entryId, rank });
      std::vector<AscensionCoATalentState::KnownEntry> const proposedKnown =
@@ -2357,7 +2360,7 @@ index eb0aa5cad..e51b6d209 100644
      for (AscensionCoATalentState::KnownEntry const& item : upload)
      {
          AscensionCompatData::CoATalentEntry const* entry = FindTalentEntry(item.EntryId);
-@@ -2580,7 +2844,7 @@ public:
+@@ -2656,7 +2918,7 @@ public:
      for (AscensionCoATalentState::KnownEntry const& item : priced)
      {
          AscensionCompatData::CoATalentEntry const* entry = FindTalentEntry(item.EntryId);
@@ -2366,7 +2369,7 @@ index eb0aa5cad..e51b6d209 100644
              continue;
          for (uint32 requiredId : entry->RequiredEntryIds)
              if (requiredId && std::none_of(proposedKnown.begin(), proposedKnown.end(),
-@@ -2612,7 +2876,7 @@ public:
+@@ -2688,7 +2950,7 @@ public:
        refusal.Result = "CA_UPDATE_ENTRIES_UNKNOWN";
        return false;
      }
@@ -2375,7 +2378,7 @@ index eb0aa5cad..e51b6d209 100644
      if (spent.AE > classBudget || spent.TE > specializationBudget)
      {
        refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE",
-@@ -2728,9 +2992,11 @@ public:
+@@ -2807,9 +3069,11 @@ public:
      };
  
      std::vector<std::pair<AscensionCompatData::CoATalentEntry const*, uint32>> changes;
@@ -2389,7 +2392,7 @@ index eb0aa5cad..e51b6d209 100644
          continue;
        auto itr = wanted.find(entry->EntryId);
        uint32 const rank = itr == wanted.end() ? 0 : itr->second;
-@@ -2808,7 +3074,7 @@ public:
+@@ -2887,7 +3151,7 @@ public:
        _pendingTalentRequests.erase(itr);
      }
  
@@ -2398,7 +2401,7 @@ index eb0aa5cad..e51b6d209 100644
          !AscensionFreepick::HasFreepickBuild(player))
        return;
      for (TalentRequest const& request : requests)
-@@ -2884,6 +3150,11 @@ public:
+@@ -2963,6 +3227,11 @@ public:
      return itr == _activeSpecializations.end() ? 0 : itr->second;
    }
  
@@ -2410,7 +2413,7 @@ index eb0aa5cad..e51b6d209 100644
      static uint32 ActiveSlot(Player const* player)
      {
          auto const* values = player->FindPlayerSettings("core.ascension_slot.active");
-@@ -2906,12 +3177,11 @@ public:
+@@ -2985,12 +3254,11 @@ public:
    static std::vector<uint32> LivePicks(Player const* player, uint32 specializationId)
    {
      std::vector<uint32> picks;
@@ -2427,7 +2430,7 @@ index eb0aa5cad..e51b6d209 100644
            (!entry->AECost && !entry->TECost && !GetSelectableFreeGroup(entry->EntryId)))
          continue;
        if (uint32 const rank = KnownRank(player, *entry))
-@@ -3113,7 +3383,7 @@ public:
+@@ -3216,7 +3484,7 @@ public:
        {
          AscensionCompatData::CoATalentEntry const* entry = FindTalentEntry(pick / 10);
          uint32 const rank = pick % 10;
@@ -2436,7 +2439,7 @@ index eb0aa5cad..e51b6d209 100644
              rank > entry->SpellCount)
            continue;
          if (KnownRank(player, *entry) >= rank)
-@@ -3166,19 +3436,15 @@ public:
+@@ -3269,19 +3537,15 @@ public:
                              std::unordered_set<uint32> const* keepSpells = nullptr,
                              DeferredSwitchCompletion* deferredCompletion = nullptr)
    {
@@ -2459,7 +2462,7 @@ index eb0aa5cad..e51b6d209 100644
      if (!validSpecialization && (specializationId || restoreStoredBuild))
        return false;
  
-@@ -3247,9 +3513,15 @@ public:
+@@ -3351,9 +3615,15 @@ public:
          RememberBarButtons(player, previousSpecialization, talentSpells);
        barSpellsBefore = AscensionRemovedSpellActionBars::Capture(player);
      }
@@ -2476,7 +2479,7 @@ index eb0aa5cad..e51b6d209 100644
      {
        for (uint32 spellId : entry->SpellIds)
        {
-@@ -3332,7 +3604,7 @@ public:
+@@ -3455,7 +3725,7 @@ public:
  
      void SaveSlot(Player* player)
      {
@@ -2485,7 +2488,7 @@ index eb0aa5cad..e51b6d209 100644
              StoreSlot(player, ActiveSlot(player), LiveSlot(player, GetActiveSpecialization(player)));
      }
  
-@@ -3375,7 +3647,7 @@ public:
+@@ -3713,7 +3983,7 @@ public:
  
      bool SwitchSlot(Player* player, uint32 index, std::string& error)
      {
@@ -2494,10 +2497,10 @@ index eb0aa5cad..e51b6d209 100644
              index >= AscensionWildcard::SPECIALIZATION_COUNT ||
              !player->HasSpell(AscensionWildcard::SPECIALIZATION_SWAP_SPELLS[index]))
          {
-@@ -3408,6 +3680,16 @@ public:
+@@ -3742,6 +4012,16 @@ public:
  
          uint32 const previousIndex = ActiveSlot(player);
-         auto const previous = LiveSlot(player, GetActiveSpecialization(player));
+         auto previous = LiveSlot(player, GetActiveSpecialization(player));
 +        AscensionCoATalentState::TalentAccess const access = TalentAccessOf(player, target.SpecId);
 +        for (AscensionCoATalentState::KnownEntry const& known : KnownTalentEntries(player))
 +            if (AscensionCompatData::CoATalentEntry const* entry = FindTalentEntry(known.EntryId);
@@ -2510,8 +2513,8 @@ index eb0aa5cad..e51b6d209 100644
 +                target.Entries.push_back(known);
          {
              Player::ActionButtonsBatchScope actionBarBatch(player);
-             UpdateEntriesRefusal refusal;
-@@ -3477,11 +3759,16 @@ public:
+             RankReplacements replacements;
+@@ -3816,11 +4096,16 @@ public:
          return itr != groups.end() ? itr->second : 0;
      }
  
@@ -2530,7 +2533,7 @@ index eb0aa5cad..e51b6d209 100644
      }
  
      static AscensionCoATalentState::HasSpell CarriedSpells(Player const* player)
-@@ -3519,7 +3806,8 @@ public:
+@@ -3858,7 +4143,8 @@ public:
          AscensionCoATalentState::SpecializationSlot slot;
          if (!AscensionCoATalentState::ParseSpecializationSlot(values, slot) || slot.ClassId != player->getClass())
              return {};
@@ -2540,7 +2543,7 @@ index eb0aa5cad..e51b6d209 100644
      }
  
      static void ReconcileRunemasterFists(Player* player, uint32 specializationId)
-@@ -3541,11 +3829,11 @@ public:
+@@ -3880,11 +4166,11 @@ public:
          if (fists == entries.end() || fists->EntryId != 4062 ||
              fists->ClassId != CLASS_SPIRIT_MAGE || fists->SpecId != 61 ||
              fists->SpellCount != 1 || fists->AECost || fists->TECost || fists->RequiredLevel != 10 ||
@@ -2554,7 +2557,7 @@ index eb0aa5cad..e51b6d209 100644
              return;
  
          auto const& dependencies = AscensionCompatData::CoAAutomaticDependencies;
-@@ -3691,13 +3979,21 @@ private:
+@@ -4030,13 +4316,21 @@ private:
              return 0;
          uint32 learned = 0;
          bool changed = true;
@@ -2580,7 +2583,7 @@ index eb0aa5cad..e51b6d209 100644
                      continue;
  
                  player->learnSpell(spellId, false);
-@@ -4057,13 +4353,13 @@ public:
+@@ -4403,13 +4697,13 @@ public:
      void OnPlayerLogin(Player* player) const
      {
          ForgetStaticDecay(player->GetGUID());
@@ -2596,7 +2599,7 @@ index eb0aa5cad..e51b6d209 100644
          {
              DecayStatic(player, diff);
              SynchronizeThresholdResources(player);
-@@ -4086,7 +4382,7 @@ public:
+@@ -4432,7 +4726,7 @@ public:
              return true;
  
          if (spell->GetSpellInfo()->Id != SPELL_REAPER_GENERATE_SOUL ||
@@ -2605,7 +2608,7 @@ index eb0aa5cad..e51b6d209 100644
              return true;
  
          return GetAuraStacks(player, SPELL_REAPER_SOUL_FRAGMENT) >=
-@@ -4104,7 +4400,7 @@ public:
+@@ -4450,7 +4744,7 @@ public:
  
          SpellInfo const* spellInfo = spell->GetSpellInfo();
          uint32 spellId = spellInfo->Id;
@@ -2614,7 +2617,7 @@ index eb0aa5cad..e51b6d209 100644
              spellInfo->SpellFamilyName == uint32(CLASS_RANGER) + 6 &&
              spellInfo->CasterAuraSpell == 804329 && !player->HasAura(804329))
          {
-@@ -4112,7 +4408,7 @@ public:
+@@ -4458,7 +4752,7 @@ public:
              return;
          }
  
@@ -2623,7 +2626,7 @@ index eb0aa5cad..e51b6d209 100644
          {
              Unit* target = spell->m_targets.GetUnitTarget();
              if (target && target->HasAura(SPELL_REAPER_SCYTHE_RUSH_MARKER,
-@@ -4139,7 +4435,7 @@ public:
+@@ -4485,7 +4779,7 @@ public:
      static bool IsStormbringerCastWhileCasting(Player const* player, Spell const* spell)
      {
          constexpr uint32 castWhileCastingFlags = TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_CAST_DIRECTLY;
@@ -2632,7 +2635,7 @@ index eb0aa5cad..e51b6d209 100644
              spell->GetSpellInfo()->HasAttribute(SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING) &&
              !(uint32(spell->GetTriggeredCastFlags()) & TRIGGERED_FULL_MASK & ~castWhileCastingFlags);
      }
-@@ -4150,14 +4446,14 @@ public:
+@@ -4496,14 +4790,14 @@ public:
              return;
  
          Player* player = spell->GetCaster()->ToPlayer();
@@ -2649,7 +2652,7 @@ index eb0aa5cad..e51b6d209 100644
              spellInfo->PowerType == POWER_HEALTH && spell->GetPowerCost() > 0 &&
              player->HasAura(SPELL_BLOODMAGE_THIRST_PASSIVE))
              ModifyAuraStacks(player, SPELL_BLOODMAGE_THIRST, 1);
-@@ -4247,7 +4543,7 @@ public:
+@@ -4593,7 +4887,7 @@ public:
              return;
  
          Player* player = spell->GetCaster()->ToPlayer();
@@ -2658,7 +2661,7 @@ index eb0aa5cad..e51b6d209 100644
              return;
  
          bool successful = missInfo == SPELL_MISS_NONE;
-@@ -4402,7 +4698,7 @@ public:
+@@ -4748,7 +5042,7 @@ public:
              return;
  
          Player* player = attacker->ToPlayer();
@@ -2667,7 +2670,7 @@ index eb0aa5cad..e51b6d209 100644
              player->IsFriendlyTo(target))
              return;
  
-@@ -4445,14 +4741,14 @@ public:
+@@ -4791,14 +5085,14 @@ public:
  
      void OnBlock(Player* player) const
      {
@@ -2684,7 +2687,7 @@ index eb0aa5cad..e51b6d209 100644
                  rule.Event != AscensionCompatData::ResourceGainEvent::Block ||
                  (rule.RequiredAuraSpellId &&
                      !player->HasAura(rule.RequiredAuraSpellId)) ||
-@@ -4476,7 +4772,7 @@ public:
+@@ -4822,7 +5116,7 @@ public:
          handler->PSendSysMessage("Ascension resource status for class {}:",
              uint32(player->getClass()));
  
@@ -2693,7 +2696,7 @@ index eb0aa5cad..e51b6d209 100644
          {
              handler->PSendSysMessage("Runic Power: {}/{}",
                  player->GetPower(POWER_RUNIC_POWER) / 10,
-@@ -4487,7 +4783,7 @@ public:
+@@ -4833,7 +5127,7 @@ public:
          for (AscensionCompatData::ResourceDisplay const& resource :
               AscensionCompatData::ResourceDisplays)
          {
@@ -2702,7 +2705,7 @@ index eb0aa5cad..e51b6d209 100644
                  continue;
  
              uint32 maximum = resource.DisplayMaximum;
-@@ -4507,7 +4803,7 @@ public:
+@@ -4853,7 +5147,7 @@ public:
          for (AscensionCompatData::ResourceThresholdRule const& threshold :
               AscensionCompatData::ResourceThresholdRules)
          {
@@ -2711,7 +2714,7 @@ index eb0aa5cad..e51b6d209 100644
                  continue;
  
              handler->PSendSysMessage(
-@@ -4518,7 +4814,7 @@ public:
+@@ -4864,7 +5158,7 @@ public:
                                                                 "inactive");
          }
  
@@ -2720,7 +2723,7 @@ index eb0aa5cad..e51b6d209 100644
              handler->SendSysMessage(
                  "This class has no separate Ascension resource widget.");
      }
-@@ -4546,26 +4842,25 @@ private:
+@@ -4892,26 +5186,25 @@ private:
      static bool Matches(Player const* player, uint32 spellId, uint8 classId,
          uint32 firstSpellId, uint32 lastSpellId)
      {
@@ -2754,7 +2757,7 @@ index eb0aa5cad..e51b6d209 100644
      }
  
      static uint8 GetAuraStacks(Unit const* unit, uint32 spellId)
-@@ -4668,7 +4963,7 @@ private:
+@@ -5014,7 +5307,7 @@ private:
  
      static void ConsumeReaperSouls(Player* player, Spell* spell)
      {
@@ -2763,7 +2766,7 @@ index eb0aa5cad..e51b6d209 100644
              return;
  
          SpellInfo const* spellInfo = spell->GetSpellInfo();
-@@ -4716,7 +5011,7 @@ private:
+@@ -5062,7 +5355,7 @@ private:
      {
          ObjectGuid const guid = player->GetGUID();
          uint8 const stacks = GetAuraStacks(player, SPELL_STORMBRINGER_STATIC);
@@ -2772,7 +2775,7 @@ index eb0aa5cad..e51b6d209 100644
          {
              ForgetStaticDecay(guid);
              return;
-@@ -4758,7 +5053,7 @@ private:
+@@ -5104,7 +5397,7 @@ private:
          for (AscensionCompatData::ResourceThresholdRule const& rule :
               AscensionCompatData::ResourceThresholdRules)
          {
@@ -2781,7 +2784,7 @@ index eb0aa5cad..e51b6d209 100644
                  continue;
  
              bool meetsThreshold =
-@@ -4774,7 +5069,7 @@ private:
+@@ -5120,7 +5413,7 @@ private:
              }
          }
  
@@ -2790,7 +2793,7 @@ index eb0aa5cad..e51b6d209 100644
          {
              while (GetAuraStacks(player, SPELL_PYROMANCER_HEAT) >=
                     PYROMANCER_HEAT_PER_EMBER)
-@@ -4785,7 +5080,7 @@ private:
+@@ -5131,7 +5424,7 @@ private:
              }
          }
  
@@ -2799,7 +2802,7 @@ index eb0aa5cad..e51b6d209 100644
              GetAuraStacks(player, SPELL_REAPER_SOUL_FRAGMENT) >=
                  REAPER_SOUL_FRAGMENT_COST)
          {
-@@ -4798,7 +5093,7 @@ private:
+@@ -5144,7 +5437,7 @@ private:
              }
          }
  
@@ -2808,7 +2811,7 @@ index eb0aa5cad..e51b6d209 100644
              GetAuraStacks(player, SPELL_REAPER_REAPED_SOUL) >= 3 &&
              !player->HasAura(SPELL_REAPER_SOUL_INFUSION))
          {
-@@ -6965,6 +7260,37 @@ private:
+@@ -7314,6 +7607,37 @@ private:
  
  class AscensionCollectionService {
  public:
@@ -2846,7 +2849,7 @@ index eb0aa5cad..e51b6d209 100644
      static bool IsCosmeticCategory(uint32 category)
      {
          return category >= 56 && category <= 58;
-@@ -7073,6 +7399,8 @@ public:
+@@ -7441,6 +7765,8 @@ public:
  
    bool LoadClientData() {
      _appearances.clear();
@@ -2855,7 +2858,7 @@ index eb0aa5cad..e51b6d209 100644
      _itemAppearances.clear();
      _itemSetItems.clear();
      _vanityItems.clear();
-@@ -7129,6 +7457,11 @@ public:
+@@ -7498,6 +7824,11 @@ public:
        }
  
        uint32 displayId = record.GetUInt32(3);
@@ -2867,7 +2870,7 @@ index eb0aa5cad..e51b6d209 100644
        _appearances[appearanceId] =
            AppearanceInfo{displayId, record.GetUInt32(5), record.GetUInt32(6),
                           record.GetUInt32(7), displayId};
-@@ -7381,12 +7714,21 @@ public:
+@@ -7754,12 +8085,21 @@ public:
      if (!state)
        state = LoadCollectionState(player);
  
@@ -2889,7 +2892,7 @@ index eb0aa5cad..e51b6d209 100644
  
      if (ascensionCompatConfig.GetConfigValue<bool>(
              AscensionCompatConfig::AUTO_COLLECT_APPEARANCES))
-@@ -8067,7 +8409,7 @@ public:
+@@ -8440,7 +8780,7 @@ public:
  
      uint32 GetShadowhoundDisplay(Player* player)
      {
@@ -2898,7 +2901,7 @@ index eb0aa5cad..e51b6d209 100644
              !ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED))
              return 0;
  
-@@ -8308,12 +8650,14 @@ public:
+@@ -8681,12 +9021,14 @@ public:
        if (IsWithheldVanityItem(itemId))
          continue;
  
@@ -2915,7 +2918,7 @@ index eb0aa5cad..e51b6d209 100644
          CharacterDatabasePreparedStatement *stmt =
              CharacterDatabase.GetPreparedStatement(CHAR_INS_ACCOUNT_VANITY_COLLECTION);
          stmt->SetData(0, state->AccountId);
-@@ -8367,7 +8711,8 @@ public:
+@@ -8740,7 +9082,8 @@ public:
        if (!_vanityItems.contains(itemId))
          continue;
  
@@ -2925,7 +2928,7 @@ index eb0aa5cad..e51b6d209 100644
          CharacterDatabasePreparedStatement *stmt =
              CharacterDatabase.GetPreparedStatement(CHAR_INS_ACCOUNT_VANITY_COLLECTION);
          stmt->SetData(0, state->AccountId);
-@@ -9271,6 +9616,37 @@ private:
+@@ -9644,6 +9987,37 @@ private:
          requested[index] = appearanceId;
      }
  
@@ -2963,7 +2966,7 @@ index eb0aa5cad..e51b6d209 100644
      for (uint32 categoryId = 1; categoryId < requested.size(); ++categoryId) {
        uint32 appearanceId = requested[categoryId];
        if (!appearanceId || appearanceId == state->ActiveAppearances[categoryId])
-@@ -9362,11 +9738,13 @@ private:
+@@ -9735,11 +10109,13 @@ private:
  
      state->ActiveAppearances = requested;
      SaveActiveAppearances(player, *state);
@@ -2978,7 +2981,7 @@ index eb0aa5cad..e51b6d209 100644
    }
  
    static bool RealmAllows(AppearanceInfo const& appearance)
-@@ -10011,6 +10389,8 @@ private:
+@@ -10384,6 +10760,8 @@ private:
  
    bool _clientDataLoaded = false;
    std::unordered_map<uint32, IncarnationCategory> _incarnationCategories;
@@ -2987,7 +2990,7 @@ index eb0aa5cad..e51b6d209 100644
    std::map<uint32, CosmeticPetCategory> _petCategories;
    std::unordered_map<uint32, uint32> _petTokens;
    std::unordered_map<uint32, AppearanceInfo> _appearances;
-@@ -11148,7 +11528,7 @@ public:
+@@ -11522,7 +11900,7 @@ public:
        uint8& err, uint16& dest) override
    {
        if (!ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED) ||
@@ -2996,7 +2999,7 @@ index eb0aa5cad..e51b6d209 100644
            return true;
  
        uint8 result = player->CanEquipItem(slot, dest, item, false, false);
-@@ -11237,7 +11617,7 @@ public:
+@@ -11611,7 +11989,7 @@ public:
        return;
  
      auto& service = AscensionClassService::Instance();
@@ -3005,7 +3008,7 @@ index eb0aa5cad..e51b6d209 100644
          std::find(AscensionWildcard::SPECIALIZATION_SWAP_SPELLS.begin(),
                    AscensionWildcard::SPECIALIZATION_SWAP_SPELLS.end(), spellId) !=
              AscensionWildcard::SPECIALIZATION_SWAP_SPELLS.end())
-@@ -12923,24 +13303,40 @@ bool AscensionCosmeticPetTokens::AvailableOnRealm(uint32 itemId)
+@@ -13302,24 +13680,40 @@ bool AscensionCosmeticPetTokens::AvailableOnRealm(uint32 itemId)
      return AscensionCollectionService::Instance().CosmeticPetTokenAvailableHere(itemId);
  }
  
@@ -3052,7 +3055,7 @@ index eb0aa5cad..e51b6d209 100644
          return 0;
  
      if (uint32 const active = AscensionClassService::Instance().GetActiveSpecialization(player))
-@@ -12988,6 +13384,83 @@ std::string AscensionSpecializationSwitchRefusal(Player* player, uint32 activeSp
+@@ -13367,6 +13761,83 @@ std::string AscensionSpecializationSwitchRefusal(Player* player, uint32 activeSp
      return SpecializationSwitchRefusal(player, activeSpecializationId, requestedSpecializationId);
  }
  
@@ -3136,7 +3139,7 @@ index eb0aa5cad..e51b6d209 100644
  void ClearAscensionSpecializationSlots(Player* player)
  {
      if (player)
-@@ -12999,15 +13472,14 @@ uint32 ForgetAscensionClassTalents(Player* player)
+@@ -13389,15 +13860,14 @@ uint32 ForgetAscensionClassTalents(Player* player)
      if (!player || !IsAscensionCustomClass(player))
          return 0;
  
@@ -3156,7 +3159,7 @@ index eb0aa5cad..e51b6d209 100644
          for (uint32 spellId : entry->SpellIds)
              if (spellId && player->HasSpell(spellId))
              {
-@@ -13049,7 +13521,7 @@ bool RestoreAscensionSpecializationSignature(Player* player)
+@@ -13439,7 +13909,7 @@ bool RestoreAscensionSpecializationSignature(Player* player)
      auto const specialization = std::find_if(AscensionCompatData::CoASpecializations.begin(),
          AscensionCompatData::CoASpecializations.end(), [player, active](auto const& row)
          {
@@ -3165,7 +3168,7 @@ index eb0aa5cad..e51b6d209 100644
          });
      if (specialization == AscensionCompatData::CoASpecializations.end())
          return false;
-@@ -13079,12 +13551,84 @@ bool RestoreAscensionSpecializationSignature(Player* player)
+@@ -13469,12 +13939,84 @@ bool RestoreAscensionSpecializationSignature(Player* player)
      return true;
  }
  
@@ -3250,7 +3253,7 @@ index eb0aa5cad..e51b6d209 100644
  uint32 SynchronizeAscensionTalentReplacements(Player* player)
  {
      return player ? AscensionClassService::Instance().SynchronizeTalentReplacements(player) : 0;
-@@ -13093,15 +13637,18 @@ uint32 SynchronizeAscensionTalentReplacements(Player* player)
+@@ -13483,15 +14025,18 @@ uint32 SynchronizeAscensionTalentReplacements(Player* player)
  bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank)
  {
      AscensionCompatData::CoATalentEntry const* entry = FindAscensionTalentEntry(entryId);
@@ -3272,7 +3275,7 @@ index eb0aa5cad..e51b6d209 100644
          return false;
  
      uint32 const selectedSpellId = rank > 0 ? entry->SpellIds[rank - 1] : 0;
-@@ -13112,7 +13659,7 @@ bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank)
+@@ -13502,7 +14047,7 @@ bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank)
      if (rank > 0 && freeChoiceGroup)
      {
          if (AscensionClassService::ClassProgressionIndex const* cls =
@@ -3281,7 +3284,7 @@ index eb0aa5cad..e51b6d209 100644
              for (AscensionCompatData::CoATalentEntry const* other : cls->selectableFreeTalents)
                  if (other->SpecId == entry->SpecId && other->EntryId != entryId &&
                      AscensionClassService::GetSelectableFreeGroup(other->EntryId) == freeChoiceGroup)
-@@ -13229,6 +13776,16 @@ public:
+@@ -13619,6 +14164,16 @@ public:
    }
  };
  
@@ -3298,7 +3301,7 @@ index eb0aa5cad..e51b6d209 100644
  void AppendConfiguredClientConfigs(AscensionClientConfig& config) {
    AppendAscensionClientConfigList(ascensionCompatConfig.GetConfigValue<std::string>(
                                        AscensionCompatConfig::CLIENT_BOOLEAN_CONFIGS),
-@@ -13238,6 +13795,290 @@ void AppendConfiguredClientConfigs(AscensionClientConfig& config) {
+@@ -13628,6 +14183,290 @@ void AppendConfiguredClientConfigs(AscensionClientConfig& config) {
                                    config.Integers);
  }
  
@@ -3589,7 +3592,7 @@ index eb0aa5cad..e51b6d209 100644
  void AddAscensionCompatScripts() {
    MountDisplayFallback::Owner.store(&CollectionMountDisplay, std::memory_order_relaxed);
    Ascension::ClientItemPatches::Instance().Register(ITEM_HEARTWOOD_KEY);
-@@ -13288,6 +14129,10 @@ void AddAscensionCompatScripts() {
+@@ -13678,6 +14517,10 @@ void AddAscensionCompatScripts() {
    new AscensionCompatWorldScript();
    new AscensionCompatAllCreatureScript();
    new AscensionCompatPetScript();
@@ -5460,18 +5463,18 @@ index 285f71547..36abf96ba 100644
  
  void ScaleWeaponPercent(Spell* spell, SpellEffIndex effect, SpellValueMod basePoint, int64 numerator,
 diff --git a/src/server/coa/AscensionRangerDamage.cpp b/src/server/coa/AscensionRangerDamage.cpp
-index 7ce47d594..133a3721a 100644
+index f80458b08..d5fea2629 100644
 --- a/src/server/coa/AscensionRangerDamage.cpp
 +++ b/src/server/coa/AscensionRangerDamage.cpp
-@@ -2,6 +2,7 @@
- 
+@@ -3,6 +3,7 @@
+ #include "AscensionClientSpellPatches.h"
  #include "AscensionRangerDamage.h"
  #include "ItemTemplate.h"
 +#include "AscensionSpecialization.h"
  #include "Log.h"
  #include "Player.h"
  #include "ScriptMgr.h"
-@@ -109,7 +110,7 @@ class spell_ascension_ranger_rusty_shiv : public AuraScript
+@@ -130,7 +131,7 @@ class spell_ascension_ranger_rusty_shiv : public AuraScript
      bool Load() override
      {
          Unit* caster = GetCaster();
@@ -5480,7 +5483,7 @@ index 7ce47d594..133a3721a 100644
      }
  
      void CalculateAmount(AuraEffect const*, int32& amount, bool& canBeRecalculated)
-@@ -160,7 +161,7 @@ class spell_ascension_ranger_rusty_shiv : public AuraScript
+@@ -181,7 +182,7 @@ class spell_ascension_ranger_rusty_shiv : public AuraScript
          Unit* caster = GetCaster();
          Unit* target = GetTarget();
          int32 amount = effect->GetAmount();
@@ -5489,7 +5492,7 @@ index 7ce47d594..133a3721a 100644
              !caster->IsAlive() || !caster->IsInWorld() || !target->IsAlive() || !target->IsInWorld() ||
              caster->GetMap() != target->GetMap() || !caster->ToPlayer()->GetSession() ||
              caster->ToPlayer()->GetSession()->PlayerLogout() || amount <= 0)
-@@ -199,7 +200,7 @@ class spell_ascension_ranger_rusty_shiv_damage : public SpellScript
+@@ -220,7 +221,7 @@ class spell_ascension_ranger_rusty_shiv_damage : public SpellScript
  
      bool Load() override
      {
@@ -5518,7 +5521,7 @@ index 2dc44c256..963e854d8 100644
  
  bool CanSuckerPunch(Player* player)
 diff --git a/src/server/coa/AscensionRangerFalconstrike.cpp b/src/server/coa/AscensionRangerFalconstrike.cpp
-index c7aa6aa85..d21ebbbc6 100644
+index 6e2bcef0c..baf7677d1 100644
 --- a/src/server/coa/AscensionRangerFalconstrike.cpp
 +++ b/src/server/coa/AscensionRangerFalconstrike.cpp
 @@ -1,6 +1,7 @@
@@ -5529,7 +5532,7 @@ index c7aa6aa85..d21ebbbc6 100644
  #include "Player.h"
  #include "ScriptMgr.h"
  #include "Spell.h"
-@@ -28,14 +29,14 @@ constexpr std::array<uint32, 8> Falconstrikes = {806345, 806437, 806438, 806439,
+@@ -30,14 +31,14 @@ constexpr std::array<uint32, 8> Falconstrikes = {806345, 806437, 806438, 806439,
  
  bool FalconstrikeReady(Player* player)
  {
@@ -5546,7 +5549,7 @@ index c7aa6aa85..d21ebbbc6 100644
          return;
      if (!player->HasAura(SPELL_FALCONSTRIKE_TALENT))
      {
-@@ -75,7 +76,8 @@ public:
+@@ -77,7 +78,8 @@ public:
      void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
      {
          Player* player = caster ? caster->ToPlayer() : nullptr;
@@ -5737,7 +5740,7 @@ index 597b5c242..45085c9ef 100644
          if (info->SpellFamilyFlags[2] & 8192)
              player->CastSpell(player, SPELL_RED_FLOWER, true);
 diff --git a/src/server/coa/AscensionRangerScaling.cpp b/src/server/coa/AscensionRangerScaling.cpp
-index 7b845c9b0..539f136d8 100644
+index 6b5d70356..f4f15b9be 100644
 --- a/src/server/coa/AscensionRangerScaling.cpp
 +++ b/src/server/coa/AscensionRangerScaling.cpp
 @@ -1,5 +1,6 @@
@@ -5775,16 +5778,17 @@ index 7b845c9b0..539f136d8 100644
  
      void ScaleDamage(SpellEffIndex)
 diff --git a/src/server/coa/AscensionRangerSecondary.cpp b/src/server/coa/AscensionRangerSecondary.cpp
-index ac2ad5567..d89aa9d52 100644
+index 9e1097040..8322ad6e5 100644
 --- a/src/server/coa/AscensionRangerSecondary.cpp
 +++ b/src/server/coa/AscensionRangerSecondary.cpp
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+ #include "AscensionClassMechanics.h"
 +#include "AscensionSpecialization.h"
  #include "CellImpl.h"
  #include "GridNotifiers.h"
  #include "GridNotifiersImpl.h"
-@@ -70,8 +71,8 @@ class aura_ascension_ranger_advantage : public AuraScript
+@@ -71,8 +72,8 @@ class aura_ascension_ranger_advantage : public AuraScript
  
      bool Load() override
      {
@@ -5795,7 +5799,7 @@ index ac2ad5567..d89aa9d52 100644
      }
  
      void Sync(AuraEffect const*, AuraEffectHandleModes)
-@@ -137,14 +138,14 @@ public:
+@@ -138,14 +139,14 @@ public:
  
      void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
      {
@@ -5813,7 +5817,7 @@ index ac2ad5567..d89aa9d52 100644
              !spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(info->Id) == SkullpiercerChain)
              if (Aura const* skydiver = caster->GetAura(Skydiver, caster->GetGUID()))
                  spell->SetScriptValue(Skydiver, skydiver->GetStackAmount());
-@@ -155,7 +156,8 @@ public:
+@@ -156,7 +157,8 @@ public:
          Player* player = spell->GetCaster()->ToPlayer();
          if (player && target && spell->GetSpellInfo()->Id == NeurotoxinSilence)
              TakeNeurotoxinSilence(player->GetGUID(), target->GetGUID());
@@ -5823,7 +5827,7 @@ index ac2ad5567..d89aa9d52 100644
              miss != SPELL_MISS_NONE || !target || target == player || player->IsFriendlyTo(target))
              return;
          if (!spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(spell->GetSpellInfo()->Id) == 804712 &&
-@@ -227,7 +229,7 @@ class spell_ascension_ranger_whipvine_targets : public SpellScript
+@@ -228,7 +230,7 @@ class spell_ascension_ranger_whipvine_targets : public SpellScript
  
      bool Load() override
      {
@@ -6479,18 +6483,18 @@ index f21784960..636820b07 100644
          if (AuraEffect const* talent = caster->GetAuraEffect(Superconductor, EFFECT_0))
          {
 diff --git a/src/server/coa/AscensionRunemasterBrand.cpp b/src/server/coa/AscensionRunemasterBrand.cpp
-index 5b4c3db96..c5293bc85 100644
+index 2d25292ae..d3b5d65d1 100644
 --- a/src/server/coa/AscensionRunemasterBrand.cpp
 +++ b/src/server/coa/AscensionRunemasterBrand.cpp
-@@ -1,6 +1,7 @@
- /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+@@ -2,6 +2,7 @@
  
  #include "AscensionRunemasterBrand.h"
+ #include "GameTime.h"
 +#include "AscensionSpecialization.h"
  #include "Player.h"
+ #include "Random.h"
  #include "ScriptMgr.h"
- #include "Spell.h"
-@@ -46,7 +47,7 @@ constexpr WeaponEngraving WeaponEngravings[] =
+@@ -52,7 +53,7 @@ constexpr WeaponEngraving WeaponEngravings[] =
  
  bool IsRunemaster(Unit const* unit)
  {
@@ -6499,7 +6503,7 @@ index 5b4c3db96..c5293bc85 100644
  }
  
  bool IsRunicBrand(uint32 id)
-@@ -74,7 +75,7 @@ class spell_ascension_runemaster_brand : public SpellScript
+@@ -80,7 +81,7 @@ class spell_ascension_runemaster_brand : public SpellScript
      bool Load() override
      {
          Unit* caster = GetCaster();
@@ -6508,7 +6512,7 @@ index 5b4c3db96..c5293bc85 100644
      }
  
      void PreventEarlyMark(SpellEffIndex effIndex)
-@@ -120,7 +121,7 @@ class spell_ascension_runemaster_brand_runeblade : public SpellScript
+@@ -126,7 +127,7 @@ class spell_ascension_runemaster_brand_runeblade : public SpellScript
      bool Load() override
      {
          Unit* caster = GetCaster();
@@ -6537,16 +6541,17 @@ index 6c2d62cb9..c0e36094c 100644
  
  bool IsBurnedEtchingSource(uint32 spellId)
 diff --git a/src/server/coa/AscensionRunemasterDisappearance.cpp b/src/server/coa/AscensionRunemasterDisappearance.cpp
-index e5ef56c33..9c930d3ba 100644
+index a103c5871..5d8915b59 100644
 --- a/src/server/coa/AscensionRunemasterDisappearance.cpp
 +++ b/src/server/coa/AscensionRunemasterDisappearance.cpp
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+ #include "Map.h"
 +#include "AscensionSpecialization.h"
  #include "Player.h"
  #include "ScriptMgr.h"
  #include "Spell.h"
-@@ -36,7 +37,7 @@ class spell_ascension_runemaster_phase_out : public SpellScript
+@@ -37,7 +38,7 @@ class spell_ascension_runemaster_phase_out : public SpellScript
      bool Load() override
      {
          Unit* caster = GetCaster();
@@ -6555,7 +6560,7 @@ index e5ef56c33..9c930d3ba 100644
      }
  
      void ApplyRuneshroud(SpellEffIndex effIndex)
-@@ -62,7 +63,7 @@ public:
+@@ -91,7 +92,7 @@ public:
      void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
      {
          Player* player = caster ? caster->ToPlayer() : nullptr;
@@ -6629,7 +6634,7 @@ index f556d2131..43d4b3b33 100644
  
  void GenerateGlyph(Unit* caster)
 diff --git a/src/server/coa/AscensionRunemasterHurricane.cpp b/src/server/coa/AscensionRunemasterHurricane.cpp
-index 1fc3b0298..4778e0945 100644
+index 204cb4470..5cf33ebad 100644
 --- a/src/server/coa/AscensionRunemasterHurricane.cpp
 +++ b/src/server/coa/AscensionRunemasterHurricane.cpp
 @@ -1,4 +1,5 @@
@@ -6638,7 +6643,7 @@ index 1fc3b0298..4778e0945 100644
  #include "ObjectAccessor.h"
  #include "AscensionWildcard.h"
  #include "Player.h"
-@@ -44,7 +45,7 @@ constexpr uint32 HURRICANE_STRIKE_DIRECTIONS = 5;
+@@ -50,7 +51,7 @@ constexpr uint32 HURRICANE_STRIKE_DIRECTIONS = 5;
  bool CanUseHurricane(Unit* caster, uint32 spell)
  {
      Player* player = caster ? caster->ToPlayer() : nullptr;
@@ -6647,7 +6652,7 @@ index 1fc3b0298..4778e0945 100644
          (spell == SPELL_RUNIC_HURRICANE && AscensionWildcard::IsWildcardHero(player)));
  }
  
-@@ -173,7 +174,10 @@ class spell_ascension_hurricane_damage : public SpellScript
+@@ -191,7 +192,10 @@ class spell_ascension_hurricane_damage : public SpellScript
  {
      PrepareSpellScript(spell_ascension_hurricane_damage);
  
@@ -6768,16 +6773,17 @@ index ee373dddb..51ef58584 100644
  
      void SuppressDefault(SpellEffIndex effIndex)
 diff --git a/src/server/coa/AscensionRunemasterSecondary.cpp b/src/server/coa/AscensionRunemasterSecondary.cpp
-index e3653456f..5f84baeff 100644
+index de08872ae..5ea11c7a5 100644
 --- a/src/server/coa/AscensionRunemasterSecondary.cpp
 +++ b/src/server/coa/AscensionRunemasterSecondary.cpp
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+ #include "AscensionRunemasterBrand.h"
 +#include "AscensionSpecialization.h"
  #include "AscensionTalentReplacementData.h"
  #include "ObjectAccessor.h"
  #include "Player.h"
-@@ -120,7 +121,7 @@ public:
+@@ -121,7 +122,7 @@ public:
      void OnAuraApply(Unit* unit, Aura* aura) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -6786,7 +6792,7 @@ index e3653456f..5f84baeff 100644
              return;
          uint32 root = sSpellMgr->GetFirstSpellInChain(aura->GetId());
          if (root == SPELL_UNLEASHED_TATTOOS || root == SPELL_FIRE_TATTOO || root == SPELL_WATER_TATTOO)
-@@ -130,7 +131,7 @@ public:
+@@ -131,7 +132,7 @@ public:
      void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
      {
          Player* player = unit ? unit->ToPlayer() : nullptr;
@@ -6795,7 +6801,7 @@ index e3653456f..5f84baeff 100644
              return;
          Aura* aura = application->GetBase();
          uint32 root = sSpellMgr->GetFirstSpellInChain(aura->GetId());
-@@ -149,7 +150,7 @@ public:
+@@ -150,7 +151,7 @@ public:
      void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
      {
          Player* player = caster ? const_cast<Unit*>(caster)->ToPlayer() : nullptr;
@@ -6804,7 +6810,7 @@ index e3653456f..5f84baeff 100644
              return;
          if (info->Id == SPELL_LEYSTONE_MANA)
          {
-@@ -176,7 +177,8 @@ public:
+@@ -177,7 +178,8 @@ public:
      void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
      {
          Player* player = caster ? caster->ToPlayer() : nullptr;
@@ -6814,7 +6820,7 @@ index e3653456f..5f84baeff 100644
              return;
          uint32 root = sSpellMgr->GetFirstSpellInChain(info->Id);
          bool const smolder = IsSmolder(info);
-@@ -215,8 +217,8 @@ public:
+@@ -216,8 +218,8 @@ public:
      void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool) override
      {
          Player* player = spell->GetCaster()->ToPlayer();
@@ -6825,7 +6831,7 @@ index e3653456f..5f84baeff 100644
              miss != SPELL_MISS_NONE || !target || !target->IsAlive() || target == player ||
              player->IsFriendlyTo(target) || !player->GetWeaponForAttack(OFF_ATTACK, true) ||
              sSpellMgr->GetFirstSpellInChain(spell->GetSpellInfo()->Id) != SPELL_RUNEBLADE ||
-@@ -246,8 +248,8 @@ class aura_ascension_arcane_palm_sigil : public AuraScript
+@@ -247,8 +249,8 @@ class aura_ascension_arcane_palm_sigil : public AuraScript
          Unit* player = GetTarget();
          DamageInfo const* damage = event.GetDamageInfo();
          Unit* target = event.GetActionTarget();
@@ -6836,7 +6842,7 @@ index e3653456f..5f84baeff 100644
              target != player && !player->IsFriendlyTo(target) && damage && damage->GetDamage() &&
              damage->GetDamageType() == SPELL_DIRECT_DAMAGE && (damage->GetSchoolMask() & SPELL_SCHOOL_MASK_MAGIC);
      }
-@@ -288,8 +290,8 @@ class aura_ascension_damage_palm_sigil : public AuraScript
+@@ -289,8 +291,8 @@ class aura_ascension_damage_palm_sigil : public AuraScript
          Unit* target = event.GetActionTarget();
          DamageInfo const* damage = event.GetDamageInfo();
          bool const physicalSpellAllowed = GetSpellInfo()->Effects[EFFECT_0].TriggerSpell == SPELL_FIRE_SIGIL_HIT;
@@ -6847,14 +6853,14 @@ index e3653456f..5f84baeff 100644
              target != player && !player->IsFriendlyTo(target) && damage && damage->GetDamage() &&
              damage->GetDamageType() == SPELL_DIRECT_DAMAGE &&
              (physicalSpellAllowed || (damage->GetSchoolMask() & SPELL_SCHOOL_MASK_MAGIC));
-@@ -340,7 +342,7 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
+@@ -341,7 +343,7 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
          Unit* player = GetTarget();
          DamageInfo const* damage = event.GetDamageInfo();
          Unit* target = event.GetActionTarget();
 -        if (!player->IsPlayer() || player->getClass() != CLASS_SPIRIT_MAGE || event.GetActor() != player ||
 +        if (!player->IsPlayer() || !UsesAscensionClassMechanics(player->ToPlayer(), CLASS_SPIRIT_MAGE) || event.GetActor() != player ||
              !target || target == player || !target->IsAlive() || !damage || !damage->GetDamage() ||
-             damage->GetDamageType() == DOT)
+             damage->GetDamageType() == DOT || !RunemasterEngravingRollsForDamageHand(GetAura(), event))
              return false;
 diff --git a/src/server/coa/AscensionRunemasterTalentEffects.cpp b/src/server/coa/AscensionRunemasterTalentEffects.cpp
 index a3db8e0c2..62e9ed23e 100644
@@ -6897,7 +6903,7 @@ index 5bac149de..35399614c 100644
  
  void ReduceRankCooldowns(Player* player, uint32 firstRank, int32 delta)
 diff --git a/src/server/coa/AscensionRunemasterTalentProcs.cpp b/src/server/coa/AscensionRunemasterTalentProcs.cpp
-index 0d1cd5fb1..7764bee0a 100644
+index a58981b99..33949d41a 100644
 --- a/src/server/coa/AscensionRunemasterTalentProcs.cpp
 +++ b/src/server/coa/AscensionRunemasterTalentProcs.cpp
 @@ -1,6 +1,7 @@
@@ -6908,7 +6914,7 @@ index 0d1cd5fb1..7764bee0a 100644
  #include "Player.h"
  #include "ScriptMgr.h"
  #include "Spell.h"
-@@ -44,7 +45,7 @@ enum RunemasterTalentProcSpells : uint32
+@@ -46,7 +47,7 @@ enum RunemasterTalentProcSpells : uint32
  
  bool IsRunemaster(Unit const* unit)
  {
@@ -7148,7 +7154,7 @@ index d44b9951b..3a7d2ef9f 100644
  bool SetAscensionTalentRank(Player* player, uint32 entryId, uint32 rank);
  
 diff --git a/src/server/coa/AscensionStarcallerAbilities.cpp b/src/server/coa/AscensionStarcallerAbilities.cpp
-index 9e581bec3..fce30ca71 100644
+index ce609e481..422ffc391 100644
 --- a/src/server/coa/AscensionStarcallerAbilities.cpp
 +++ b/src/server/coa/AscensionStarcallerAbilities.cpp
 @@ -1,4 +1,5 @@
@@ -7157,7 +7163,7 @@ index 9e581bec3..fce30ca71 100644
  #include "AscensionBattlegroundCombat.h"
  #include "AscensionStarcaller.h"
  #include "AscensionStarcallerData.h"
-@@ -498,7 +499,7 @@ class aura_ascension_starcaller_shattered_stars : public AuraScript
+@@ -503,7 +504,7 @@ class aura_ascension_starcaller_shattered_stars : public AuraScript
      void Extend(AuraEffect const* effect)
      {
          Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
@@ -7260,7 +7266,7 @@ index fd74c2e2e..057f16aec 100644
          Pet* pet = player->GetPet();
          if (!pet || pet->GetEntry() != NPC_AIR_ELEMENTAL || pet->isBeingLoaded())
 diff --git a/src/server/coa/AscensionStormbringerSphere.cpp b/src/server/coa/AscensionStormbringerSphere.cpp
-index d396bd098..c6501d285 100644
+index 352d23286..11b9dd3cb 100644
 --- a/src/server/coa/AscensionStormbringerSphere.cpp
 +++ b/src/server/coa/AscensionStormbringerSphere.cpp
 @@ -1,4 +1,5 @@
@@ -7268,18 +7274,17 @@ index d396bd098..c6501d285 100644
 +#include "AscensionSpecialization.h"
  #include "Creature.h"
  #include "DBCStores.h"
- #include "Map.h"
-@@ -69,7 +70,8 @@ struct npc_ascension_power_sphere : ScriptedAI
-         timer = 100;
-         Player* owner = me->GetCharmerOrOwnerPlayerOrPlayerItself();
-         Unit* target = ObjectAccessor::GetUnit(*me, targetGuid);
--        if (!owner || owner->getClass() != CLASS_STORMBRINGER || !owner->IsAlive() || !owner->IsInWorld() ||
-+        if (!owner || !UsesAscensionClassMechanics(owner, CLASS_STORMBRINGER) || !owner->IsAlive() ||
-+            !owner->IsInWorld() ||
-             !owner->HasAura(SPELL_SPHERES_OF_POWER) || owner->GetMap() != me->GetMap() || !owner->InSamePhase(me) ||
-             !target || !target->IsAlive() || !target->IsInWorld() || target->GetMap() != me->GetMap() ||
-             !me->InSamePhase(target) || !owner->IsValidAttackTarget(target))
-@@ -119,7 +121,7 @@ public:
+ #include "EventMap.h"
+@@ -85,7 +86,7 @@ struct npc_ascension_power_sphere : ScriptedAI
+             events.ScheduleEvent(EVENT_SPHERE_CHECK, Milliseconds(100));
+             Player* owner = me->GetCharmerOrOwnerPlayerOrPlayerItself();
+             Unit* target = ObjectAccessor::GetUnit(*me, targetGuid);
+-            if (!owner || owner->getClass() != CLASS_STORMBRINGER || !owner->IsAlive() || !owner->IsInWorld() ||
++            if (!owner || !UsesAscensionClassMechanics(owner, CLASS_STORMBRINGER) || !owner->IsAlive() || !owner->IsInWorld() ||
+                 !owner->HasAura(SPELL_SPHERES_OF_POWER) || owner->GetMap() != me->GetMap() || !owner->InSamePhase(me) ||
+                 !target || !target->IsAlive() || !target->IsInWorld() || target->GetMap() != me->GetMap() ||
+                 !me->InSamePhase(target) || !owner->IsValidAttackTarget(target))
+@@ -137,7 +138,7 @@ public:
      {
          Player* owner = spell->GetCaster()->ToPlayer();
          SpellInfo const* info = spell->GetSpellInfo();
@@ -7347,7 +7352,7 @@ index 6ca166d2f..88f0e6018 100644
              value += 0.7f * float(std::max(0,
                  const_cast<Unit*>(caster)->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE)));
 diff --git a/src/server/coa/AscensionStormbringerTalents.cpp b/src/server/coa/AscensionStormbringerTalents.cpp
-index 7a797028d..95ed8d583 100644
+index 3fd565c78..e6c6667f3 100644
 --- a/src/server/coa/AscensionStormbringerTalents.cpp
 +++ b/src/server/coa/AscensionStormbringerTalents.cpp
 @@ -1,6 +1,7 @@
@@ -7390,7 +7395,7 @@ index 7a797028d..95ed8d583 100644
              !target || target == player || player->IsFriendlyTo(target) || miss != SPELL_MISS_NONE)
              return;
  
-@@ -370,7 +371,8 @@ public:
+@@ -371,7 +372,8 @@ public:
      {
          Unit* caster = spell->GetCaster();
          SpellInfo const* info = spell->GetSpellInfo();
@@ -7400,7 +7405,7 @@ index 7a797028d..95ed8d583 100644
              info->Id != SPELL_STORMBREAKER || info->SpellFamilyName != 22 ||
              info->Effects[effect].MiscValue != DISPEL_MAGIC ||
              !caster->HasAura(SPELL_PULSE_CONVERSION, caster->GetGUID()))
-@@ -445,7 +447,7 @@ class spell_ascension_stormbringer_cooldown_reduction : public SpellScript
+@@ -446,7 +448,7 @@ class spell_ascension_stormbringer_cooldown_reduction : public SpellScript
  
      bool Load() override
      {
@@ -7409,7 +7414,7 @@ index 7a797028d..95ed8d583 100644
      }
  
      void Reduce(SpellEffIndex index)
-@@ -613,7 +615,7 @@ public:
+@@ -614,7 +616,7 @@ public:
      void OnAuraApply(Unit* unit, Aura* aura) override
      {
          if (!aura || aura->GetId() != SPELL_KINETIC_ENERGY || !unit->IsPlayer() ||
@@ -7418,7 +7423,7 @@ index 7a797028d..95ed8d583 100644
              return;
          KineticEnergyExpiry* expiry = unit->CustomData.GetDefault<KineticEnergyExpiry>("stormbringer_kinetic_energy");
          Milliseconds const now = GameTime::GetGameTimeMS();
-@@ -673,7 +675,8 @@ class aura_ascension_dark_skies : public AuraScript
+@@ -674,7 +676,8 @@ class aura_ascension_dark_skies : public AuraScript
      {
          Unit* player = GetTarget();
          Unit* victim = event.GetActionTarget();
@@ -7428,7 +7433,7 @@ index 7a797028d..95ed8d583 100644
              GetCaster() == player && event.GetActor() == player && victim && victim != player &&
              !player->IsFriendlyTo(victim) && event.GetDamageInfo() && event.GetDamageInfo()->GetDamage();
      }
-@@ -715,7 +718,8 @@ class aura_ascension_thorims_gift : public AuraScript
+@@ -716,7 +719,8 @@ class aura_ascension_thorims_gift : public AuraScript
  
      bool Load() override
      {
@@ -7439,7 +7444,7 @@ index 7a797028d..95ed8d583 100644
  
      bool Check(ProcEventInfo& event)
 diff --git a/src/server/coa/AscensionStormbringerThunderOrb.cpp b/src/server/coa/AscensionStormbringerThunderOrb.cpp
-index 853116ca5..5ccc2b44f 100644
+index 93aa2a697..6b1764376 100644
 --- a/src/server/coa/AscensionStormbringerThunderOrb.cpp
 +++ b/src/server/coa/AscensionStormbringerThunderOrb.cpp
 @@ -1,4 +1,5 @@
@@ -7448,7 +7453,7 @@ index 853116ca5..5ccc2b44f 100644
  #include "Creature.h"
  #include "EventMap.h"
  #include "MotionMaster.h"
-@@ -28,7 +29,7 @@ bool HasThunderOrbOwner(Creature* orb)
+@@ -45,7 +46,7 @@ bool HasThunderOrbOwner(Creature* orb)
      if (!orb || orb->GetEntry() != NPC_THUNDER_ORB || !orb->IsAlive() || !orb->IsInWorld())
          return false;
      Player* owner = orb->GetCharmerOrOwnerPlayerOrPlayerItself();
@@ -7457,7 +7462,7 @@ index 853116ca5..5ccc2b44f 100644
          owner->IsAlive() && owner->IsInWorld() && owner->GetMap() == orb->GetMap() && owner->InSamePhase(orb);
  }
  
-@@ -44,7 +45,7 @@ struct npc_ascension_thunder_orb : ScriptedAI
+@@ -71,7 +72,7 @@ struct npc_ascension_thunder_orb : ScriptedAI
      void IsSummonedBy(WorldObject* summoner) override
      {
          Player* owner = summoner ? summoner->ToPlayer() : nullptr;
@@ -7466,7 +7471,7 @@ index 853116ca5..5ccc2b44f 100644
          {
              me->DespawnOrUnsummon();
              return;
-@@ -82,7 +83,7 @@ class spell_ascension_summon_thunder_orb : public SpellScript
+@@ -109,7 +110,7 @@ class spell_ascension_summon_thunder_orb : public SpellScript
      bool Load() override
      {
          Player* player = GetCaster()->ToPlayer();
@@ -8307,7 +8312,7 @@ index e152b08ca..12825c04b 100644
          int32 mana = 0;
          auto summons = State(player).summons;
 diff --git a/src/server/coa/AscensionWitchHunterCompletion.cpp b/src/server/coa/AscensionWitchHunterCompletion.cpp
-index ef471dd86..1b9f7ab72 100644
+index 59b3374b6..7204d9ad3 100644
 --- a/src/server/coa/AscensionWitchHunterCompletion.cpp
 +++ b/src/server/coa/AscensionWitchHunterCompletion.cpp
 @@ -1,6 +1,7 @@
@@ -8327,7 +8332,7 @@ index ef471dd86..1b9f7ab72 100644
  }
  
  Unit* Hound(Player* player)
-@@ -544,7 +545,7 @@ class witch_hunter_resources : public PlayerScript
+@@ -546,7 +547,7 @@ class witch_hunter_resources : public PlayerScript
  
      bool OnPlayerHasActivePowerType(Player const* player, Powers power) override
      {
@@ -8336,7 +8341,7 @@ index ef471dd86..1b9f7ab72 100644
      }
  };
  
-@@ -597,7 +598,7 @@ class witch_hunter_scaling : public UnitScript
+@@ -599,7 +600,7 @@ class witch_hunter_scaling : public UnitScript
      void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
      {
          Player* player = caster ? caster->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
@@ -8526,7 +8531,7 @@ index aa2fe5082..b0c4a5c08 100644
      double RowCount(Player* player);
      double OffersSpell(Player* player, std::uint32_t spellId);
 diff --git a/src/server/coa/conf/coa.conf.dist b/src/server/coa/conf/coa.conf.dist
-index 1f005eb9c..72224a531 100644
+index 2bfcfb4ca..4f70df4f4 100644
 --- a/src/server/coa/conf/coa.conf.dist
 +++ b/src/server/coa/conf/coa.conf.dist
 @@ -110,6 +110,9 @@ CoA.EquippedGearLootChance = 5
@@ -8661,10 +8666,10 @@ index b31b67140..8e35a8265 100644
      /// The trainer that serves this player at this unit: its own, or the class trainer the realm puts in its place,
      /// except that a rank-training Hero is taught the next rank of each ability it knows at any class trainer or
 diff --git a/src/server/game/Entities/Player/Player.cpp b/src/server/game/Entities/Player/Player.cpp
-index 95d5cbe29..864474087 100644
+index f1e54c11f..5c54766fd 100644
 --- a/src/server/game/Entities/Player/Player.cpp
 +++ b/src/server/game/Entities/Player/Player.cpp
-@@ -3556,7 +3556,13 @@ bool Player::_addSpell(uint32 spellId, uint8 addSpecMask, bool temporary, bool l
+@@ -3558,7 +3558,13 @@ bool Player::_addSpell(uint32 spellId, uint8 addSpecMask, bool temporary, bool l
          if (skill_max_value < new_skill_max_value)
              skill_max_value = new_skill_max_value;
  
@@ -8678,7 +8683,7 @@ index 95d5cbe29..864474087 100644
      }
      else
      {
-@@ -10844,7 +10850,8 @@ void Player::ApplySpellMod(uint32 spellId, SpellModOp op, T& basevalue, Spell* s
+@@ -10846,7 +10852,8 @@ void Player::ApplySpellMod(uint32 spellId, SpellModOp op, T& basevalue, Spell* s
      // The module snapshots readiness before prepare calculates cost/cast time.
      // Keep the modifiers on that cast, including delayed summon effects, without
      // installing permanent empowered auras on the player.
@@ -8688,7 +8693,7 @@ index 95d5cbe29..864474087 100644
          spellInfo->SpellFamilyName == 26 && spell->GetSpellInfo()->Id == spellId && !temporaryPet)
      {
          using namespace AscensionBloodmage;
-@@ -13598,6 +13605,23 @@ float Player::GetReputationPriceDiscount(FactionTemplateEntry const* factionTemp
+@@ -13600,6 +13607,23 @@ float Player::GetReputationPriceDiscount(FactionTemplateEntry const* factionTemp
      return discount;
  }
  
@@ -8712,7 +8717,7 @@ index 95d5cbe29..864474087 100644
  bool Player::IsSpellFitByClassAndRace(uint32 spell_id) const
  {
      uint32 racemask  = getRaceMask();
-@@ -13614,11 +13638,13 @@ bool Player::IsSpellFitByClassAndRace(uint32 spell_id) const
+@@ -13616,11 +13640,13 @@ bool Player::IsSpellFitByClassAndRace(uint32 spell_id) const
              continue;
  
          // skip wrong class skills
@@ -8729,7 +8734,7 @@ index 95d5cbe29..864474087 100644
              continue;
  
          return true;
-@@ -15399,6 +15425,8 @@ void Player::_LoadSkills(PreparedQueryResult result)
+@@ -15416,6 +15442,8 @@ void Player::_LoadSkills(PreparedQueryResult result)
              uint16 max      = fields[2].Get<uint16>();
  
              SkillRaceClassInfoEntry const* rcEntry = GetSkillRaceClassInfo(skill, getRace(), getClass());
@@ -8739,7 +8744,7 @@ index 95d5cbe29..864474087 100644
              {
                  LOG_ERROR("entities.player", "Player {} (GUID: {}), has skill ({}) that is invalid for the race/class combination (Race: {}, Class: {}). Will be deleted.",
 diff --git a/src/server/game/Entities/Player/Player.h b/src/server/game/Entities/Player/Player.h
-index 010d43a2d..3fee37659 100644
+index 06195181f..f6fa01576 100644
 --- a/src/server/game/Entities/Player/Player.h
 +++ b/src/server/game/Entities/Player/Player.h
 @@ -1728,6 +1728,8 @@ public:
@@ -8765,7 +8770,7 @@ index b6339801a..42ce88fdf 100644
          if (msg)
              SendCanTakeQuestResponse(INVALIDREASON_QUEST_FAILED_WRONG_RACE);
 diff --git a/src/server/game/Entities/Unit/Unit.cpp b/src/server/game/Entities/Unit/Unit.cpp
-index 85591448a..d7b6589c3 100644
+index ceb9782ba..fdc50dd6f 100644
 --- a/src/server/game/Entities/Unit/Unit.cpp
 +++ b/src/server/game/Entities/Unit/Unit.cpp
 @@ -3951,6 +3951,11 @@ SpellMissInfo Unit::MeleeSpellHitResult(Unit* victim, SpellInfo const* spellInfo
@@ -8789,7 +8794,7 @@ index 85591448a..d7b6589c3 100644
  
      int32 rand = irand(1, 10000); // Needs to be  1 to 10000 to avoid the 1/10000 chance to miss on 100% hit rating
  
-@@ -12157,10 +12164,11 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
+@@ -12252,10 +12259,11 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
          sScriptMgr->AnticheatSetUnderACKmount(player);
  
          // mount as a vehicle
@@ -8802,7 +8807,7 @@ index 85591448a..d7b6589c3 100644
                  GetVehicleKit()->Reset();
  
                  // Send others that we now have a vehicle
-@@ -12230,8 +12238,8 @@ void Unit::Dismount()
+@@ -12325,8 +12333,8 @@ void Unit::Dismount()
      data << GetPackGUID();
      SendMessageToSet(&data, true);
  
@@ -8813,7 +8818,7 @@ index 85591448a..d7b6589c3 100644
      {
          // Send other players that we are no longer a vehicle
          data.Initialize(SMSG_PLAYER_VEHICLE_DATA, 8 + 4);
-@@ -14996,6 +15004,8 @@ void Unit::RestoreDisplayId()
+@@ -15092,6 +15100,8 @@ void Unit::RestoreDisplayId()
          // iterate over already applied transform auras - from newest to oldest
          for (auto i = transforms.rbegin(); i != transforms.rend(); ++i)
          {
@@ -8822,7 +8827,7 @@ index 85591448a..d7b6589c3 100644
              if (AuraApplication const* aurApp = (*i)->GetBase()->GetApplicationOfTarget(GetGUID()))
              {
                  if (!handledAura)
-@@ -17417,6 +17427,9 @@ uint32 Unit::GetCombatRatingDamageReduction(CombatRating cr, float rate, float c
+@@ -17513,6 +17523,9 @@ uint32 Unit::GetCombatRatingDamageReduction(CombatRating cr, float rate, float c
  
  uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId)
  {
@@ -8832,7 +8837,7 @@ index 85591448a..d7b6589c3 100644
      // Hardcoded cases
      switch (spellId)
      {
-@@ -17505,6 +17518,9 @@ void Unit::JumpTo(WorldObject* obj, float speedZ)
+@@ -17601,6 +17614,9 @@ void Unit::JumpTo(WorldObject* obj, float speedZ)
  
  bool Unit::HandleSpellClick(Unit* clicker, int8 seatId)
  {
@@ -9118,10 +9123,10 @@ index 5b4fdeb51..43d90bebc 100644
          LOG_DEBUG("maps", "MAP: Instance '{}' of map '{}' cannot have more than '{}' players. Player '{}' rejected", GetInstanceId(), GetMapName(), maxPlayers, player->GetName());
          player->SendTransferAborted(GetId(), TRANSFER_ABORT_MAX_PLAYERS);
 diff --git a/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp b/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp
-index c10aef1a9..7314d0959 100644
+index b8503c72e..4c3e2e797 100644
 --- a/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp
 +++ b/src/server/game/Scripting/ScriptDefines/PlayerScript.cpp
-@@ -1288,6 +1288,44 @@ std::optional<uint32> ScriptMgr::OnPlayerGetGameModeMask(Player const* player)
+@@ -1294,6 +1294,44 @@ std::optional<uint32> ScriptMgr::OnPlayerGetGameModeMask(Player const* player)
      return std::nullopt;
  }
  
@@ -9167,7 +9172,7 @@ index c10aef1a9..7314d0959 100644
      : ScriptObject(name, PLAYERHOOK_END)
  {
 diff --git a/src/server/game/Scripting/ScriptDefines/PlayerScript.h b/src/server/game/Scripting/ScriptDefines/PlayerScript.h
-index 571ffee9c..ddddb2191 100644
+index 3b0e8bd57..cc2b3d65f 100644
 --- a/src/server/game/Scripting/ScriptDefines/PlayerScript.h
 +++ b/src/server/game/Scripting/ScriptDefines/PlayerScript.h
 @@ -30,6 +30,7 @@
@@ -9190,7 +9195,7 @@ index 571ffee9c..ddddb2191 100644
      PLAYERHOOK_ON_AFTER_CHAT,
      PLAYERHOOK_ON_AFTER_PRIVATE_CHAT,
      PLAYERHOOK_ON_AFTER_GROUP_CHAT,
-@@ -1247,6 +1253,22 @@ public:
+@@ -1259,6 +1265,22 @@ public:
       * @return true when the script resolved the mask
       */
      [[nodiscard]] virtual bool OnPlayerGetGameModeMask(Player const* /*player*/, uint32& /*mask*/) { return false; }
@@ -9252,7 +9257,7 @@ index 25b9ca586..3bc2bf718 100644
  
      virtual void OnAuraRemove(Unit* /*unit*/, AuraApplication* /*aurApp*/, AuraRemoveMode /*mode*/) { }
 diff --git a/src/server/game/Scripting/ScriptMgr.h b/src/server/game/Scripting/ScriptMgr.h
-index 4c6f17103..d02566671 100644
+index eaa6e9172..49cb51dc2 100644
 --- a/src/server/game/Scripting/ScriptMgr.h
 +++ b/src/server/game/Scripting/ScriptMgr.h
 @@ -85,6 +85,7 @@ class SpellScriptLoader;
@@ -9263,7 +9268,7 @@ index 4c6f17103..d02566671 100644
  struct Mail;
  struct Condition;
  struct ConditionSourceInfo;
-@@ -557,6 +558,11 @@ public: /* PlayerScript */
+@@ -558,6 +559,11 @@ public: /* PlayerScript */
      void OnPlayerCoAPrestigeSaved(Player* player);
      void OnPlayerMasterLootItem(Player* player, Item* item, uint32 count, ObjectGuid lootguid);
      std::optional<uint32> OnPlayerGetGameModeMask(Player const* player);
@@ -9275,7 +9280,7 @@ index 4c6f17103..d02566671 100644
  
      // Anti cheat
      void AnticheatSetCanFlybyServer(Player* player, bool apply);
-@@ -653,6 +659,7 @@ public: /* UnitScript */
+@@ -654,6 +660,7 @@ public: /* UnitScript */
      uint32 DealDamage(Unit* AttackerUnit, Unit* pVictim, uint32 damage, DamageEffectType damagetype,
                        std::optional<uint32>* scriptHealthLeechDamage = nullptr);
      void OnBeforeRollMeleeOutcomeAgainst(Unit const* attacker, Unit const* victim, WeaponAttackType attType, int32& attackerMaxSkillValueForLevel, int32& victimMaxSkillValueForLevel, int32& attackerWeaponSkill, int32& victimDefenseSkill, int32& crit_chance, int32& miss_chance, int32& dodge_chance, int32& parry_chance, int32& block_chance);
@@ -9298,7 +9303,7 @@ index 89d6d03c5..7b4eaad64 100644
          if (GetSpellInfo()->HasAttribute(SPELL_ATTR0_NO_IMMUNITIES) || !target->GetModelForForm(target->GetShapeshiftForm(), GetId()) || !GetSpellInfo()->IsPositive())
          {
 diff --git a/src/server/game/Spells/Spell.cpp b/src/server/game/Spells/Spell.cpp
-index 280376e9e..2b62aeee1 100644
+index 7cb298e9e..b6879e7f8 100644
 --- a/src/server/game/Spells/Spell.cpp
 +++ b/src/server/game/Spells/Spell.cpp
 @@ -3705,7 +3705,7 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
@@ -9360,7 +9365,7 @@ index 280376e9e..2b62aeee1 100644
          !m_caster->CanCastSpellWhileMoving(m_spellInfo))
      {
          // skip stuck spell to allow use it in falling case and apply spell limitations at movement
-@@ -8510,7 +8515,7 @@ bool Spell::IsIgnoringCooldowns() const
+@@ -8527,7 +8532,7 @@ bool Spell::IsIgnoringCooldowns() const
  bool Spell::IsAutoActionResetSpell() const
  {
      /// @todo changed SPELL_INTERRUPT_FLAG_AUTOATTACK -> SPELL_INTERRUPT_FLAG_INTERRUPT to fix compile - is this check correct at all?
