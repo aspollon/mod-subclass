@@ -3934,7 +3934,7 @@ index 8459d6598..cd2461564 100644
      void Reclaim(SpellEffIndex index)
      {
 diff --git a/src/server/coa/AscensionGuardianTalents.cpp b/src/server/coa/AscensionGuardianTalents.cpp
-index 301a8b183..7e46a9095 100644
+index 9521d060c..83178c754 100644
 --- a/src/server/coa/AscensionGuardianTalents.cpp
 +++ b/src/server/coa/AscensionGuardianTalents.cpp
 @@ -1,6 +1,7 @@
@@ -3967,7 +3967,7 @@ index 301a8b183..7e46a9095 100644
      static std::string const stateKey = "ascension_guardian_talents_sync";
      SynchronizeState* last = player->CustomData.GetDefault<SynchronizeState>(stateKey);
      uint8 const auras = uint8((player->HasAura(505344) ? 1 : 0) | (player->HasAura(706514) ? 2 : 0) | (player->HasAura(707138) ? 4 : 0));
-@@ -128,7 +133,7 @@ public:
+@@ -130,7 +135,7 @@ public:
  
      void OnPlayerForgotSpell(Player* player, uint32 id) override
      {
@@ -4547,7 +4547,7 @@ index 22cc439eb..07aefacae 100644
              return;
          player->ApplySpellMod(MountainHammer, SPELLMOD_DAMAGE, hit.damage);
 diff --git a/src/server/coa/AscensionPrimalistLifeSpirit.cpp b/src/server/coa/AscensionPrimalistLifeSpirit.cpp
-index f5077a106..84b9078f2 100644
+index 7788ab325..5da574c3f 100644
 --- a/src/server/coa/AscensionPrimalistLifeSpirit.cpp
 +++ b/src/server/coa/AscensionPrimalistLifeSpirit.cpp
 @@ -1,5 +1,6 @@
@@ -4557,7 +4557,7 @@ index f5077a106..84b9078f2 100644
  #include "AscensionBattlegroundCombat.h"
  #include "CellImpl.h"
  #include "GridNotifiers.h"
-@@ -79,7 +80,7 @@ class spell_ascension_primordial_spirit : public SpellScript
+@@ -128,7 +129,7 @@ class spell_ascension_primordial_spirit : public SpellScript
  
      bool Load() override
      {
@@ -4566,7 +4566,7 @@ index f5077a106..84b9078f2 100644
      }
  
      void Summon(SpellEffIndex index)
-@@ -164,7 +165,8 @@ class aura_ascension_eternally_chosen : public AuraScript
+@@ -215,7 +216,8 @@ class aura_ascension_eternally_chosen : public AuraScript
      bool Check(ProcEventInfo& event)
      {
          Unit* owner = GetTarget();
@@ -4576,7 +4576,7 @@ index f5077a106..84b9078f2 100644
              GetCaster() == owner && event.GetActor() == owner;
      }
  
-@@ -183,7 +185,7 @@ public:
+@@ -234,7 +236,7 @@ public:
          if (!caster || info->Id != LesserSpiritCharge || (index != EFFECT_1 && index != EFFECT_2))
              return;
          Unit const* owner = caster->IsPlayer() ? caster : caster->GetOwner();
@@ -7416,7 +7416,7 @@ index 352d23286..11b9dd3cb 100644
              !owner->IsValidAttackTarget(target) || miss != SPELL_MISS_NONE || info->Id == SPELL_POWER_SPHERE)
              return;
 diff --git a/src/server/coa/AscensionStormbringerStormflow.cpp b/src/server/coa/AscensionStormbringerStormflow.cpp
-index 28cc18ae7..7c19ee0ad 100644
+index f650a4ba4..0b081dc14 100644
 --- a/src/server/coa/AscensionStormbringerStormflow.cpp
 +++ b/src/server/coa/AscensionStormbringerStormflow.cpp
 @@ -1,5 +1,6 @@
@@ -7435,16 +7435,7 @@ index 28cc18ae7..7c19ee0ad 100644
              info->SpellFamilyName != 22 || amount <= 0 || !target || target == player ||
              player->IsFriendlyTo(target) || !StormflowChannel(player) ||
              (!(info->SpellFamilyFlags[0] & 2048) && !(info->SpellFamilyFlags[1] & 128)))
-@@ -136,7 +137,7 @@ public:
-         if (!caster || !damage || !IsStormflow(info))
-             return;
-         Player* owner = caster->ToPlayer();
--        if (!owner || owner->getClass() != CLASS_STORMBRINGER || !owner->IsAlive())
-+        if (!owner || !UsesAscensionClassMechanics(owner, CLASS_STORMBRINGER) || !owner->IsAlive())
-             return;
-         AuraEffect const* blessing = owner->GetAuraEffect(SPELL_BLESSING_OF_LEI_SHEN, EFFECT_0);
-         if (!blessing)
-@@ -156,7 +157,7 @@ public:
+@@ -163,7 +164,7 @@ public:
      {
          Player* player = spell->GetCaster() ? spell->GetCaster()->ToPlayer() : nullptr;
          SpellInfo const* info = spell->GetSpellInfo();
@@ -8791,7 +8782,7 @@ index b31b67140..8e35a8265 100644
      /// The trainer that serves this player at this unit: its own, or the class trainer the realm puts in its place,
      /// except that a rank-training Hero is taught the next rank of each ability it knows at any class trainer or
 diff --git a/src/server/game/Entities/Player/Player.cpp b/src/server/game/Entities/Player/Player.cpp
-index fd8c40e9a..cdc450790 100644
+index 89cc20dc2..0a218a5c3 100644
 --- a/src/server/game/Entities/Player/Player.cpp
 +++ b/src/server/game/Entities/Player/Player.cpp
 @@ -3558,7 +3558,13 @@ bool Player::_addSpell(uint32 spellId, uint8 addSpecMask, bool temporary, bool l
@@ -8808,7 +8799,7 @@ index fd8c40e9a..cdc450790 100644
      }
      else
      {
-@@ -10853,7 +10859,8 @@ void Player::ApplySpellMod(uint32 spellId, SpellModOp op, T& basevalue, Spell* s
+@@ -10859,7 +10865,8 @@ void Player::ApplySpellMod(uint32 spellId, SpellModOp op, T& basevalue, Spell* s
      // The module snapshots readiness before prepare calculates cost/cast time.
      // Keep the modifiers on that cast, including delayed summon effects, without
      // installing permanent empowered auras on the player.
@@ -8818,7 +8809,7 @@ index fd8c40e9a..cdc450790 100644
          spellInfo->SpellFamilyName == 26 && spell->GetSpellInfo()->Id == spellId && !temporaryPet)
      {
          using namespace AscensionBloodmage;
-@@ -13617,6 +13624,23 @@ float Player::GetReputationPriceDiscount(FactionTemplateEntry const* factionTemp
+@@ -13623,6 +13630,23 @@ float Player::GetReputationPriceDiscount(FactionTemplateEntry const* factionTemp
      return discount;
  }
  
@@ -8842,7 +8833,7 @@ index fd8c40e9a..cdc450790 100644
  bool Player::IsSpellFitByClassAndRace(uint32 spell_id) const
  {
      uint32 racemask  = getRaceMask();
-@@ -13633,11 +13657,13 @@ bool Player::IsSpellFitByClassAndRace(uint32 spell_id) const
+@@ -13639,11 +13663,13 @@ bool Player::IsSpellFitByClassAndRace(uint32 spell_id) const
              continue;
  
          // skip wrong class skills
@@ -8859,7 +8850,7 @@ index fd8c40e9a..cdc450790 100644
              continue;
  
          return true;
-@@ -15433,6 +15459,8 @@ void Player::_LoadSkills(PreparedQueryResult result)
+@@ -15439,6 +15465,8 @@ void Player::_LoadSkills(PreparedQueryResult result)
              uint16 max      = fields[2].Get<uint16>();
  
              SkillRaceClassInfoEntry const* rcEntry = GetSkillRaceClassInfo(skill, getRace(), getClass());
@@ -8882,7 +8873,7 @@ index 06195181f..f6fa01576 100644
      bool IsNeedCastPassiveSpellAtLearn(SpellInfo const* spellInfo) const;
  
 diff --git a/src/server/game/Entities/Player/PlayerQuest.cpp b/src/server/game/Entities/Player/PlayerQuest.cpp
-index b6339801a..42ce88fdf 100644
+index 6798b9bdb..58748818f 100644
 --- a/src/server/game/Entities/Player/PlayerQuest.cpp
 +++ b/src/server/game/Entities/Player/PlayerQuest.cpp
 @@ -1225,7 +1225,7 @@ bool Player::SatisfyQuestRace(Quest const* qInfo, bool msg) const
@@ -8895,7 +8886,7 @@ index b6339801a..42ce88fdf 100644
          if (msg)
              SendCanTakeQuestResponse(INVALIDREASON_QUEST_FAILED_WRONG_RACE);
 diff --git a/src/server/game/Entities/Unit/Unit.cpp b/src/server/game/Entities/Unit/Unit.cpp
-index b152f9b4e..6e90c1aa4 100644
+index 1409a4922..b89ebedba 100644
 --- a/src/server/game/Entities/Unit/Unit.cpp
 +++ b/src/server/game/Entities/Unit/Unit.cpp
 @@ -3963,6 +3963,11 @@ SpellMissInfo Unit::MeleeSpellHitResult(Unit* victim, SpellInfo const* spellInfo
@@ -8910,7 +8901,7 @@ index b152f9b4e..6e90c1aa4 100644
      // Roll miss
      uint32 tmp = missChance;
      if (roll < tmp)
-@@ -4230,6 +4235,8 @@ SpellMissInfo Unit::MagicSpellHitResult(Unit* victim, SpellInfo const* spellInfo
+@@ -4237,6 +4242,8 @@ SpellMissInfo Unit::MagicSpellHitResult(Unit* victim, SpellInfo const* spellInfo
      int32 tmp = 10000 - HitChance;
      if (IsPlayer() && getClass() == CLASS_STARCALLER && HasAura(802203))
          tmp = 0;
@@ -8919,7 +8910,7 @@ index b152f9b4e..6e90c1aa4 100644
  
      int32 rand = irand(1, 10000); // Needs to be  1 to 10000 to avoid the 1/10000 chance to miss on 100% hit rating
  
-@@ -12315,10 +12322,11 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
+@@ -12322,10 +12329,11 @@ void Unit::Mount(uint32 mount, uint32 VehicleId, uint32 creatureEntry)
          sScriptMgr->AnticheatSetUnderACKmount(player);
  
          // mount as a vehicle
@@ -8932,7 +8923,7 @@ index b152f9b4e..6e90c1aa4 100644
                  GetVehicleKit()->Reset();
  
                  // Send others that we now have a vehicle
-@@ -12388,8 +12396,8 @@ void Unit::Dismount()
+@@ -12395,8 +12403,8 @@ void Unit::Dismount()
      data << GetPackGUID();
      SendMessageToSet(&data, true);
  
@@ -8943,7 +8934,7 @@ index b152f9b4e..6e90c1aa4 100644
      {
          // Send other players that we are no longer a vehicle
          data.Initialize(SMSG_PLAYER_VEHICLE_DATA, 8 + 4);
-@@ -15164,6 +15172,8 @@ void Unit::RestoreDisplayId()
+@@ -15171,6 +15179,8 @@ void Unit::RestoreDisplayId()
          // iterate over already applied transform auras - from newest to oldest
          for (auto i = transforms.rbegin(); i != transforms.rend(); ++i)
          {
@@ -8952,7 +8943,7 @@ index b152f9b4e..6e90c1aa4 100644
              if (AuraApplication const* aurApp = (*i)->GetBase()->GetApplicationOfTarget(GetGUID()))
              {
                  if (!handledAura)
-@@ -17585,6 +17595,9 @@ uint32 Unit::GetCombatRatingDamageReduction(CombatRating cr, float rate, float c
+@@ -17592,6 +17602,9 @@ uint32 Unit::GetCombatRatingDamageReduction(CombatRating cr, float rate, float c
  
  uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId)
  {
@@ -8962,7 +8953,7 @@ index b152f9b4e..6e90c1aa4 100644
      // Hardcoded cases
      switch (spellId)
      {
-@@ -17673,6 +17686,9 @@ void Unit::JumpTo(WorldObject* obj, float speedZ)
+@@ -17680,6 +17693,9 @@ void Unit::JumpTo(WorldObject* obj, float speedZ)
  
  bool Unit::HandleSpellClick(Unit* clicker, int8 seatId)
  {
@@ -9213,7 +9204,7 @@ index 0b1af0a52..d319ee2e2 100644
          SendPartyResult(PARTY_OP_INVITE, "", ERR_GROUP_FULL);
          return;
 diff --git a/src/server/game/Maps/Map.cpp b/src/server/game/Maps/Map.cpp
-index 17716bd6b..5dfc73aac 100644
+index d8c38da3b..41ba69d39 100644
 --- a/src/server/game/Maps/Map.cpp
 +++ b/src/server/game/Maps/Map.cpp
 @@ -26,6 +26,7 @@
@@ -9414,10 +9405,10 @@ index bfde9ea0d..0ab17e606 100644
      void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode mode);
      void OnAuraStackAmountChange(Unit* unit, Aura* aura, uint8 oldStackAmount);
 diff --git a/src/server/game/Spells/Auras/SpellAuraEffects.cpp b/src/server/game/Spells/Auras/SpellAuraEffects.cpp
-index 0c3b7ff57..44486747d 100644
+index dbd06f18c..36b693c80 100644
 --- a/src/server/game/Spells/Auras/SpellAuraEffects.cpp
 +++ b/src/server/game/Spells/Auras/SpellAuraEffects.cpp
-@@ -2497,6 +2497,9 @@ void AuraEffect::HandleAuraTransform(AuraApplication const* aurApp, uint8 mode,
+@@ -2501,6 +2501,9 @@ void AuraEffect::HandleAuraTransform(AuraApplication const* aurApp, uint8 mode,
  
      if (apply)
      {
