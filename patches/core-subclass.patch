@@ -9430,14 +9430,14 @@ diff --git a/src/server/game/Scripting/ScriptDefines/UnitScript.h b/src/server/g
 index e7c0b003c541c27945e7e1ad09aa1a070bb4caef..161013fd8f2c50450d78e6ff9a119d5ff27b5753 100644
 --- a/src/server/game/Scripting/ScriptDefines/UnitScript.h
 +++ b/src/server/game/Scripting/ScriptDefines/UnitScript.h
-@@ -63,6 +63,7 @@ enum UnitHook
-     UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
-     UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
-     UNITHOOK_ON_HEAL_RESOLVED,
+@@ -36,6 +36,7 @@ enum UnitHook
+     UNITHOOK_ON_AURA_APPLY,
+     UNITHOOK_ON_AURA_REMOVE,
+     UNITHOOK_IF_NORMAL_REACTION,
 +    UNITHOOK_MODIFY_SPELL_MISS_CHANCE,
-     UNITHOOK_END
- };
- 
+     UNITHOOK_CAN_SET_PHASE_MASK,
+     UNITHOOK_IS_CUSTOM_BUILD_VALUES_UPDATE,
+     UNITHOOK_SHOULD_TRACK_VALUES_UPDATE_POS_BY_INDEX,
 @@ -145,6 +146,9 @@ public:
  
      virtual void OnBeforeRollMeleeOutcomeAgainst(Unit const* /*attacker*/, Unit const* /*victim*/, WeaponAttackType /*attType*/, int32& /*attackerMaxSkillValueForLevel*/, int32& /*victimMaxSkillValueForLevel*/, int32& /*attackerWeaponSkill*/, int32& /*victimDefenseSkill*/, int32& /*crit_chance*/, int32& /*miss_chance*/, int32& /*dodge_chance*/, int32& /*parry_chance*/, int32& /*block_chance*/ ) {   };
